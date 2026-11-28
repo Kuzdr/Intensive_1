@@ -24,6 +24,7 @@ r"""Отчёт полного обхода источников (кроме «А
 """
 import argparse
 import glob
+import html
 import io
 import json
 import os
@@ -37,14 +38,33 @@ SWEEP = os.path.join(ROOT, "data", "sweep")
 PROTOS = os.path.join(ROOT, "data", "prototypes")
 
 NO_WORDS = (
-    "концерт", "спектакль", "мастер-класс", "мастер класс", "квиз", "прогулка",
+    "концерт", "спектакль", "квиз", "прогулка",
     "дегустация", "выставка", "вернисаж", "детская программа", "показ фильма",
     "кинопоказ", "завершилось", "событие завершилось", "вечер памяти",
     "день открытых дверей", "медленное чтение", "ночь музеев", "дискуссия",
     "тематическая экскурсия", "литературный клуб", "книжный клуб", "олимпиад",
-    "конкурс", "клуб", "практикум", "поддержк", "джаз", "инди-рок", "j-рок",
+    "конкурс", "клуб", "поддержк", "джаз", "инди-рок", "j-рок",
     "танц", "кинопроба", "питчинг", "занятие", "вечер настольных игр",
 )
+
+# Решение пользователя 28.11.2026: психологические практикумы и мастер-классы
+# НЕ становятся «Нужными» даже при слове «нейро» — максимум «Сомнительные».
+POSSIBLE_ONLY = (
+    "практикум", "мастер-класс", "мастер класс",
+    "нейрогимнастик", "нейробик",
+)
+# Прямые стоп-формулировки, которые «нейро» в названии не спасают.
+HARD_NO = ("нейросети как инструмент режисс", "нейросети как инструмент режисер")
+
+# Решение пользователя 28.11.2026: эти темы/ленты берём сразу, без «сомнительных».
+ACCEPT_PHRASES = (
+    "medtech.лекторий", "medtech лекторий", "your-sector-of-space",
+    "твой сектор космоса", "от собак до съёмок", "от собак до съемок",
+    "закат в сто солнц", "двух миров в xix", "наблюдения луны и венеры",
+    "эстетика кошек", "будущее со всеми и для всех",
+)
+ACCEPT_SOURCES = ("cosmos-vdnh",)
+
 SCI_WORDS = (
     "биолог", "генетик", "мозг", "нейро", "физик", "астроном", "астрофиз",
     "космос", "хими", "геолог", "почвовед", "климат", "эколог", "океан",
@@ -55,6 +75,34 @@ SCI_WORDS = (
     "ископаем", "энерг", "биотех",
 )
 
+# Итоговые решения пользователя по полному обходу 28.11.2026 (идемпотентно).
+REJECTED_2026_11_28 = {
+    "4325240": "психологический практикум/мастер-класс — максимум сомнительные",
+    "3585653": "нейрогимнастика — практикум, максимум сомнительные",
+    "2658937": "нейробика — практикум, максимум сомнительные",
+    "4323829": "не наша тема: нейросети как инструмент режиссёра",
+}
+ACCEPTED_2026_11_28 = {
+    "4313651": "решение пользователя 28.11.2026",
+    "4323603": "решение пользователя 28.11.2026",
+    "4317001": "решение пользователя 28.11.2026",
+    "NK-9247": "решение пользователя 28.11.2026",
+    "ELT-56562": "решение пользователя 28.11.2026; склеен с Timepad 4328296",
+    "4328296": "решение пользователя 28.11.2026; склеен с сайтом ELT-56562",
+    "ELT-56531": "решение пользователя 28.11.2026",
+    "DWM-uchitelskij-klub": "решение пользователя 28.11.2026",
+    "KAP-himiya-novogo-goda": "решение пользователя 28.11.2026",
+    "4288588": "решение пользователя 28.11.2026 (Космос и авиация)",
+    "4102509": "решение пользователя 28.11.2026 (дубль «Элементов» 450561)",
+    "4074523": "решение пользователя 28.11.2026",
+    "4326884": "решение пользователя 28.11.2026 (Medtech.Лекторий)",
+    "4311992": "решение пользователя 28.11.2026; склеен с афишей «ВСмысле»",
+    "VS-cats-2911": "решение пользователя 28.11.2026; склеен с Timepad 4311992",
+    "4323152": "решение пользователя 28.11.2026 (Твой сектор космоса)",
+    "PM-besm-6": "решение пользователя 28.11.2026",
+    "PM-feofan": "решение пользователя 28.11.2026",
+}
+
 
 def jload(path, default=None):
     if not os.path.exists(path):
@@ -64,9 +112,110 @@ def jload(path, default=None):
 
 
 def norm(s):
-    s = (s or "").lower().replace("ё", "е")
+    """Нормализация заголовка: &nbsp; и ё не должны мешать склейке."""
+    s = html.unescape(s or "").replace("\xa0", " ").lower().replace("ё", "е")
     s = re.sub(r"[^a-z0-9а-я ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+MONTHS = {
+    "января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5, "июня": 6,
+    "июля": 7, "августа": 8, "сентября": 9, "октября": 10, "ноября": 11,
+    "декабря": 12,
+}
+MONTH_RE = re.compile(r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", re.I)
+
+
+def day_month(s):
+    """День/месяц (и год, если есть) из даты ленты или ISO-даты."""
+    s = html.unescape(s or "").replace("\xa0", " ")
+    m = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b", s)
+    if m:
+        return int(m.group(1)), int(m.group(2)), int(m.group(3))
+    m = MONTH_RE.search(s)
+    if m:
+        return int(m.group(1)), MONTHS[m.group(2).lower()], 0
+    return None
+
+
+CORE_PREFIXES = (
+    "онлайн трансляция лекции ", "онлайн трансляция ", "онлайн практикум ",
+    "интерактивная лекция ", "экскурсия лекция ", "лекция экскурсия ",
+    "открытая запись подкаста ", "медтех лекторий ", "медтехлекторий ",
+    "благотворительная лекция ", "публичная лекция ", "открытая лекция ",
+    "лекция ", "лекторий ",
+)
+
+
+def event_core(title):
+    """Смысловое ядро заголовка без учёта формата и имени в начале."""
+    t = norm(title)
+    for prefix in CORE_PREFIXES:
+        if t.startswith(prefix):
+            t = t[len(prefix):]
+    return re.sub(r"\s+", " ", t).strip(" .")
+
+
+def merge_event_cards(cards):
+    """Склеивает одну лекцию из разных источников (сайт + Timepad и т.п.).
+
+    Признак — один день (месяц/год обязаны совпадать, если известны) и вложенность
+    смыслового ядра заголовка. Объединённая карточка несёт все ссылки и источники,
+    поэтому в pending и отчёт не попадают два Separate-кандидата.
+    """
+    merged = []
+    used = set()
+    for i, card in enumerate(cards):
+        if i in used:
+            continue
+        group = [card]
+        used.add(i)
+        dm = day_month(card.get("date", ""))
+        core = event_core(card.get("title", ""))
+        if dm and core:
+            for j, other in enumerate(cards):
+                if j <= i or j in used:
+                    continue
+                dm2 = day_month(other.get("date", ""))
+                core2 = event_core(other.get("title", ""))
+                if not dm2 or not core2:
+                    continue
+                if (dm[1], dm[0]) != (dm2[1], dm2[0]):
+                    continue
+                if dm[2] and dm2[2] and dm[2] != dm2[2]:
+                    continue
+                if core in core2 or core2 in core:
+                    group.append(other)
+                    used.add(j)
+        if len(group) == 1:
+            merged.append(card)
+            continue
+        # Предпочитаем проверенный сайт: у него точные ISO-дата и ссылка на афишу.
+        base = max(group, key=lambda x: (
+            bool(x.get("primary_hint")),
+            bool(re.match(r"^\d{2}\.\d{2}\.\d{4}", x.get("date", ""))),
+            len(x.get("title", "")),
+        ))
+        out = dict(base)
+        links = []
+        sources = []
+        labels = []
+        ids = []
+        for item in group:
+            if item.get("url") and item["url"] not in links:
+                links.append(item["url"])
+            if item.get("source") and item["source"] not in sources:
+                sources.append(item["source"])
+                labels.append(item.get("source_label", item["source"]))
+            if item.get("external_id"):
+                ids.append(str(item["external_id"]))
+        out["links"] = links
+        out["sources"] = sources
+        out["source_labels"] = labels
+        out["also_ids"] = [x for x in ids if x != str(base.get("external_id", ""))]
+        out["merged_from"] = [(x.get("source"), x.get("external_id")) for x in group]
+        merged.append(out)
+    return merged
 
 
 def tp_id(url):
@@ -232,8 +381,16 @@ def primary(card):
     if card.get("primary_hint"):
         return card["primary_hint"], "проверено по API/HTTP афиши: " + (
             card.get("desc", "") or "источник подтверждён")
-    low = (card["title"] + " " + card.get("desc", "")).lower()
+    low = (card["title"] + " " + card.get("desc", "") + " " + card.get("source", "")).lower()
     title = norm(card["title"])
+    if any(w in low for w in HARD_NO):
+        return "Не нужно", "не наша тема (стоп-формулировка 28.11.2026)"
+    if any(w in low for w in POSSIBLE_ONLY):
+        return "Сомнительные", "практикум/мастер-класс — максимум сомнительные (28.11.2026)"
+    if any(w in low for w in ACCEPT_PHRASES):
+        return "Нужно", "прямо принято правилами отбора 28.11.2026"
+    if card.get("source") in ACCEPT_SOURCES and "лекц" in title:
+        return "Нужно", "лекция «Космос и авиация» — прямо принято 28.11.2026"
     if any(w in low for w in NO_WORDS):
         return "Не нужно", "явно не лекция/прошедшее по заголовку"
     if any(w in title for w in SCI_WORDS):
@@ -251,7 +408,7 @@ def classify(cards):
     for card in cards:
         key = card["external_id"]
         title_key = norm(card["title"])
-        sources = [card["source"]]
+        sources = list(card.get("sources", [card["source"]]))
         duplicate_of = None
         if key and key in seen:
             duplicate_of = seen[key]
@@ -287,6 +444,22 @@ def classify(cards):
                     break
             if match:
                 group, reason = "Уже обработано", "дубль по названию: " + match
+        # Решения пользователя — поверх автоматической классификации.
+        all_ids = [str(key)] + [str(x) for x in card.get("also_ids", [])]
+        for candidate_id in all_ids:
+            if candidate_id in REJECTED_2026_11_28:
+                group = "Не нужно"
+                reason = "решение пользователя 28.11.2026: " + REJECTED_2026_11_28[candidate_id]
+                break
+        else:
+            for candidate_id in all_ids:
+                if candidate_id in ACCEPTED_2026_11_28 and group != "Уже обработано":
+                    group = "Нужно"
+                    reason = ACCEPTED_2026_11_28[candidate_id]
+                    break
+        if card.get("also_ids") and group in ("Нужно", "Сомнительные"):
+            reason += "; источники объединены: " + ", ".join(
+                str(x) for x in card["also_ids"])
         card.update({"group": group, "reason": reason})
         result.append(card)
     return result
@@ -298,12 +471,19 @@ def md_table(cards):
     for c in cards:
         title = c["title"].replace("|", "\\|")
         date_s = c.get("date", "").replace("|", "\\|")
-        url = c["url"]
-        label = c["external_id"] or "ссылка"
-        if c.get("id_kind") == "site":
+        urls = c.get("links", [c["url"]])
+        link_cell = "<br>".join("[%s](%s)" % (
+            "афиша" if "://" in u and ("vsmysle.spb.ru" in u or "yeltsin.ru" in u
+                                       or "polymus.ru" in u or "nekrasovka.ru" in u
+                                       or "darwinmuseum.ru" in u or "kapitsa.center" in u)
+            else (tp_id(u) or vdnh_id(u) or "ссылка"), u) for u in urls)
+        ids = [str(c["external_id"])] + [str(x) for x in c.get("also_ids", [])]
+        label = ", ".join(x for x in ids if x)
+        if c.get("id_kind") == "site" and not label:
             label = "афиша"
-        lines.append("| %s | %s | — | [%s](%s) | %s | %s |" % (
-            title, date_s, label, url, c["source_label"], c["reason"]))
+        source = ", ".join(c.get("source_labels", [c["source_label"]]))
+        lines.append("| %s | %s | — | %s | %s | %s |" % (
+            title, date_s, link_cell, source, c["reason"].replace("|", "\\|")))
     return "\n".join(lines)
 
 
@@ -318,7 +498,9 @@ def main():
     stats["site_candidates"] = len(ordinary)
     stats["site_verified"] = verified
     stats["needs_cdp"] = needs_cdp
-    classified = classify(cards + ordinary)
+    # Сначала склеиваем одну лекцию из нескольких источников (сайт + онлайн-трансляция),
+    # затем классифицируем.
+    classified = classify(merge_event_cards(cards + ordinary))
     groups = {}
     for c in classified:
         groups.setdefault(c["group"], []).append(c)
@@ -415,8 +597,9 @@ def main():
             continue
         pending["items"].append({
             "source": c["source"], "external_id": c["external_id"],
+            "also_ids": c.get("also_ids", []),
             "date": c.get("date", ""), "title": c["title"],
-            "links": [c["url"]], "status": "Не решено",
+            "links": c.get("links", [c["url"]]), "status": "Не решено",
             "note": "полный обход %s: %s" % (a.date, c["reason"]),
         })
         existing.add(key)

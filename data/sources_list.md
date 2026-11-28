@@ -275,7 +275,7 @@
 
 | Организатор/лента | URL страницы-списка | Тип | Основной способ | Запасные способы | Инструкции/примечания |
 |---|---|---|---|---|---|
-| В смысле (сайт, афиша с фильтром «Лекция») | https://vsmysle.spb.ru/afisha/?f=Лекция | HTML | webfetch первой попыткой | Недоступность → `availability_log.md`, кэши/CDP/ручной просмотр | Основной источник по просьбе пользователя. `AGENTS.md`, `update-data` skill, `availability_log.md`. |
+| В смысле (сайт, ПОЛНАЯ афиша) | https://vsmysle.spb.ru/afisha/?w=all | HTML | webfetch первой попыткой | Недоступность → `availability_log.md`, кэши/CDP/ручной просмотр | **28.11.2026: брать только `?w=all` — 119 карточек; прежняя страница `?f=Лекция` отдавала только первую страницу (19 карточек), из-за чего обход был неполным.** Онлайн-трансляции Timepad не являются отдельными событиями — их приклеивать к очным карточкам (`tools/vsmysle_full_report.py`). |
 | В смысле (Timepad) | https://soobshchestvo-vsmysle.timepad.ru/events/ | Timepad (список) | **Edge + CDP** (`tools/cdp_read.py`, `tools/timepad_parse.py`) | Кэши `data/raw/cdp/`, ручной просмотр в Edge | **Timepad — только Edge/CDP.** `AGENTS.md`, `update-data` skill, `availability_log.md`. |
 
 ---

@@ -1,5 +1,5 @@
 {
-  "_comment": "События с незавершённым решением. решение пользователя 26.11.2026: две выбранные лекции ушли в прототипы, 13 отвергнуты, Фрейд и Юнг помечены «Не решено». 26.11.2026 полный обход без ВДНХ: добавлена лекция «Прямой речи» PR-8974 как «Сомнительные»; решение пользователя 26.11.2026 — лекция не нужна, статус «Не нужно». 28.11.2026 обход «Архэ»: три кандидата добавлены в прототипы (TP-4329831, TP-4330538, TP-4330559), два отложены (TP-4229521, TP-4330590), TP-4330744 оказался дублем «Элементов» 451009; затем 28.11.2026 по прямой просьбе пользователя добавлена и лекция Филиппа Картаева TP-4330590 (прототип data/prototypes/TP-4330590/prototype.json), в очереди осталась только отложенная TP-4229521. 28.11.2026 полный обход всех источников, кроме «Архэ»: прочитаны 32 Timepad-ленты (163 будущих карточек) и сайт ВДНХ (афиша+лекторий), добавлены 41 новый кандидат из Timepad/ВДНХ (7 «Нужно», 34 «Сомнительные»); затем проверены все 20 обычных HTML-страниц-афиш (скрипт tools/sweep_ordinary_sites.py); черновые кандидаты по заголовкам заменены проверенными по HTTP/API (`data/monitor/ordinary_verified_2026-11-28.json`): добавлены 18 точных кандидатов (5 «Нужно», 13 «Сомнительные»), три источника помечены как требующие CDP. Итого 62 нерешённых кандидата, отчёт data/monitor/full_sweep_2026-11-28.md.",
+  "_comment": "События с незавершённым решением. решение пользователя 26.11.2026: две выбранные лекции ушли в прототипы, 13 отвергнуты, Фрейд и Юнг помечены «Не решено». 26.11.2026 полный обход без ВДНХ: добавлена лекция «Прямой речи» PR-8974 как «Сомнительные»; решение пользователя 26.11.2026 — лекция не нужна, статус «Не нужно». 28.11.2026 обход «Архэ»: три кандидата добавлены в прототипы (TP-4329831, TP-4330538, TP-4330559), два отложены (TP-4229521, TP-4330590), TP-4330744 оказался дублем «Элементов» 451009; затем 28.11.2026 по прямой просьбе пользователя добавлена и лекция Филиппа Картаева TP-4330590 (прототип data/prototypes/TP-4330590/prototype.json), в очереди осталась только отложенная TP-4229521. 28.11.2026 полный обход всех источников, кроме «Архэ»: прочитаны 32 Timepad-ленты (163 будущих карточек) и сайт ВДНХ (афиша+лекторий), добавлены 41 новый кандидат из Timepad/ВДНХ (7 «Нужно», 34 «Сомнительные»); затем проверены все 20 обычных HTML-страниц-афиш (скрипт tools/sweep_ordinary_sites.py); черновые кандидаты по заголовкам заменены проверенными по HTTP/API (`data/monitor/ordinary_verified_2026-11-28.json`): добавлены 18 точных кандидатов (5 «Нужно», 13 «Сомнительные»), три источника помечены как требующие CDP. Итого 62 нерешённых кандидата, отчёт data/monitor/full_sweep_2026-11-28.md. Решение пользователя 28.11.2026 применено: принятые события ушли в прототипы, отвергнутые помечены «Не нужно», дубли — «Дубль «Элементов»», склеенные записи — «Склеено» (см. tools/apply_sweep_decisions.py).",
   "items": [
     {
       "source": "pryamaya",
@@ -239,8 +239,8 @@
       "links": [
         "https://zilcc.timepad.ru/event/4325240/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Не нужно",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; решение пользователя 28.11.2026: психологический практикум/мастер-класс — максимум сомнительные"
     },
     {
       "source": "spbstuni",
@@ -250,8 +250,8 @@
       "links": [
         "https://spbstuni.timepad.ru/event/4313651/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Дубль «Элементов»",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; уже опубликовано на «Элементах» (ID 451003)"
     },
     {
       "source": "spbstuni",
@@ -261,8 +261,9 @@
       "links": [
         "https://spbstuni.timepad.ru/event/4323603/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; прототип data/prototypes/TP-4323603/prototype.json",
+      "prototype_id": "TP-4323603"
     },
     {
       "source": "yeltsin-center",
@@ -272,8 +273,8 @@
       "links": [
         "https://yeltsin-center.timepad.ru/event/3585653/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Не нужно",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; решение пользователя 28.11.2026: нейрогимнастика — практикум, максимум сомнительные"
     },
     {
       "source": "yeltsin-center",
@@ -283,8 +284,8 @@
       "links": [
         "https://yeltsin-center.timepad.ru/event/2658937/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Не нужно",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; решение пользователя 28.11.2026: нейробика — практикум, максимум сомнительные"
     },
     {
       "source": "yeltsin-center",
@@ -294,8 +295,8 @@
       "links": [
         "https://yeltsin-center.timepad.ru/event/4323829/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Не нужно",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; решение пользователя 28.11.2026: не наша тема: нейросети как инструмент режиссёра"
     },
     {
       "source": "yadro-engineer",
@@ -305,8 +306,9 @@
       "links": [
         "https://yadro-engineer.timepad.ru/event/4317001/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: научно-популярная тема по заголовку; прототип data/prototypes/TP-4317001/prototype.json",
+      "prototype_id": "TP-4317001"
     },
     {
       "source": "lektorij-vdnh",
@@ -327,8 +329,9 @@
       "links": [
         "https://cosmos-vdnh.timepad.ru/event/4288588/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: лекция, тема требует подтверждения"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: лекция, тема требует подтверждения; прототип data/prototypes/TP-4288588/prototype.json",
+      "prototype_id": "TP-4288588"
     },
     {
       "source": "slovo-vdnh",
@@ -437,8 +440,8 @@
       "links": [
         "https://institut-filosofii--2026.timepad.ru/event/4102509/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя"
+      "status": "Дубль «Элементов»",
+      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя; уже опубликовано на «Элементах» (ID 450561)"
     },
     {
       "source": "astrocamp",
@@ -448,8 +451,9 @@
       "links": [
         "https://astrocamp.timepad.ru/event/4074523/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя; прототип data/prototypes/TP-4074523/prototype.json",
+      "prototype_id": "TP-4074523"
     },
     {
       "source": "kurilka-gutenberga-events",
@@ -459,8 +463,9 @@
       "links": [
         "https://kurilka-gutenberga-events.timepad.ru/event/4326884/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя; прототип data/prototypes/TP-4326884/prototype.json",
+      "prototype_id": "TP-4326884"
     },
     {
       "source": "yeltsin-center",
@@ -514,8 +519,8 @@
       "links": [
         "https://yeltsin-center.timepad.ru/event/4328296/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя"
+      "status": "Склеено",
+      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя; склеено с ELT-56562: сайт Ельцин-центра и Timepad — одно событие"
     },
     {
       "source": "yeltsin-center",
@@ -558,8 +563,8 @@
       "links": [
         "https://soobshchestvo-vsmysle.timepad.ru/event/4311992/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: лекция, тема требует подтверждения"
+      "status": "Склеено",
+      "note": "полный обход 2026-11-28: лекция, тема требует подтверждения; склеено с VS-cats-2911: очная лекция и онлайн-трансляция — одно событие"
     },
     {
       "source": "soobshchestvo-vsmysle",
@@ -580,8 +585,8 @@
       "links": [
         "https://soobshchestvo-vsmysle.timepad.ru/event/4329028/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: лекция, тема требует подтверждения"
+      "status": "Склеено",
+      "note": "полный обход 2026-11-28: лекция, тема требует подтверждения; склеено с VS-261212-antropologiya: онлайн-трансляция уже есть в прототипе очной лекции"
     },
     {
       "source": "soobshchestvo-vsmysle",
@@ -668,8 +673,9 @@
       "links": [
         "https://your-sector-of-space.timepad.ru/event/4323152/"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя; прототип data/prototypes/TP-4323152/prototype.json",
+      "prototype_id": "TP-4323152"
     },
     {
       "source": "zaobiblio",
@@ -683,63 +689,155 @@
       "note": "полный обход 2026-11-28: нужны критерии/подтверждение пользователя"
     },
     {
+      "source": "site:yeltsin-ekb",
+      "external_id": "ELT-56562",
+      "also_ids": [
+        "4328296"
+      ],
+      "date": "05.12.2026",
+      "title": "Будущее со всеми и для всех: футурология русского космизма",
+      "links": [
+        "https://yeltsin-center.timepad.ru/event/4328296/",
+        "https://yeltsin.ru/affair/anastasiya-gacheva-budushee-so-vsemi-i-dlya-vseh-futurologiya-russkogo-kosmizma/?id=56562"
+      ],
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; склеен с Timepad 4328296; источники объединены: 4328296; прототип data/prototypes/ELT-56562/prototype.json",
+      "prototype_id": "ELT-56562"
+    },
+    {
+      "source": "site:vsmysle",
+      "external_id": "VS-cats-2911",
+      "also_ids": [
+        "4311992"
+      ],
+      "date": "29.11.2026",
+      "title": "Благотворительная лекция Артёма Радеева «Эстетика кошек: от Канта до мемов»",
+      "links": [
+        "https://soobshchestvo-vsmysle.timepad.ru/event/4311992/",
+        "https://vsmysle.spb.ru/afisha/lektsiya-artyoma-radeeva-estetika-koshek-ot-kanta-do-memov/"
+      ],
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; склеен с Timepad 4311992; источники объединены: 4311992; прототип data/prototypes/VS-261129-radeev-cats/prototype.json",
+      "prototype_id": "VS-261129-radeev-cats"
+    },
+    {
       "source": "site:nekrasovka",
       "external_id": "NK-9247",
+      "also_ids": [],
       "date": "14.12.2026",
       "title": "Роль биосферы в глобальном потеплении",
       "links": [
         "https://nekrasovka.ru/afisha/14-12-2026/9247"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: Владимир Фридман — научно-популярная лекция о климате"
-    },
-    {
-      "source": "site:yeltsin-ekb",
-      "external_id": "ELT-56562",
-      "date": "05.12.2026",
-      "title": "Будущее со всеми и для всех: футурология русского космизма",
-      "links": [
-        "https://yeltsin.ru/affair/anastasiya-gacheva-budushee-so-vsemi-i-dlya-vseh-futurologiya-russkogo-kosmizma/?id=56562"
-      ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: Анастасия Гачева — научно-популярная лекция"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; прототип data/prototypes/NK-9247/prototype.json",
+      "prototype_id": "NK-9247"
     },
     {
       "source": "site:yeltsin-ekb",
       "external_id": "ELT-56531",
+      "also_ids": [],
       "date": "24.12.2026",
       "title": "Открытия по ошибке. Как случайности меняли науку",
       "links": [
         "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/?id=56531"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: Алексей Паевский — научно-популярная лекция"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; прототип data/prototypes/ELT-56531/prototype.json",
+      "prototype_id": "ELT-56531"
     },
     {
       "source": "site:darwinmuseum",
       "external_id": "DWM-uchitelskij-klub",
+      "also_ids": [],
       "date": "17.12.2026",
       "title": "Города как арены микроэволюционных процессов",
       "links": [
         "https://www.darwinmuseum.ru/projects/event/uchitel-skij-klub"
       ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: Учительский клуб — научно-популярная лекция"
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; прототип data/prototypes/DWM-uchitelskij-klub/prototype.json",
+      "prototype_id": "DWM-uchitelskij-klub"
     },
     {
       "source": "site:kapitsa",
       "external_id": "KAP-himiya-novogo-goda",
+      "also_ids": [],
       "date": "25.12.2026",
       "title": "Химия Нового года: аромат, свет и праздничные чудеса",
       "links": [
         "https://kapitsa.center/lectures/himiya-novogo-goda-aromat-svet-i-prazdnichnye-chudesa/"
       ],
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; прототип data/prototypes/KAP-himiya-novogo-goda/prototype.json",
+      "prototype_id": "KAP-himiya-novogo-goda"
+    },
+    {
+      "source": "site:polymus",
+      "external_id": "PM-besm-6",
+      "also_ids": [],
+      "date": "06.12.2026",
+      "title": "БЭСМ-6: главный компьютер советской науки",
+      "links": [
+        "https://polymus.ru/pages/calendar"
+      ],
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; прототип data/prototypes/PM-besm-6/prototype.json",
+      "prototype_id": "PM-besm-6"
+    },
+    {
+      "source": "site:polymus",
+      "external_id": "PM-feofan",
+      "also_ids": [],
+      "date": "11.12.2026",
+      "title": "Библиотека Феофана Прокоповича как часть наследия Великого Новгорода",
+      "links": [
+        "https://polymus.ru/events/detail/biblioteka-feofana-prokopovicha-kak-chast-naslediya-velikogo-novgoroda"
+      ],
+      "status": "Добавлено",
+      "note": "полный обход 2026-11-28: решение пользователя 28.11.2026; прототип data/prototypes/PM-feofan/prototype.json",
+      "prototype_id": "PM-feofan"
+    },
+    {
+      "source": "spbstuni",
+      "external_id": "4161768",
+      "also_ids": [],
+      "date": "Санкт-Петербург 6 декабря c 10:00 до 16:00 , через 8 дней",
+      "title": "ДЕНЬ ОТКРЫТЫХ ДВЕРЕЙ ПОЛИТЕХА",
+      "links": [
+        "https://spbstuni.timepad.ru/event/4161768/"
+      ],
       "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: Демид Иванов — научно-популярная лекция"
+      "note": "полный обход 2026-11-28: практикум/мастер-класс — максимум сомнительные (28.11.2026)"
+    },
+    {
+      "source": "yeltsin-center",
+      "external_id": "4313370",
+      "also_ids": [],
+      "date": "Екатеринбург 3 декабря c 18:00 до 19:30 , через 5 дней",
+      "title": "Мастер-класс Кирилла Верхозина и показ фильма «Сказка». Кинопроба 2026",
+      "links": [
+        "https://yeltsin-center.timepad.ru/event/4313370/"
+      ],
+      "status": "Не решено",
+      "note": "полный обход 2026-11-28: практикум/мастер-класс — максимум сомнительные (28.11.2026)"
+    },
+    {
+      "source": "soobshchestvo-vsmysle",
+      "external_id": "4238807",
+      "also_ids": [],
+      "date": "8 декабря c 19:00 до 21:00 , через 10 дней",
+      "title": "Онлайн-практикум «Пассивная агрессия: как распознать и обезвредить»",
+      "links": [
+        "https://soobshchestvo-vsmysle.timepad.ru/event/4238807/"
+      ],
+      "status": "Не решено",
+      "note": "полный обход 2026-11-28: практикум/мастер-класс — максимум сомнительные (28.11.2026)"
     },
     {
       "source": "site:lectory2",
       "external_id": "ZG-1010",
+      "also_ids": [],
       "date": "05.12.2026",
       "title": "Рождение русской кухни",
       "links": [
@@ -751,6 +849,7 @@
     {
       "source": "site:herzen",
       "external_id": "HER-71445",
+      "also_ids": [],
       "date": "30.11.2026",
       "title": "Один день из жизни Петербурга XIX века",
       "links": [
@@ -762,6 +861,7 @@
     {
       "source": "site:herzen",
       "external_id": "HER-73486",
+      "also_ids": [],
       "date": "01.12.2026",
       "title": "Государство и театр в эпоху революции",
       "links": [
@@ -773,6 +873,7 @@
     {
       "source": "site:cryptography",
       "external_id": "CRY-otkrytyj-podkast",
+      "also_ids": [],
       "date": "28.11.2026",
       "title": "Анатомия киберпреступлений: самые неуловимые киберпреступники",
       "links": [
@@ -784,6 +885,7 @@
     {
       "source": "site:polymus",
       "external_id": "PM-vek-informatsii",
+      "also_ids": [],
       "date": "28.11.2026",
       "title": "Век информации",
       "links": [
@@ -795,6 +897,7 @@
     {
       "source": "site:polymus",
       "external_id": "PM-luna-i-zemlya",
+      "also_ids": [],
       "date": "29.11.2026",
       "title": "Луна и Земля",
       "links": [
@@ -806,6 +909,7 @@
     {
       "source": "site:polymus",
       "external_id": "PM-piksel-i-smalta",
+      "also_ids": [],
       "date": "02.12.2026",
       "title": "Пиксель и смальта",
       "links": [
@@ -817,6 +921,7 @@
     {
       "source": "site:polymus",
       "external_id": "PM-biougkrasheniya",
+      "also_ids": [],
       "date": "05.12.2026",
       "title": "Новогодний дизайн: биоукрашения",
       "links": [
@@ -828,6 +933,7 @@
     {
       "source": "site:polymus",
       "external_id": "PM-magiya-dvizheniya",
+      "also_ids": [],
       "date": "06.12.2026",
       "title": "Магия движения: иллюзия и анимация",
       "links": [
@@ -838,29 +944,8 @@
     },
     {
       "source": "site:polymus",
-      "external_id": "PM-besm-6",
-      "date": "06.12.2026",
-      "title": "БЭСМ-6: главный компьютер советской науки",
-      "links": [
-        "https://polymus.ru/pages/calendar"
-      ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: короткий формат"
-    },
-    {
-      "source": "site:polymus",
-      "external_id": "PM-feofan",
-      "date": "11.12.2026",
-      "title": "Библиотека Феофана Прокоповича как часть наследия Великого Новгорода",
-      "links": [
-        "https://polymus.ru/events/detail/biblioteka-feofana-prokopovicha-kak-chast-naslediya-velikogo-novgoroda"
-      ],
-      "status": "Не решено",
-      "note": "полный обход 2026-11-28: проверено по API/HTTP афиши: краеведение, короткий формат"
-    },
-    {
-      "source": "site:polymus",
       "external_id": "PM-elka-vremya",
+      "also_ids": [],
       "date": "19.12.2026",
       "title": "Научная ёлка «Тайны времени»",
       "links": [
@@ -872,6 +957,7 @@
     {
       "source": "site:polymus",
       "external_id": "PM-elka-novgorod",
+      "also_ids": [],
       "date": "23.12.2026",
       "title": "Научная ёлка в Великом Новгороде",
       "links": [

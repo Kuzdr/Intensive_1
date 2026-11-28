@@ -1238,6 +1238,19 @@
           "first_seen": "2026-11-22",
           "last_seen": "2026-11-22",
           "updated": ""
+        },
+        {
+          "key": "KAP-himiya-novogo-goda",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип KAP-himiya-novogo-goda; решение пользователя 28.11.2026",
+          "title": "Химия Нового года: аромат, свет и праздничные чудеса",
+          "date": "25.12.2026",
+          "url": "https://kapitsa.center/lectures/himiya-novogo-goda-aromat-svet-i-prazdnichnye-chudesa/",
+          "lectory": "kapitsa",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28"
         }
       ]
     },
@@ -2726,6 +2739,22 @@
           "last_seen": "2026-11-22",
           "updated": "",
           "prototype_id": "VS-261226-tims-multivselennaya"
+        },
+        {
+          "key": "VS-cats-2911",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип VS-261129-radeev-cats; решение пользователя 28.11.2026; склеен с Timepad 4311992",
+          "title": "Благотворительная лекция Артёма Радеева «Эстетика кошек: от Канта до мемов»",
+          "date": "29.11.2026",
+          "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4311992/",
+          "lectory": "vsmysle",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28",
+          "also_ids": [
+            "4311992"
+          ]
         }
       ]
     },
@@ -3128,6 +3157,19 @@
           "first_seen": "2026-11-22",
           "last_seen": "2026-11-22",
           "updated": ""
+        },
+        {
+          "key": "NK-9247",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип NK-9247; решение пользователя 28.11.2026",
+          "title": "Роль биосферы в глобальном потеплении",
+          "date": "14.12.2026",
+          "url": "https://nekrasovka.ru/afisha/14-12-2026/9247",
+          "lectory": "nekrasovka",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28"
         }
       ]
     },
@@ -3293,6 +3335,35 @@
           "note": "Общественно-политическая лекция, не научпоп",
           "first_seen": "2026-11-23 03:10",
           "last_seen": "2026-11-23 03:10"
+        },
+        {
+          "key": "ELT-56531",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип ELT-56531; решение пользователя 28.11.2026",
+          "title": "Открытия по ошибке. Как случайности меняли науку",
+          "date": "24.12.2026",
+          "url": "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/?id=56531",
+          "lectory": "yeltsin-ekb",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28"
+        },
+        {
+          "key": "ELT-56562",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип ELT-56562; решение пользователя 28.11.2026; склеен с Timepad 4328296",
+          "title": "Будущее со всеми и для всех: футурология русского космизма",
+          "date": "05.12.2026",
+          "url": "https://yeltsin-center.timepad.ru/event/4328296/",
+          "lectory": "yeltsin-ekb",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28",
+          "also_ids": [
+            "4328296"
+          ]
         }
       ]
     },
@@ -3313,6 +3384,19 @@
           "note": "Прототип создан и провалидирован; сайт музея и Timepad прочитаны; дублей на «Элементах» нет; «Учительский клуб» 17.12 не берём",
           "first_seen": "2026-11-23 03:10",
           "last_seen": "2026-11-23 03:10"
+        },
+        {
+          "key": "DWM-uchitelskij-klub",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип DWM-uchitelskij-klub; решение пользователя 28.11.2026",
+          "title": "Города как арены микроэволюционных процессов",
+          "date": "17.12.2026",
+          "url": "https://www.darwinmuseum.ru/projects/event/uchitel-skij-klub",
+          "lectory": "darwin",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28"
         }
       ]
     },
@@ -3447,6 +3531,36 @@
           "first_seen": "2026-11-24",
           "last_seen": "2026-11-24",
           "updated": ""
+        }
+      ]
+    },
+    "polymus": {
+      "events": [
+        {
+          "key": "PM-besm-6",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип PM-besm-6; решение пользователя 28.11.2026",
+          "title": "БЭСМ-6: главный компьютер советской науки",
+          "date": "06.12.2026",
+          "url": "https://polymus.ru/pages/calendar",
+          "lectory": "polymus",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28"
+        },
+        {
+          "key": "PM-feofan",
+          "source_status": "candidate",
+          "first_seen": "2026-11-28",
+          "status": "added",
+          "note": "прототип PM-feofan; решение пользователя 28.11.2026",
+          "title": "Библиотека Феофана Прокоповича как часть наследия Великого Новгорода",
+          "date": "11.12.2026",
+          "url": "https://polymus.ru/events/detail/biblioteka-feofana-prokopovicha-kak-chast-naslediya-velikogo-novgoroda",
+          "lectory": "polymus",
+          "source": "full_sweep_2026-11-28",
+          "last_seen": "2026-11-28"
         }
       ]
     }
@@ -4294,7 +4408,7 @@
       "date": "2026-11-30",
       "key": "TP-4330744",
       "lectory": "arhe",
-      "status": "undecided",
+      "status": "duplicate",
       "title": "Онлайн-занятие для детей «Тираннозавр в лицах: биографии королей мезозоя»",
       "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4330744/",
       "source": "registry"
@@ -4303,7 +4417,7 @@
       "date": "2026-12-10",
       "key": "TP-4329831",
       "lectory": "arhe",
-      "status": "undecided",
+      "status": "added",
       "title": "Лекция «Как климат менял историю человечества»",
       "url": "https://arhe-events.timepad.ru/event/4329831/",
       "source": "registry"
@@ -4312,7 +4426,7 @@
       "date": "2026-12-11",
       "key": "TP-4330538",
       "lectory": "arhe",
-      "status": "undecided",
+      "status": "added",
       "title": "Онлайн-лекция «Когда звёзды глотают чёрные дыры. Астрономические новости ноября с Кириллом Масленниковым»",
       "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4330538/",
       "source": "registry"
@@ -4321,7 +4435,7 @@
       "date": "2026-12-12",
       "key": "TP-4330559",
       "lectory": "arhe",
-      "status": "undecided",
+      "status": "added",
       "title": "Лекция Ольги Арнольд «Психотерапевты с хвостами: зачем человеку домашние животные?» в рамках презентации книги «Зверотерапия»",
       "url": "https://arhe-events.timepad.ru/event/4330559/",
       "source": "registry"
@@ -4359,6 +4473,199 @@
       "status": "added",
       "title": "Как расширялась, расширяется и&nbsp;будет расширяться Вселенная",
       "url": "https://trovant.ru/events/",
+      "source": "prototype"
+    },
+    "4328296": {
+      "status": "duplicate",
+      "note": "склеено с ELT-56562: сайт Ельцин-центра и Timepad — одно событие",
+      "lectory": "yeltsin-ekb",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "also_ids": [
+        "ELT-56562"
+      ],
+      "key": "ELT-56562",
+      "date": "2026-12-05",
+      "title": "Будущее со всеми и&nbsp;для всех: футурология русского космизма",
+      "url": "https://yeltsin.ru/affair/anastasiya-gacheva-budushee-so-vsemi-i-dlya-vseh-futurologiya-russkogo-kosmizma/?id=56562"
+    },
+    "4311992": {
+      "status": "added",
+      "note": "склеено с VS-cats-2911: очная лекция и онлайн-трансляция — одно событие",
+      "lectory": "vsmysle",
+      "source": "registry",
+      "last_seen": "2026-11-28",
+      "also_ids": [
+        "VS-cats-2911"
+      ],
+      "date": "29.11.2026",
+      "key": "VS-cats-2911",
+      "title": "Благотворительная лекция Артёма Радеева «Эстетика кошек: от Канта до мемов»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4311992/"
+    },
+    "4329028": {
+      "status": "duplicate",
+      "note": "склеено с VS-261212-antropologiya: онлайн-трансляция уже есть в прототипе очной лекции",
+      "lectory": "vsmysle",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "also_ids": [
+        "VS-261212-antropologiya"
+      ],
+      "key": "VS-261212-antropologiya",
+      "date": "2026-12-12",
+      "title": "Итоги 2026&nbsp;года в&nbsp;антропологии",
+      "url": "https://vsmysle.spb.ru/afisha/lektsiya-stanislava-drobyshevskogo-itogi-2026-goda-v-antropologii/"
+    },
+    "4313389": {
+      "status": "duplicate",
+      "note": "склеено с VS-261213-vodovozov-lovushki-mozga: онлайн-трансляция уже есть в прототипе очной лекции",
+      "lectory": "vsmysle",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "also_ids": [
+        "VS-261213-vodovozov-lovushki-mozga"
+      ],
+      "key": "VS-261213-vodovozov-lovushki-mozga",
+      "date": "2026-12-13",
+      "title": "Ловушки мозга",
+      "url": "https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/"
+    },
+    "4175325": {
+      "status": "on_elementy",
+      "note": "опубликовано на «Элементах» (ID 450544)",
+      "lectory": "vsmysle",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4174911": {
+      "status": "on_elementy",
+      "note": "опубликовано на «Элементах» (ID 450539)",
+      "lectory": "vsmysle",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4175660": {
+      "status": "on_elementy",
+      "note": "опубликовано на «Элементах» (ID 450543)",
+      "lectory": "vsmysle",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4313651": {
+      "status": "on_elementy",
+      "note": "опубликовано на «Элементах» (ID 451003)",
+      "lectory": "spbstuni",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4102509": {
+      "status": "on_elementy",
+      "note": "опубликовано на «Элементах» (ID 450561)",
+      "lectory": "institut-filosofii",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "2658937": {
+      "status": "rejected",
+      "note": "решение пользователя 28.11.2026: нейробика — практикум, максимум сомнительные",
+      "lectory": "yeltsin-ekb",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "3585653": {
+      "status": "rejected",
+      "note": "решение пользователя 28.11.2026: нейрогимнастика — практикум, максимум сомнительные",
+      "lectory": "yeltsin-ekb",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4323829": {
+      "status": "rejected",
+      "note": "решение пользователя 28.11.2026: не наша тема: нейросети как инструмент режиссёра",
+      "lectory": "yeltsin-ekb",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4325240": {
+      "status": "rejected",
+      "note": "решение пользователя 28.11.2026: психологический практикум/мастер-класс — максимум сомнительные",
+      "lectory": "zil",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28"
+    },
+    "4074523": {
+      "status": "added",
+      "note": "прототип TP-4074523; решение пользователя 28.11.2026",
+      "title": "Вечерние наблюдения Луны и Венеры в телескоп",
+      "url": "https://astrocamp.timepad.ru/event/4074523/",
+      "lectory": "astrocamp",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "key": "TP-4074523",
+      "date": "2026-12-05"
+    },
+    "4288588": {
+      "status": "added",
+      "note": "прототип TP-4288588; решение пользователя 28.11.2026 (Космос и авиация)",
+      "title": "Экскурсия-лекция «Закат в сто солнц пылал, его художник написал!»",
+      "url": "https://cosmos-vdnh.timepad.ru/event/4288588/",
+      "lectory": "vdnh",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "key": "TP-4288588",
+      "date": "2026-12-05"
+    },
+    "4317001": {
+      "status": "added",
+      "note": "прототип TP-4317001; решение пользователя 28.11.2026",
+      "title": "Открытая запись подкаста «Интервью с инженером»",
+      "url": "https://yadro-engineer.timepad.ru/event/4317001/",
+      "lectory": "yadro-engineer",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "key": "TP-4317001",
+      "date": "2026-12-18"
+    },
+    "4323152": {
+      "status": "added",
+      "note": "прототип TP-4323152; решение пользователя 28.11.2026 (Твой сектор космоса)",
+      "title": "От собак до съёмок кино на орбите: самые яркие моменты отечественной космонавтики",
+      "url": "https://your-sector-of-space.timepad.ru/event/4323152/",
+      "lectory": "your-sector-of-space",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "key": "TP-4323152",
+      "date": "2026-12-10"
+    },
+    "4323603": {
+      "status": "added",
+      "note": "прототип TP-4323603; решение пользователя 28.11.2026",
+      "title": "Открытый лекторий «За границами школьного курса физики». Раздел «Тепловые явления»",
+      "url": "https://spbstuni.timepad.ru/event/4323603/",
+      "lectory": "spbstuni",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "key": "TP-4323603",
+      "date": "2026-12-11"
+    },
+    "4326884": {
+      "status": "added",
+      "note": "прототип TP-4326884; решение пользователя 28.11.2026 (Medtech.Лекторий)",
+      "title": "Medtech.Лекторий | Аллергия: почему иммунитет борется с несуществующим врагом",
+      "url": "https://kurilka-gutenberga-events.timepad.ru/event/4326884/",
+      "lectory": "medtech",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "key": "TP-4326884",
+      "date": "2026-12-07"
+    },
+    "4316599": {
+      "key": "DWM-uchitelskij-klub",
+      "date": "2026-12-17",
+      "status": "added",
+      "title": "Города как арены микроэволюционных процессов",
+      "url": "https://www.darwinmuseum.ru/projects/event/uchitel-skij-klub",
       "source": "prototype"
     }
   }

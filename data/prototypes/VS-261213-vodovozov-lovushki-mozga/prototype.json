@@ -19,7 +19,8 @@
   "annot": "Лекция Алексея Водовозова «Ловушки мозга» в&nbsp;лектории сообщества «ВСмысле».",
   "url": "https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/",
   "sources": [
-    "https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/"
+    "https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/",
+    "https://soobshchestvo-vsmysle.timepad.ru/event/4313389/"
   ],
   "fields": [
     {
@@ -110,7 +111,7 @@
     {
       "n": "9",
       "name": "Источники",
-      "value": "https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/"
+      "value": "https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/\nhttps://soobshchestvo-vsmysle.timepad.ru/event/4313389/"
     },
     {
       "n": "10",
@@ -143,7 +144,7 @@
     "<p>Стоимость билета: <b>от 1500&nbsp;руб.</b> при покупке заранее; для участников <a href=\"https://t.me/vsmysle_subscription_bot\" target=\"_blank\">Клуба ВСмысле</a>&nbsp;— скидка 25&nbsp;%, то есть <b>от 1125&nbsp;руб.</b> (регистрация через телеграм-бот). <a href=\"https://widget.afisha.yandex.ru/w/sessions/ticketsteam-9711@507494\" target=\"_blank\">Купить билет</a>.</p>",
     "<p><b>Адрес:</b> Санкт-Петербург, ул.&nbsp;Гороховая, д.&nbsp;47, Пространство SENO, двор G47, 3&nbsp;этаж, сообщество «ВСмысле».<br>\n\n<b>Проезд:</b> метро «Сенная площадь», «Спасская». <a href=\"https://yandex.ru/maps/-/CDehvSn-\" target=\"_blank\">Карта</a>.</p>",
     "<!-- @@@ -->",
-    "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/\" target=\"_blank\">на сайте сообщества «ВСмысле»</a>.</p>",
+    "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://vsmysle.spb.ru/community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/\" target=\"_blank\">на сайте сообщества «ВСмысле»</a>.<br>\n\nИнформация об онлайн-трансляции лекции <a href=\"https://soobshchestvo-vsmysle.timepad.ru/event/4313389/\" target=\"_blank\">на TimePad</a>.</p>",
     "<p class=\"small\">Сообщество «ВСмысле» <a href=\"https://vk.com/spbvsmysle\" target=\"_blank\">ВКонтакте</a>, <a href=\"http://t.me/vsmysle_spb\" target=\"_blank\">в&nbsp;Телеграме</a>.</p>"
   ],
   "authors": [
@@ -188,5 +189,5 @@
     "билет на лекцию"
   ],
   "photo_file": "",
-  "notes": "Источник: vsmysle.spb.ru, анонс /community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/ (разбор — tools/scrape_vsmysle.py). Онлайн-трансляции нет (кнопки и ссылки Timepad на странице нет), поэтому поле 8 и шапка без «и ОНЛАЙН», поле 10 — только Яндекс Афиша, в «Доп. информации» блока про онлайн нет.\n\nВОЗРАСТ НЕ УКАЗАН НИ В ОДНОМ ИСТОЧНИКЕ: на странице анонса нет, Timepad у события отсутствует, в виджете Яндекс Афиши возраст подгружается скриптом и в HTML не отдается. Поле 12 оставлено пустым (у прошлой лекции Водовозова в ВСмысле, VS-261102, было 16+ из Timepad — здесь это не подтверждено).\n\nАВТОР НА «ЭЛЕМЕНТАХ» ЕСТЬ: Алексей Валерьевич Водовозов, фото https://elementy.ru/images/eltevents/vodovozov_a_100.jpg; блок 7.4 скопирован дословно из базы «Элементов» (см. verbatim_fragments).\n\nДублей нет: на 13.12.2026 у «Элементов» событие 450887 («Новый год», Сурдин и Семихатов) — другое.\n\nОписание автора ИЗ ИСТОЧНИКА последним абзацем аннотации (правило 15.10.2026): источник дает «врач и научный журналист».\n\nЦена из источника: «от 1500 р при оплате заранее», скидка 25 % для участников Клуба ВСмысле (1125 руб.). Поле 11 — нижняя граница 1125 руб., без онлайна.\n\nСсылка Яндекс Афиши очищена от clientKey и regionId (правило 01.10.2026). Адрес, проезд, карта https://yandex.ru/maps/-/CDehvSn- и ссылки на ВК и Телеграм — общие для прототипов ВСмысле.\n\nПривязка 2026.12.133 = дата 13.12.2026 + индекс времени 15:00 (час 15 минус 12 = 3; минуты 00 не дописываются)."
+  "notes": "Источник: vsmysle.spb.ru, анонс /community/afisha/lektsiya-alekseya-vodovozova-lovushki-mozga/ (разбор — tools/scrape_vsmysle.py) + Timepad 4313389 (онлайн-трансляция; страница прочитана через CDP-кэш data/raw/cdp/TP4313389.html, не webfetch).\n\nПо ПРЯМОМУ УКАЗАНИЮ ПОЛЬЗОВАТЕЛЯ 28.11.2026 добавлен второй источник — https://soobshchestvo-vsmysle.timepad.ru/event/4313389/: онлайн-трансляция лекции 13 декабря 15:00–17:00, возраст 16+, билет 600 руб. Ссылка на чат с трансляциями придет в письме за 1 час до начала события. Поля 2/7/8/10/11, price_short, desc_html и reg_labels по заданию НЕ менялись: пометка «и ОНЛАЙН» в шапке и стоимость оставлены как есть; обе ссылки на источники собраны в ОДНОМ абзаце «Доп. информации» через <br> (правило 23.11.2026).\n\nАВТОР НА «ЭЛЕМЕНТАХ» ЕСТЬ: Алексей Валерьевич Водовозов, фото https://elementy.ru/images/eltevents/vodovozov_a_100.jpg; блок 7.4 скопирован дословно из базы «Элементов» (см. verbatim_fragments).\n\nДублей нет: на 13.12.2026 у «Элементов» событие 450887 («Новый год», Сурдин и Семихатов) — другое.\n\nОписание автора ИЗ ИСТОЧНИКА последним абзацем аннотации (правило 15.10.2026): источник дает «врач и научный журналист».\n\nЦена из источника: «от 1500 р при оплате заранее», скидка 25 % для участников Клуба ВСмысле (1125 руб.); онлайн на Timepad — 600 руб. Поле 11 и price_short по заданию не менялись (нижняя граница 1125 руб.), цена онлайна зафиксирована только здесь.\n\nСсылка Яндекс Афиши очищена от clientKey и regionId (правило 01.10.2026). Адрес, проезд, карта https://yandex.ru/maps/-/CDehvSn- и ссылки на ВК и Телеграм — общие для прототипов ВСмысле.\n\nПривязка 2026.12.133 = дата 13.12.2026 + индекс времени 15:00 (час 15 минус 12 = 3; минуты 00 не дописываются)."
 }
