@@ -1203,6 +1203,9 @@ def check_known_gate() -> list:
         {"kind": "прототип", "id": "прототип TP-4074523", "date": "2026-12-19",
          "title": "Вечерние наблюдения Луны и Венеры в телескоп",
          "url": "", "sources": ["https://astrocamp.timepad.ru/event/4074523/"]},
+        {"kind": "реестр", "id": "реестр MM-261211-ng-msk (duplicate)",
+         "date": "2026-12-11", "title": "Новый год с Сурдиным и Семихатовым",
+         "url": "https://mediomodo.ru/ss-msk", "sources": []},
     ]
     cases = [
         ({"title": "Развитие концепции двух миров в XIX–XX веках",
@@ -1211,6 +1214,9 @@ def check_known_gate() -> list:
         ({"title": "Вечерние наблюдения Луны и Венеры в телескоп",
           "date": "17 декабря c 19:00", "url": "https://astrocamp.timepad.ru/event/4074523/"},
          True, "тот же Timepad ID"),
+        ({"title": "Новый год! С Владимиром Сурдиным и Алексеем Семихатовым!",
+          "date": "2026-12-11", "url": "https://mediomodo.ru/ss-msk"},
+         True, "тот же slug в реестре при другом заголовке"),
         ({"title": "Развитие концепции двух миров в XIX–XX веках",
           "date": "2026-12-18", "url": ""},
          False, "похожее название в другой день"),

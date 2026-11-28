@@ -781,6 +781,30 @@ Temporary Redirect
 Повторов с интервалами 1 и 5 минут не делалось: обход был разовым, CDP в этой
 очереди не поднимался. При следующем обходе эти три страницы читать через CDP.
 
+### Повтор 28.11.2026: CDP-чтение выполнено, ошибки исчерпаны
+
+Edge/CDP поднимался `tools/cdp_read.py` (порт 9224, профиль `data/raw/cdp/edge_profile`),
+по одной попытке на адрес, капчи нет, страницы отрисовались:
+
+- https://mediomodo.ru/catalog — CDP 200, 61 карточка Tilda Store; свежий снимок
+  `data/raw/cdp/cdp_20261128_mediomodo.html` (старый — `jspage_02_mediomodo_ru.html`
+  от 26.11.2026). Будущих карточек с 29.11.2026 — 40; после гейта дублей 19 уже
+  на сайте/в прототипах/реестре, 19 новых. Отдельный конвейер `tools/mm_parse.py`
+  (Tilda Store API) и кэши `data/raw/mediomodo/` от 24.11.2026 тоже рабочие.
+- https://moscowzoo.ru/education/open-lecture — CDP 200, лекции отрисованы
+  (`data/raw/cdp/cdp_20261128_moscowzoo.html`), но самая свежая — 26 ноября 2026,
+  то есть будущих на странице нет; лента `moscowzoo.timepad.ru` в обходе 28.11
+  тоже дала 0 карточек.
+- https://naukann.ru/meropriyatiya/ — CDP 200, страница отрисовалась
+  (`data/raw/cdp/cdp_20261128_naukann.html`), но карточек событий в DOM нет —
+  только меню, новости и архив (`/meropriyatiya/arhiv/`). Источник не сломан,
+  данных на текущую дату не публикует.
+
+Итог: все три адреса доступны, обычный HTTP даёт оболочку/ошибку TLS — рабочий
+способ для них **CDP**; Medio Modo дополнительно читается через Tilda Store API.
+Сверка кандидатов до показа — `tools/check_known_lecture.py`; результат CDP-прохода
+в `data/monitor/cdp_three_2026-11-28.json`.
+
 ## Поисковик (websearch) 2026-11-28, прототип KAP-himiya-novogo-goda
 
 - Дата/время: 2026-11-28 ~17:14.

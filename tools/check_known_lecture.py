@@ -2,9 +2,10 @@
 r"""Обязательная проверка кандидата ДО вывода его в таблицу/очередь.
 
 Сверяет лекцию с **нашим сайтом** (локальный снимок «Элементов»
-``data/events.json``, из которого ``build.py`` собирает ``site/``) и с
-готовыми прототипами ``data/prototypes/*/prototype.json``. Живой elementy.ru
-в этой проверке не используется — см. `source-monitor` п. 2.
+``data/events.json``, из которого ``build.py`` собирает ``site/``), с
+готовыми прототипами ``data/prototypes/*/prototype.json`` и с операционным
+реестром решений ``data/sweep/known_events.json``. Живой elementy.ru в этой
+проверке не используется — см. `source-monitor` п. 2.
 
 Признаки совпадения:
 
@@ -31,6 +32,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS = os.path.join(ROOT, "data", "events.json")
 PROTOS = os.path.join(ROOT, "data", "prototypes")
+REG = os.path.join(ROOT, "data", "sweep", "known_events.json")
 
 MONTHS = {
     "января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5, "июня": 6,
@@ -110,8 +112,18 @@ def ids(candidate):
     return found
 
 
+def norm_url(value):
+    """Ссылка без схемы/«www»/концевого слеша — slug Medio Modo и т.п."""
+    u = html.unescape(str(value or "")).replace("\xa0", " ").replace("\ufeff", "").strip()
+    return re.sub(r"^https?://(www\.)?", "", u, flags=re.I).rstrip("/").lower()
+
+
+def url_keys(candidate):
+    return set(filter(None, (norm_url(u) for u in urls(candidate))))
+
+
 def load_known():
-    """Всё уже опубликованное на нашем сайте и все готовые прототипы."""
+    """Сайт, готовые прототипы и операционный реестр решений."""
     known = []
     for ev in jload(EVENTS, []):
         known.append({
@@ -133,6 +145,29 @@ def load_known():
             "url": str(d.get("url") or ""),
             "sources": d.get("sources") or [],
         })
+    # Реестр решений: ссылка может совпадать даже при отличающемся заголовке
+    # (Medio Modo «Новый год! С Сурдиным…» против «Новый год с Сурдиным…»).
+    reg = jload(REG, {})
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("url") and (node.get("title") or node.get("date")):
+                known.append({
+                    "kind": "реестр",
+                    "id": "реестр %s (%s)" % (node.get("key", "?"),
+                                              node.get("status", "?")),
+                    "date": str(node.get("date") or ""),
+                    "title": str(node.get("title") or ""),
+                    "url": str(node.get("url") or ""),
+                    "sources": [],
+                })
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(reg)
     return known
 
 
@@ -163,11 +198,15 @@ def find_in_known(candidate, known=None):
     known = known if known is not None else load_known()
     hits = []
     cids = ids(candidate)
+    curl = url_keys(candidate)
     cdate = parse_date(candidate.get("date") if isinstance(candidate, dict) else "")
     for entry in known:
         eids = ids(entry)
         if cids & eids:
-            hits.append(entry["id"] + " (тот же ID/ссылка)")
+            hits.append(entry["id"] + " (тот же ID)")
+            continue
+        if curl & url_keys(entry):
+            hits.append(entry["id"] + " (та же ссылка)")
             continue
         if cdate and titles_close(candidate.get("title", ""), entry["title"]):
             edate = parse_date(entry["date"])
