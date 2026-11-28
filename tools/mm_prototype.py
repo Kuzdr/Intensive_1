@@ -29,7 +29,8 @@ data/raw/mm_proto_data.py — там же словари VENUES (адресны�
     notes      : примечания к прототипу
     authors    : список ФИО лекторов (в авторском блоке берётся из authors.json)
     no_buy     : True — не добавлять строку «Стоимость билетов …»
-    no_contacts: True — не добавлять блок «Контакты организатора»
+    no_contacts: True — не добавлять блок «Контакты организатора»;
+    phone: телефон из страницы события (по умолчанию общий PHONE лектория)
 """
 import datetime
 import importlib.util
@@ -509,7 +510,8 @@ def extra_for(ev, cfg, venue):
                    'Купить билет</a>.</p>' % (price, ev["url"]))
     out.extend(nbsp_normalize(x) for x in (cfg.get("extra") or []))
     if not cfg.get("no_contacts"):
-        out.append("<p><b>Контакты организатора:</b> %s.</p>" % PHONE)
+        phone = cfg.get("phone") or PHONE
+        out.append("<p><b>Контакты организатора:</b> %s.</p>" % phone)
     out.append(venue["addr_html"])
     for t in ORG_LINKS:
         out.append(t.format(url=ev["url"]) if "{url}" in t else t)

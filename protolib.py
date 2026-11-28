@@ -341,11 +341,11 @@ def find_duplicate(p, evs):
         if ppeople and epeople and (ppeople & epeople):
             hits.append('автор')
         raw = ('%s %s' % ((e.get('detail_html') or ''), (e.get('url') or ''))).replace('\\', '/').lower()
-        loose = norm(raw)
+        loose_urls = source_urls(raw)
         for u in psrc:
-            # ищем и точную ссылку (festivalnauki.ru/program/x/), и её «мягкую»
-            # форму без знаков (festivalnauki ru program x) — HTML полон ссылок
-            if u in raw or norm(u) in loose:
+            # ищем точную ссылку с границей (не префикс!) и её «мягкую» форму
+            # без знаков (festivalnauki ru program x) — HTML полон ссылок
+            if url_in_text(u, raw) or norm(u) in loose_urls:
                 hits.append('ссылка на источник')
                 break
         if len(hits) >= 2:
@@ -360,6 +360,43 @@ def norm_url(u):
     u = re.sub(r'^https?://', '', u)
     u = re.sub(r'^(www\.)?', '', u)
     return u.rstrip('/')
+
+
+# Граница ссылки при поиске источника в events.json. Без проверки границы
+# короткий slug совпадал как ПРЕФИКС длинного: mediomodo.ru/drobyshevskij-piter
+# находился внутри mediomodo.ru/drobyshevskij-piter-dop, из-за чего новый
+# прототип MM-261220-drobyshevskij-piter скрывался как дубль 450967
+# (урок 28.11.2026).
+URL_END_ALLOW = set(' \t\r\n"\'<>)[]{}|,')
+URL_RE = re.compile(
+    r'(?:https?:)?//[^\s"\'<>\\)]+|'
+    r'(?<![0-9a-zа-я])(?:www\.)?[0-9a-zа-я.-]+\.[a-z]{2,}/[^\s"\'<>\\)]+',
+    re.I)
+
+
+def url_in_text(u, raw):
+    """Ссылка u есть в тексте ЦЕЛОЙ, а не началом другой ссылки."""
+    start = 0
+    while True:
+        i = raw.find(u, start)
+        if i < 0:
+            return False
+        j = i + len(u)
+        while j < len(raw) and raw[j] == '/':
+            j += 1
+        if j >= len(raw) or raw[j] in URL_END_ALLOW or raw[j] in '?#:':
+            return True
+        start = i + 1
+
+
+def source_urls(raw):
+    """Все ссылки из текста события — для сравнения без знаков пунктуации."""
+    out = set()
+    for m in URL_RE.finditer(raw):
+        u = norm_url(m.group(0).rstrip('.,;:!)]}'))
+        if u:
+            out.add(norm(u))
+    return out
 
 
 # ---------------------------------------------------------------- правка

@@ -3006,6 +3006,21 @@
           "last_seen": "2026-11-22",
           "updated": "",
           "prototype_id": "MM-270321-surdin-nn"
+        },
+        {
+          "key": "MM-261220-drobyshevskij-piter",
+          "date": "2026-12-20",
+          "time": "13:00",
+          "title": "Биологическое будущее человека",
+          "subtitle": "",
+          "author": "Станислав Дробышевский",
+          "url": "https://mediomodo.ru/drobyshevskij-piter",
+          "status": "added",
+          "note": "Решение пользователя 28.11.2026: добавить (кандидат CDP-прохода); дублей нет",
+          "first_seen": "2026-11-28",
+          "last_seen": "2026-11-28",
+          "updated": "",
+          "prototype_id": "MM-261220-drobyshevskij-piter"
         }
       ]
     },

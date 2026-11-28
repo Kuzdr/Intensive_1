@@ -1083,8 +1083,9 @@
       "links": [
         "https://mediomodo.ru/drobyshevskij-piter"
       ],
-      "status": "Не решено",
-      "note": "CDP-проход 28.11.2026: Нужно — научно-популярная лекция по биологии/антропологии"
+      "status": "Добавлено",
+      "note": "CDP-проход 28.11.2026: решение пользователя 28.11.2026 — добавить; гейт дублей check_known_lecture.py: НОВОЕ (похожая лекция 450940 30.11.2026 — другая дата и площадка); прототип data/prototypes/MM-261220-drobyshevskij-piter/prototype.json, аудит audit.md",
+      "prototype_id": "MM-261220-drobyshevskij-piter"
     },
     {
       "source": "site:mediomodo",

@@ -66,7 +66,10 @@
      «позавчера/назад» важнее календарной даты (урок 26.11.2026, КЦ ЗИЛ).
  21. МЕХАНИКА обязательной сверки до вывода в таблицу: кандидат проверяется
      по нашему сайту (data/events.json) и прототипам, близкие названия с той
-     же датой ловятся (урок 28.11.2026, 4102509 → «Элементы» 450561).
+     же датой ловятся (урок 28.11.2026, 4102509 → «Элементы» 450561);
+ 22. МЕХАНИКА дедупликации прототипов: ссылка-источник совпадает только
+     целиком, `.../piter` не считается ссылкой `.../piter-dop`
+     (урок 28.11.2026, MM-261220-drobyshevskij-piter и «Элементы» 450967).
 
 Требует PyYAML (проверка YAML детерминированным парсером, а не «на глаз»).
 
@@ -1234,6 +1237,60 @@ def check_known_gate() -> list:
     return problems
 
 
+def check_source_url_boundary() -> list:
+    """Ссылка-источник в дедупликации совпадает ЦЕЛОЙ, не по префиксу.
+
+    Урок 28.11.2026: `mediomodo.ru/drobyshevskij-piter` находился внутри
+    `mediomodo.ru/drobyshevskij-piter-dop` (450967), и новый прототип
+    MM-261220-drobyshevskij-piter скрывался как ложный дубль.
+    """
+    problems = []
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    try:
+        import protolib as PL
+    except Exception as exc:                        # noqa: BLE001
+        return ["не удалось импортировать protolib: %s" % exc]
+
+    def event(title, url, date="2026-12-20"):
+        return {"id": "450967", "date_iso": date, "title": title,
+                "lecturer": "Станислав Дробышевский",
+                "detail_html": '<p><a href="%s">Купить билет</a>.</p>' % url,
+                "url": "https://elementy.ru/events/450967/"}
+
+    proto = {"date_iso": "2026-12-20",
+             "title": "Биологическое будущее человека",
+             "lecturer": "Станислав Дробышевский",
+             "url": "https://mediomodo.ru/drobyshevskij-piter",
+             "sources": ["https://mediomodo.ru/drobyshevskij-piter"]}
+    cases = [
+        (event("Настоящий мужик. Как менялось представление о маскулинности",
+               "https://mediomodo.ru/drobyshevskij-piter-dop"),
+         False, "Slug-piter НЕ дубль slug-piter-dop"),
+        (event("Настоящий мужик. Как менялось представление о маскулинности",
+               "https://mediomodo.ru/drobyshevskij-piter"),
+         True, "тот же slug — дубль"),
+        (event("Настоящий мужик. Как менялось представление о маскулинности",
+               "https://mediomodo.ru/drobyshevskij-piter/"),
+         True, "тот же slug с завершающим слешем — дубль"),
+        (event("Настоящий мужик. Как менялось представление о маскулинности",
+               "https://mediomodo.ru/drobyshevskij-piter?p=1"),
+         True, "тот же slug с параметром — дубль"),
+        (event("Настоящий мужик. Как менялось представление о маскулинности",
+               "https://mediomodo.ru/drobyshevskij-piter-dop", "2026-12-21"),
+         False, "другая дата — не дубль"),
+    ]
+    for ev, want, label in cases:
+        hits, _ = PL.find_duplicate(proto, [ev])
+        got = bool(hits)
+        if got != want:
+            problems.append("дедупликация: %s — дубль=%s, ожидалось %s (%s)"
+                            % (label, got, want, hits))
+    if not os.path.isfile(os.path.join(ROOT, "protolib.py")):
+        problems.append("нет protolib.py")
+    return problems
+
+
 def main() -> None:
     if not os.path.isdir(SKILLS_DIR):
         print("нет каталога .opencode/skills")
@@ -1389,6 +1446,13 @@ def main() -> None:
 
     mech = check_known_gate()
     print("%s механика: сверка с сайтом/прототипами до вывода в таблицу"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_source_url_boundary()
+    print("%s механика: ссылка-источник не совпадает по префиксу"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
