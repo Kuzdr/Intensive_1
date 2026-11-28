@@ -64,6 +64,9 @@
  20. МЕХАНИКА «второй границы» Timepad: прошедшие в начале ленты
      пропускаются, стоп — на прошедшем после блока будущих, метки
      «позавчера/назад» важнее календарной даты (урок 26.11.2026, КЦ ЗИЛ).
+ 21. МЕХАНИКА обязательной сверки до вывода в таблицу: кандидат проверяется
+     по нашему сайту (data/events.json) и прототипам, близкие названия с той
+     же датой ловятся (урок 28.11.2026, 4102509 → «Элементы» 450561).
 
 Требует PyYAML (проверка YAML детерминированным парсером, а не «на глаз»).
 
@@ -1180,6 +1183,51 @@ def check_elementy_full_date() -> list:
     return problems
 
 
+def check_known_gate() -> list:
+    """Гейт «сначала сверка с сайтом/прототипами, потом таблица» (28.11.2026).
+
+    Воспроизводит урок `institut-filosofii 4102509`: простая подстрока
+    заголовка не находила опубликованное «Развитие концепции двух миров
+    в XIX–XXI веках» (450561). Сверка по дате+почти-названию обязана найти дубль.
+    """
+    problems = []
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    try:
+        import check_known_lecture as K
+    except Exception as exc:                        # noqa: BLE001
+        return ["не удалось импортировать check_known_lecture: %s" % exc]
+    known = [
+        {"kind": "сайт", "id": "Элементы 450561", "date": "2026-12-17",
+         "title": "Развитие концепции двух миров в XIX–XXI веках",
+         "url": "https://elementy.ru/events/450561/", "sources": []},
+        {"kind": "прототип", "id": "прототип TP-4074523", "date": "2026-12-19",
+         "title": "Вечерние наблюдения Луны и Венеры в телескоп",
+         "url": "", "sources": ["https://astrocamp.timepad.ru/event/4074523/"]},
+    ]
+    cases = [
+        ({"title": "Развитие концепции двух миров в XIX–XX веках",
+          "date": "2026-12-17", "url": "https://institut-filosofii--2026.timepad.ru/event/4102509/"},
+         True, "XIX–XX против XIX–XXI в тот же день"),
+        ({"title": "Вечерние наблюдения Луны и Венеры в телескоп",
+          "date": "17 декабря c 19:00", "url": "https://astrocamp.timepad.ru/event/4074523/"},
+         True, "тот же Timepad ID"),
+        ({"title": "Развитие концепции двух миров в XIX–XX веках",
+          "date": "2026-12-18", "url": ""},
+         False, "похожее название в другой день"),
+        ({"title": "Лекция о происхождении персидских ковров",
+          "date": "2027-02-01", "url": ""},
+         False, "новая лекция"),
+    ]
+    for candidate, want, label in cases:
+        got = bool(K.find_in_known(candidate, known))
+        if got != want:
+            problems.append("гейт сверки: %s — результат %s, ожидалось %s"
+                            % (label, got, want))
+    if not os.path.isfile(os.path.join(ROOT, "tools", "check_known_lecture.py")):
+        problems.append("нет tools/check_known_lecture.py")
+    return problems
+
+
 def main() -> None:
     if not os.path.isdir(SKILLS_DIR):
         print("нет каталога .opencode/skills")
@@ -1328,6 +1376,13 @@ def main() -> None:
 
     mech = check_elementy_full_date()
     print("%s механика: полная дата с годом в афише «Элементов»"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_known_gate()
+    print("%s механика: сверка с сайтом/прототипами до вывода в таблицу"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)

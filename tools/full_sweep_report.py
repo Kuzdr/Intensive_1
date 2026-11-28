@@ -13,7 +13,7 @@ r"""Отчёт полного обхода источников (кроме «А
   сверка с уже опубликованным и уже решённым.
 
 Классификация «Нужно / Сомнительные / Не нужно» делается сначала по списку,
-потом по реестрам (правила sсills/source-monitor).
+потом по реестрам (правила скилла `source-monitor`).
 
     python -X utf8 tools\full_sweep_report.py --date 2026-11-28 --dry-run
     python -X utf8 tools\full_sweep_report.py --date 2026-11-28
@@ -36,6 +36,9 @@ RAW = os.path.join(ROOT, "data", "raw", "cdp")
 MON = os.path.join(ROOT, "data", "monitor")
 SWEEP = os.path.join(ROOT, "data", "sweep")
 PROTOS = os.path.join(ROOT, "data", "prototypes")
+
+# Обязательная сверка с нашим сайтом/прототипами до вывода кандидатов в таблицу.
+from check_known_lecture import load_known, find_in_known
 
 NO_WORDS = (
     "концерт", "спектакль", "квиз", "прогулка",
@@ -402,6 +405,7 @@ def primary(card):
 
 def classify(cards):
     ids, titles = known_index()
+    site_known = load_known()
     seen = {}
     seen_titles = {}
     result = []
@@ -444,6 +448,12 @@ def classify(cards):
                     break
             if match:
                 group, reason = "Уже обработано", "дубль по названию: " + match
+        # ГЕЙТ до показа таблицы: сверка с нашим сайтом и готовыми прототипами.
+        # Ловит близкие названия с той же датой (4102509 → «Элементы» 450561),
+        # которые не ловятся простой подстрокой заголовка.
+        site_hits = find_in_known(card, site_known)
+        if site_hits and group != "Не нужно":
+            group, reason = "Уже обработано", "уже на сайте/в прототипе: " + ", ".join(site_hits)
         # Решения пользователя — поверх автоматической классификации.
         all_ids = [str(key)] + [str(x) for x in card.get("also_ids", [])]
         for candidate_id in all_ids:

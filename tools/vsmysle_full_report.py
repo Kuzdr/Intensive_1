@@ -30,6 +30,7 @@ except ImportError:
     BeautifulSoup = None
 from full_sweep_report import day_month, event_core, norm
 from apply_sweep_decisions import PUBLISHED
+from check_known_lecture import load_known, find_in_known
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MON = os.path.join(ROOT, "data", "monitor")
@@ -126,28 +127,13 @@ def timepad_rows(date):
 
 
 def known_events():
-    """Уже опубликованное и уже описанное — чтобы не предлагать заново."""
-    known = []
-    for e in jload(os.path.join(ROOT, "data", "events.json"), []):
-        known.append(("Элементы " + str(e.get("id")), str(e.get("date_iso") or e.get("date") or ""),
-                      str(e.get("title") or "")))
-    for path in glob.glob(os.path.join(PROTOS, "*", "prototype.json")):
-        d = jload(path, {})
-        known.append((os.path.basename(os.path.dirname(path)),
-                      str(d.get("date_iso") or ""), str(d.get("title") or "")))
-    return known
+    """Снимок нашего сайта + готовые прототипы (обязательная сверка до таблицы)."""
+    return load_known()
 
 
 def find_known(row, known):
-    core = event_core(row["title"])
-    hits = []
-    for key, date, title in known:
-        if date and date != row["date"]:
-            continue
-        t = event_core(title)
-        if core and t and (core in t or t in core):
-            hits.append(key)
-    return hits
+    """Ищем и по дате+названию, и по ID/ссылке; ловим XIX–XX против XIX–XXI."""
+    return find_in_known(row, known)
 
 
 def parse_dm(s):
