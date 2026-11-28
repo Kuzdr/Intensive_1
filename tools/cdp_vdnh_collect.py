@@ -40,6 +40,9 @@ class Browser(object):
             url,
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.ws = WS(wait_target(needle)["webSocketDebuggerUrl"])
+        # Фильтр и «Показать ещё» на vdnh.ru могут держать JS дольше 20 с
+        # (гидрация Nuxt + несколько await sleep) — штатный таймаут WS мал.
+        self.ws.sock.settimeout(90)
         self.n = 10
         for _ in range(wait):
             if self.evaljs("document.readyState") == "complete" and len(
@@ -84,6 +87,19 @@ class Browser(object):
             self.ws.close()
         finally:
             self.proc.terminate()
+
+
+def wait_cards(b, timeout=45, need=4):
+    """Nuxt размонтирует скелетоны и показывает карточки с задержкой."""
+    for _ in range(timeout):
+        try:
+            count = len(b.cards())
+        except Exception:
+            count = 0
+        if count >= need:
+            return count
+        time.sleep(1)
+    return count
 
 
 PROBE_JS = r"""JSON.stringify({
@@ -169,8 +185,10 @@ def main():
             js = io.open(a.jsfile, encoding="utf-8").read()
             print(b.evaljs(js))
         else:
+            count = wait_cards(b)
+            print("Карточек после гидрации:", count)
             path = b.save("%s_before_filter" % a.tag)
-            print("DOM до фильтра:", os.path.relpath(path, ROOT), "карточек:", len(b.cards()))
+            print("DOM до фильтра:", os.path.relpath(path, ROOT), "карточек:", count)
             if "/events/" in a.url and "/lektorij/" not in a.url:
                 # Полная афиша: ждём гидрацию, открываем панель фильтров,
                 # выбираем тип «Лекции» и нажимаем «Применить» — всё внутри JS,
@@ -183,6 +201,7 @@ def main():
                 # Страница Лектория: отдельного фильтра нет, все карточки — лекторий.
                 print("Лекторий: фильтр не требуется, собираем все карточки страницы")
             time.sleep(4)
+            wait_cards(b, timeout=25, need=1)
             path = b.save("%s_step0" % a.tag)
             cards = b.cards()
             print("После фильтра:", os.path.relpath(path, ROOT), "карточек:", len(cards))

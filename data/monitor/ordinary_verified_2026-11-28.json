@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-28",
+  "note": "Результат фоновой проверки обычных сайтов и API (агент 28.11.2026). Отбор — с 28.11.2026 включительно. Прототипы не создавались. Эти кандидаты точнее, чем эвристика по заголовкам из ordinary_sites_2026-11-28.json, и заменяют её в отчёте и pending.",
+  "candidates": [
+    {
+      "group": "Нужно",
+      "date": "14.12.2026",
+      "title": "Роль биосферы в глобальном потеплении",
+      "lecturer": "Владимир Фридман",
+      "source": "site:nekrasovka",
+      "source_label": "Некрасовка (афиша)",
+      "external_id": "NK-9247",
+      "url": "https://nekrasovka.ru/afisha/14-12-2026/9247",
+      "why": "научно-популярная лекция о климате"
+    },
+    {
+      "group": "Нужно",
+      "date": "05.12.2026",
+      "title": "Будущее со всеми и для всех: футурология русского космизма",
+      "lecturer": "Анастасия Гачева",
+      "source": "site:yeltsin-ekb",
+      "source_label": "Ельцин Центр (Екатеринбург, лекции)",
+      "external_id": "ELT-56562",
+      "url": "https://yeltsin.ru/affair/anastasiya-gacheva-budushee-so-vsemi-i-dlya-vseh-futurologiya-russkogo-kosmizma/?id=56562",
+      "why": "научно-популярная лекция"
+    },
+    {
+      "group": "Нужно",
+      "date": "24.12.2026",
+      "title": "Открытия по ошибке. Как случайности меняли науку",
+      "lecturer": "Алексей Паевский",
+      "source": "site:yeltsin-ekb",
+      "source_label": "Ельцин Центр (Екатеринбург, лекции)",
+      "external_id": "ELT-56531",
+      "url": "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/?id=56531",
+      "why": "научно-популярная лекция"
+    },
+    {
+      "group": "Нужно",
+      "date": "17.12.2026",
+      "title": "Города как арены микроэволюционных процессов",
+      "lecturer": "Учительский клуб",
+      "source": "site:darwinmuseum",
+      "source_label": "Дарвиновский музей",
+      "external_id": "DWM-uchitelskij-klub",
+      "url": "https://www.darwinmuseum.ru/projects/event/uchitel-skij-klub",
+      "why": "научно-популярная лекция"
+    },
+    {
+      "group": "Нужно",
+      "date": "25.12.2026",
+      "title": "Химия Нового года: аромат, свет и праздничные чудеса",
+      "lecturer": "Демид Иванов",
+      "source": "site:kapitsa",
+      "source_label": "Капица (сайт, лекции)",
+      "external_id": "KAP-himiya-novogo-goda",
+      "url": "https://kapitsa.center/lectures/himiya-novogo-goda-aromat-svet-i-prazdnichnye-chudesa/",
+      "why": "научно-популярная лекция"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "05.12.2026",
+      "title": "Рождение русской кухни",
+      "lecturer": "Ольга Сюткина",
+      "source": "site:lectory2",
+      "source_label": "Живой город (сайт)",
+      "external_id": "ZG-1010",
+      "url": "https://lectory2.ru/#lecture_1010",
+      "why": "лекция + мастер-класс; тема требует подтверждения"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "30.11.2026",
+      "title": "Один день из жизни Петербурга XIX века",
+      "lecturer": "Ксения Самойлова",
+      "source": "site:herzen",
+      "source_label": "Открытый кампус Герцена",
+      "external_id": "HER-71445",
+      "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/71445/",
+      "why": "история быта, узкая гуманитарная тема"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "01.12.2026",
+      "title": "Государство и театр в эпоху революции",
+      "lecturer": "",
+      "source": "site:herzen",
+      "source_label": "Открытый кампус Герцена",
+      "external_id": "HER-73486",
+      "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/73486/",
+      "why": "узкая гуманитарная тема"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "28.11.2026",
+      "title": "Анатомия киберпреступлений: самые неуловимые киберпреступники",
+      "lecturer": "",
+      "source": "site:cryptography",
+      "source_label": "Музей криптографии",
+      "external_id": "CRY-otkrytyj-podkast",
+      "url": "https://cryptography-museum.ru/events/otkrytyj-podkast-anatomija-kiberprestuplenij-samye-neulovimye-kiberprestupniki-16",
+      "why": "формат открытого подкаста/спецпрограммы"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "28.11.2026",
+      "title": "Век информации",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-vek-informatsii",
+      "url": "https://polymus.ru/pages/calendar",
+      "why": "абонемент выходного дня, серия"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "29.11.2026",
+      "title": "Луна и Земля",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-luna-i-zemlya",
+      "url": "https://polymus.ru/events/detail/luna-i-zemlya",
+      "why": "мастер-класс"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "02.12.2026",
+      "title": "Пиксель и смальта",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-piksel-i-smalta",
+      "url": "https://polymus.ru/events/detail/piksel-i-smalta",
+      "why": "мастер-класс"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "05.12.2026",
+      "title": "Новогодний дизайн: биоукрашения",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-biougkrasheniya",
+      "url": "https://polymus.ru/pages/calendar",
+      "why": "мастер-класс"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "06.12.2026",
+      "title": "Магия движения: иллюзия и анимация",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-magiya-dvizheniya",
+      "url": "https://polymus.ru/pages/calendar",
+      "why": "короткий формат"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "06.12.2026",
+      "title": "БЭСМ-6: главный компьютер советской науки",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-besm-6",
+      "url": "https://polymus.ru/pages/calendar",
+      "why": "короткий формат"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "11.12.2026",
+      "title": "Библиотека Феофана Прокоповича как часть наследия Великого Новгорода",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-feofan",
+      "url": "https://polymus.ru/events/detail/biblioteka-feofana-prokopovicha-kak-chast-naslediya-velikogo-novgoroda",
+      "why": "краеведение, короткий формат"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "19.12.2026",
+      "title": "Научная ёлка «Тайны времени»",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-elka-vremya",
+      "url": "https://polymus.ru/pages/calendar",
+      "why": "детский фестиваль"
+    },
+    {
+      "group": "Сомнительные",
+      "date": "23.12.2026",
+      "title": "Научная ёлка в Великом Новгороде",
+      "lecturer": "",
+      "source": "site:polymus",
+      "source_label": "Политех — календарь/афиша",
+      "external_id": "PM-elka-novgorod",
+      "url": "https://polymus.ru/pages/calendar",
+      "why": "детский фестиваль"
+    }
+  ],
+  "needs_cdp": [
+    {
+      "url": "https://mediomodo.ru/catalog",
+      "attempts": "webfetch ×2 + Python HTTP ×1",
+      "result": "HTTP 200, но только оболочка с кнопкой «Load more»; карточек в HTML нет"
+    },
+    {
+      "url": "https://moscowzoo.ru/education/open-lecture",
+      "attempts": "webfetch + Python HTTP + verify=False + проба API",
+      "result": "SPA <div id=\"root\"></div>; проба API без cda → HTTP 403"
+    },
+    {
+      "url": "https://naukann.ru/meropriyatiya/",
+      "attempts": "webfetch ×2 + Python HTTP verify=True/False",
+      "result": "Transport error / SSLError: UNEXPECTED_EOF_WHILE_READING"
+    }
+  ],
+  "checked_ok": [
+    "zilcc.ru/afisha (API eventapi.zilcc.ru, 70 будущих, новых 0)",
+    "pryamaya.ru (39 будущих, новых 0)",
+    "lectory2.ru (API, 10 будущих, новых 1)",
+    "neurocampus.su (0 будущих)",
+    "herzen.spb.ru (4 будущих, новых 2)",
+    "sdnt-project.herzen.spb.ru (0 будущих)",
+    "nekrasovka.ru (80 будущих, новых 1)",
+    "polymus.ru (11 будущих, новых 9; расхождение 10 vs 11 закрыто корректным разбором дат дд.мм.гггг)",
+    "darwinmuseum.ru (2 будущих, новых 1)",
+    "school.spbstu.ru (1 будущая, новых 0)",
+    "planetarium-moscow.ru (1 будущая, новых 0)",
+    "kapitsa.center (2 будущих, новых 1)",
+    "yeltsin.ru Екб/Москва (7 и 9 будущих, новых 2 и 0)",
+    "cryptography-museum.ru (4 будущих, новых 1)",
+    "vsmysle.spb.ru (34 будущих, все страницы, новых 0)"
+  ]
+}

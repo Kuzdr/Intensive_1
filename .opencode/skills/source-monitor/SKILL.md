@@ -117,7 +117,7 @@ description: "Мониторинг источников из data/sources_list.m
 Использовать существующие инструменты репозитория:
 
 - `tools/cdp_read.py`, `tools/timepad_parse.py` — **обязательный путь** для `*.timepad.ru` (Edge + CDP), кэши в `data/raw/cdp/`.
-- `tools/cdp_vdnh_collect.py` — обход `vdnh.ru` через Edge/CDP: фильтр «Все фильтры» → «Лекции» → «Применить», подгрузка «Показать еще», снимки DOM и карточек.
+- `tools/cdp_vdnh_collect.py` — обход `vdnh.ru` через Edge/CDP: фильтр «Все фильтры» → «Лекции» → «Применить», подгрузка «Показать еще», снимки DOM и карточек. Таймаут CDP-клиента увеличен до 90 с и добавлено ожидание гидрации Vue (`wait_cards`): без этого страница отдавала только скелетоны. Для случая, когда карточки так и не отрисовались, но данные пришли в серверном payload, используется `tools/vdnh_nuxt_read.py` (разбор `__NUXT_DATA__` через `NuxtData` из `tools/scrape_polymus.py`).
 - `tools/cdp_vdnh_timepad_collect.py` — обход пяти Timepad-лент ВДНХ через Edge/CDP **с остановкой на «второй границе»**: прошедшие в начале ленты пропускаются, стоп — на прошедшем после будущих. Функции `is_past()`/`parse_cards()`/`select_future_cards()` пригодны для любой Timepad-афиши, не только ВДНХ (урок КЦ ЗИЛ 26.11.2026). У ВДНХ будущие закончились на `page=2`, страницы `page=3..` не открываем.
 - `tools/cdp_arhe_timepad_collect.py` (28.11.2026) — то же для **двух лент «Архэ»** (`arhe-events`, `tsentr-arhe-v-sankt-peter`), результат в `data/raw/cdp/arhe_timepad_all_cards.json`; использует те же функции остановки.
 - `tools/vdnh_monitor_report.py` — сводка по сохранённым снимкам без сети: дедупликация, сверка с `data/events.json`, прототипами **и реестром `data/sweep/known_events.json`**, запись отчёта (например, `run_vdnh_2026-11-26.md`), списка «не нужно» и файлов `known_by_source.json`, `pending.json` в каталоге `data/monitor/`. Флаг `--dry-run` печатает классификацию, не перезаписывая файлы.
@@ -126,7 +126,18 @@ description: "Мониторинг источников из data/sources_list.m
 - `scrape.py`, `build.py`, `serve.py` — обновление/сборка локального сайта для сверки.
 - При появлении повторяющихся операций создавать вспомогательные скрипты в `tools/` (например нормализация URL, сравнение списков ID, генерация отчётов по очередям) и **ссылаться на них здесь**.
 
-Новые скрипты (планируется добавить по мере нужды): утилиты для чтения/записи `known_by_source.json`, сборки отчёта и очередей, извлечения ID из URL Timepad/ВДНХ и др. После создания скриптов указывать их имена в этом разделе.
+**Полный обход всех источников (28.11.2026)** — готовые сценарии для повторного запуска, все сохранены в `tools/`:
+
+1. `python -X utf8 tools\sweep_timepad_all.py` — CDP-обход **всех** Timepad-лент из `data/sources_list.md`, кроме двух лент «Архэ», плюс лента Института океанологии из `data/sweep/lectories.json`. Снимки — `data/raw/cdp/sweep_2026-11-28_cards.json` (имя содержит дату обхода).
+2. `python -X utf8 tools\cdp_vdnh_collect.py collect --tag afisha --clicks 14` и `... collect --url https://vdnh.ru/lektorij/ --tag lektorij --clicks 14` — афиша и лекторий ВДНХ.
+3. `python -X utf8 tools\sweep_ordinary_sites.py --date <дата>` — свежие HTTP-запросы ко всем обычным HTML-страницам-афишам (кроме Timepad, ВДНХ, «Архэ» и «Элементов»). Снимки — `data/raw/sites/2026-11-28/`, результат — `data/monitor/ordinary_sites_2026-11-28.json` (дата в имени). Умеет кодировать кириллицу в URL и повторять запрос без проверки TLS при кривом сертификате; ошибки пишет в `availability_log.md`.
+4. `python -X utf8 tools\full_sweep_report.py --date <дата> [--dry-run --show-all]` — объединяет снимки Timepad/ВДНХ/обычных сайтов, классифицирует (Нужно / Сомнительные / Не нужно / Уже обработано), сверяет с реестрами и прототипами, пишет `data/monitor/full_sweep_2026-11-28.md`, `data/monitor/not_needed_2026-11-28.json`, `data/monitor/registry_candidates_2026-11-28.json` (суффикс — дата обхода) и добавляет нерешённые в `pending.json`.
+
+**Приоритет проверенных данных.** Если есть `data/monitor/ordinary_verified_2026-11-28.json` (результат ручной/API-проверки, имя с датой обхода), отчёт берёт оттуда кандидатов с точными датами и ссылками, а не эвристику по заголовкам из `data/monitor/ordinary_sites_2026-11-28.json`; черновые записи `site:*` при этом удаляются из `pending.json`. Повторный запуск отчёта идемпотентен.
+
+**Три источника требуют CDP/ручного просмотра** (HTTP отвечает, но событий в HTML нет): `mediomodo.ru/catalog` (только оболочка с «Load more»), `moscowzoo.ru/education/open-lecture` (SPA + 403 на пробу API), `naukann.ru/meropriyatiya/` (Transport error / SSL EOF). Зафиксировано в `availability_log.md`; при следующем обходе читать через Edge/CDP.
+
+**Важно:** `tools/vdnh_monitor_report.py` жёстко использует `TODAY = date(2026, 11, 26)` и перезаписывает `run_vdnh_2026-11-26.md`; запускать его без адаптации под текущую дату нельзя.
 
 ## Вывод пользователю (формат результата обзора)
 

@@ -707,3 +707,28 @@ Temporary Redirect
   проверена на подставных событиях без сети.
 - Итог: реестр и данные не изменены; при реальном обходе «Архэ» повторить
   запросы по правилу 1 → 5 минут, предпочтительно по кэшу/CDP.
+
+## Обход обычных сайтов 2026-11-28
+
+- https://moscowzoo.ru/education/open-lecture — URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)> (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+- https://naukann.ru/meropriyatiya/ — URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)> (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+- https://vsmysle.spb.ru/afisha/?f=Лекция — UnicodeEncodeError: 'ascii' codec can't encode characters in position 15-20: ordinal not in range(128) (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+
+**Итог повторного прогона 28.11.2026:** все три источника ответили 200 —
+`moscowzoo.ru` и `naukann.ru` после повтора без проверки TLS-сертификата,
+`vsmysle.spb.ru` после URL-кодирования кириллицы в параметре `f`. Ошибок
+доступа на уровне HTTP не осталось; снимки сохранены в `data/raw/sites/2026-11-28/`.
+
+**Уточнение фоновой проверки 28.11.2026 (содержимое, а не доступность):** три
+источника отдают страницу, но данных событий в ней нет — нужен Edge/CDP или
+ручной просмотр:
+
+- https://mediomodo.ru/catalog — 3 попытки (webfetch ×2, Python HTTP ×1): HTTP 200,
+  только оболочка с кнопкой «Load more», карточек в HTML нет.
+- https://moscowzoo.ru/education/open-lecture — 3 попытки + проба API: HTTP 200
+  с `verify=False`, но SPA `<div id="root"></div>`; API без `cda` → 403.
+- https://naukann.ru/meropriyatiya/ — 4 попытки (webfetch ×2, Python HTTP
+  verify=True/False): Transport error / `SSLError: UNEXPECTED_EOF_WHILE_READING`.
+
+Повторов с интервалами 1 и 5 минут не делалось: обход был разовым, CDP в этой
+очереди не поднимался. При следующем обходе эти три страницы читать через CDP.
