@@ -245,6 +245,46 @@ def check_nbsp_case() -> list:
     return problems
 
 
+def check_mm_nbsp_generation() -> list:
+    """Генератор Medio Modo: nbsp после однобуквенных и перед числом.
+
+    Урок 28.11.2026 (прототип `MM-261220-nikita-obraztsov-spb`): в
+    `nbsp_normalize()` списки были нижнего регистра и требовали букву после
+    слова, поэтому «В Советском…», «с 1991», «с 31», «с 2» проходили без
+    nbsp, а валидатор их ловил уже в готовом прототипе.
+    """
+    import importlib.util
+
+    problems = []
+    path = os.path.join(ROOT, "tools", "mm_prototype.py")
+    if not os.path.isfile(path):
+        return ["нет tools/mm_prototype.py"]
+    spec = importlib.util.spec_from_file_location("_mm_nbsp", path)
+    mm = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mm)
+    except Exception as e:                       # noqa: BLE001
+        return ["tools/mm_prototype.py не импортируется: %s" % e]
+    cases = [
+        ("В Советском Союзе", "В&nbsp;Советском Союзе",
+         "заглавная «В» в начале абзаца"),
+        ("Спойлер: с 1991 по 2008", "Спойлер: с&nbsp;1991&nbsp;по 2008",
+         "однобуквенное «с» перед годом; число+слово по общему правилу"),
+        ("выросла с 31 до 72", "выросла с&nbsp;31&nbsp;до 72",
+         "однобуквенное «с» перед числом; число+слово по общему правилу"),
+        ("месяц — с 2 до 7", "месяц&nbsp;— с&nbsp;2&nbsp;до 7",
+         "однобуквенное «с» после тире; число+слово по общему правилу"),
+    ]
+    for src, want, comment in cases:
+        got = mm.nbsp_normalize(src)
+        if want not in got:
+            problems.append("генератор не поставил nbsp в %r: %r (%s)"
+                            % (src, got, comment))
+    if "по&nbsp;1762" in mm.nbsp_normalize("по 1762 год"):
+        problems.append("двухбуквенное «по» не должно получать nbsp перед числом")
+    return problems
+
+
 def check_source_ids() -> list:
     """Кнопка ID источника распознаётся только там,
     где ID есть (и не берёт лишних кнопок).
@@ -1320,6 +1360,13 @@ def main() -> None:
 
     mech = check_nbsp_case()
     print("%s механика: правила nbsp учитывают регистр букв"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_mm_nbsp_generation()
+    print("%s механика: генератор Medio Modo — nbsp после однобуквенных и перед числом"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)

@@ -272,8 +272,10 @@ def nbsp_normalize(t, skip_verbatim=False):
     t = re.sub(r"[ \t]{2,}", " ", t)
 
     def fix(chunk):
-        # 1) после однобуквенных предлогов и союзов
-        chunk = re.sub(r"(?<![%s])([%s]) (?=[%s])" % (CYR, ONE_LETTER, CYR),
+        # 1) после однобуквенных предлогов и союзов — в любом регистре и перед
+        # числом тоже (урок 28.11.2026: «В Советском…», «с 1991», «с 31»).
+        chunk = re.sub(r"(?<![%s])([%s]) (?=[%s0-9])"
+                       % (CYR, ONE_LETTER + ONE_LETTER.upper(), CYR),
                        r"\1&nbsp;", chunk)
         # 2) перед тире в середине предложения (после тире — обычный пробел)
         chunk = re.sub(r"([%s0-9»)]+) —" % CYR, r"\1&nbsp;—", chunk)
