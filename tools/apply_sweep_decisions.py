@@ -64,7 +64,7 @@ TP_LECTORY = {
     "4325240": "zil", "3585653": "yeltsin-ekb", "2658937": "yeltsin-ekb",
     "4323829": "yeltsin-ekb", "4313651": "spbstuni", "4323603": "spbstuni",
     "4317001": "yadro-engineer", "4288588": "vdnh",
-    "4102509": "institut-filosofii", "4074523": "astrocamp",
+    "4102509": "institut-filosofii",
     "4326884": "medtech", "4323152": "your-sector-of-space",
     "4328296": "yeltsin-ekb", "4311992": "vsmysle",
     "4329028": "vsmysle", "4313389": "vsmysle",

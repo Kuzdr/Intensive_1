@@ -73,7 +73,11 @@
  23. МЕХАНИКА знака «№»: между ним и числом не бывает пробела (обычного
      или `&nbsp;`), `--fix` убирает его (урок 29.11.2026, ELT-56562);
  24. МЕХАНИКА возраста: «12+» в описании/доп. информации ловится, «18+»
-     в доп. информации и возраст детской лекции — нет (урок ELT-56562).
+     в доп. информации и возраст детской лекции — нет (урок ELT-56562);
+ 25. МЕХАНИКА характеристики автора: регалии без курсива в упоминании
+     (тег 22) и дубль абзаца «Имя — характеристика», если она уже есть
+     в анонсе (тег 23), ловятся; «Экскурсия» не путается с «экскурсовод»
+     (урок 29.11.2026, прототип TP-4288588).
 
 Требует PyYAML (проверка YAML детерминированным парсером, а не «на глаз»).
 
@@ -934,6 +938,53 @@ def check_number_sign_and_age() -> list:
     return problems
 
 
+def check_author_char_and_dup() -> list:
+    """Характеристика курсивом в КАЖДОМ упоминании и запрет дубля (29.11.2026).
+
+    Урок прототипа TP-4288588: в анонсе «…на экскурсии-лекции экскурсовода
+    Центра … Александра Локалова» характеристика осталась без `<i>`, а в
+    конце был ещё абзац «Александр Локалов&nbsp;— экскурсовод центра…».
+    Валидатор тогда не находил ни того, ни другого. Теперь это теги 22 и 23.
+    """
+    cp, problems = _load_cp("_cp_author_char")
+    if cp is None:
+        return problems
+    author = {"name": "Александр Локалов",
+              "fields": [{"n": "7.4",
+                          "value": "Экскурсовод центра «Космонавтика и авиация»."}]}
+    ok_desc = ("<p>Узнаем вместе на экскурсии-лекции <i>экскурсовода Центра "
+               "«Космонавтика и&nbsp;авиация»</i> "
+               "<b><i>Александра Локалова</i></b>.</p>")
+    bad_desc = ("<p>Узнаем вместе на экскурсии-лекции экскурсовода Центра "
+                "«Космонавтика и&nbsp;авиация» "
+                "<b><i>Александра Локалова</i></b>.</p>")
+    dup_desc = (bad_desc + "\n\n<p><b><i>Александр Локалов</i></b>&nbsp;— "
+                "<i>экскурсовод центра «Космонавтика и&nbsp;авиация»</i>.</p>")
+    cases = [
+        (ok_desc, False, False, "курсив, дубля нет — верно"),
+        (bad_desc, True, False, "характеристика без курсива — ошибка 22"),
+        (dup_desc, True, True, "нет курсива и есть дубль — ошибки 22 и 23"),
+        ("<p>Экскурсия-лекция <b><i>Александра Локалова</i> «Закат»</b>.</p>",
+         False, False, "«Экскурсия» — не характеристика"),
+        ("<p><b><i>Александр Локалов</i></b>&nbsp;— "
+         "<i>экскурсовод центра «Космонавтика и авиация»</i>.</p>",
+         False, False, "абзац автора без повтора в анонсе — верно"),
+    ]
+    for desc, want_char, want_dup, comment in cases:
+        proto = {"desc_html": desc, "authors": [author]}
+        hit_char = bool(cp.author_char_not_italic(proto))
+        hit_dup = bool(cp.author_desc_paragraph_duplicate(proto))
+        if hit_char != want_char or hit_dup != want_dup:
+            problems.append("проверка характеристики/дубля дала %s/%s, "
+                            "ожидалось %s/%s (%s)"
+                            % (hit_char, hit_dup, want_char, want_dup, comment))
+    proto = {"desc_html": bad_desc, "authors": [author],
+             "verbatim_fragments": [bad_desc]}
+    if cp.author_char_not_italic(proto):
+        problems.append("курсив внутри verbatim_fragments проверяться не должен")
+    return problems
+
+
 def check_elementy_scope() -> list:
     """Только своё событие при разборе «Элементов»; образцы — с марта 2026.
 
@@ -1316,9 +1367,9 @@ def check_known_gate() -> list:
         {"kind": "сайт", "id": "Элементы 450561", "date": "2026-12-17",
          "title": "Развитие концепции двух миров в XIX–XXI веках",
          "url": "https://elementy.ru/events/450561/", "sources": []},
-        {"kind": "прототип", "id": "прототип TP-4074523", "date": "2026-12-19",
-         "title": "Вечерние наблюдения Луны и Венеры в телескоп",
-         "url": "", "sources": ["https://astrocamp.timepad.ru/event/4074523/"]},
+        {"kind": "прототип", "id": "прототип TEST-9999", "date": "2026-12-19",
+         "title": "Тестовая лекция о наблюдательной астрономии",
+         "url": "", "sources": ["https://test.timepad.ru/event/9999999/"]},
         {"kind": "реестр", "id": "реестр MM-261211-ng-msk (duplicate)",
          "date": "2026-12-11", "title": "Новый год с Сурдиным и Семихатовым",
          "url": "https://mediomodo.ru/ss-msk", "sources": []},
@@ -1327,8 +1378,8 @@ def check_known_gate() -> list:
         ({"title": "Развитие концепции двух миров в XIX–XX веках",
           "date": "2026-12-17", "url": "https://institut-filosofii--2026.timepad.ru/event/4102509/"},
          True, "XIX–XX против XIX–XXI в тот же день"),
-        ({"title": "Вечерние наблюдения Луны и Венеры в телескоп",
-          "date": "17 декабря c 19:00", "url": "https://astrocamp.timepad.ru/event/4074523/"},
+        ({"title": "Тестовая лекция о наблюдательной астрономии",
+          "date": "17 декабря c 19:00", "url": "https://test.timepad.ru/event/9999999/"},
          True, "тот же Timepad ID"),
         ({"title": "Новый год! С Владимиром Сурдиным и Алексеем Семихатовым!",
           "date": "2026-12-11", "url": "https://mediomodo.ru/ss-msk"},
@@ -1531,6 +1582,13 @@ def main() -> None:
 
     mech = check_number_sign_and_age()
     print("%s механика: «№» без пробела и возраст только в поле 12"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_author_char_and_dup()
+    print("%s механика: характеристика автора курсивом и запрет дубля"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)

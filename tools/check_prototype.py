@@ -20,8 +20,10 @@
 блок автора), дополнительно проверяет поле 1 «Привязка» по формуле и ловит
 зал/аудиторию в полях 2/8 и в первом абзаце шапки (тег 17), пункты
 перечисления тире в `<p>` (тег 18), рассогласование «ОНЛАЙН» в описании
-и полях 2/8 (тег 19), пробел после «№» (тег 20) и возрастные пометки
-в описании/доп. информации вместо поля 12 (тег 21).
+и полях 2/8 (тег 19), пробел после «№» (тег 20), возрастные пометки
+в описании/доп. информации вместо поля 12 (тег 21), характеристику автора
+без курсива в упоминании (тег 22) и дублирующий абзац «Имя — характеристика»,
+если она уже есть в тексте анонса (тег 23).
 Второй — для проверки текста, набранного в чат.
 
 С ключом --fix скрипт ПЕРЕД проверкой применяет механические автоправки
@@ -1263,7 +1265,7 @@ def author_mentions_unhighlighted(proto: dict, sel=None) -> list:
     desc = (proto or {}).get("desc_html") or ""
     if not desc:
         return []
-    vrange = verbatim_ranges(desc, (proto or {}).get("verbatim_fragments"))
+    vrange = _raw_verbatim_ranges(desc, (proto or {}).get("verbatim_fragments"))
     out = []
     for a in (proto or {}).get("authors") or []:
         name = (a.get("name") or "").strip()
@@ -1294,7 +1296,7 @@ def author_inflected_mentions(proto: dict, sel=None) -> list:
     desc = (proto or {}).get("desc_html") or ""
     if not desc:
         return []
-    vrange = verbatim_ranges(desc, (proto or {}).get("verbatim_fragments"))
+    vrange = _raw_verbatim_ranges(desc, (proto or {}).get("verbatim_fragments"))
     quotes = []
     for qm in re.finditer(r"«", desc):
         qend = desc.find("»", qm.end())
@@ -1316,6 +1318,138 @@ def author_inflected_mentions(proto: dict, sel=None) -> list:
                 continue
             ctx = desc[max(0, m.start() - 55):m.end() + 75].replace("\n", " ")
             out.append((a.get("name") or "", m.group(0), ctx))
+    return out
+
+
+def _author_char_stem(a: dict) -> str:
+    """Основа первого Significant слова описания автора из поля 7.4."""
+    for f in (a or {}).get("fields") or []:
+        if str(f.get("n")) == "7.4":
+            words = re.findall(r"[А-Яа-яЁё]{6,}", visible_text(f.get("value") or ""))
+            if words:
+                # 8 букв, чтобы «экскурсовод» не путать с «Экскурсия/экскурсии»
+                return words[0][:8].lower()
+    return ""
+
+
+def _author_surname_re(name: str):
+    parts = (name or "").split()
+    if not parts or len(parts[-1]) < 4:
+        return None
+    return re.compile(r"\b" + re.escape(parts[-1][:max(4, len(parts[-1]) - 2)])
+                      + r"[а-яёА-ЯЁ]*\b")
+
+
+def is_italic_at(raw: str, start: int, end: int) -> bool:
+    """Находится ли фрагмент [start,end) внутри `<i>…</i>`."""
+    before = raw[:start]
+    opens = list(re.finditer(r"<i\b[^>]*>", before))
+    if not opens:
+        return False
+    closes = list(re.finditer(r"</i\s*>", before))
+    last_open = opens[-1].start()
+    last_close = closes[-1].start() if closes else -1
+    if last_close > last_open:
+        return False
+    return bool(re.search(r"</i\s*>", raw[end:]))
+
+
+def _raw_verbatim_ranges(t: str, fragments) -> list:
+    """Диапазоны дословных вставок в СЫРОМ HTML (позиции совпадают с t).
+
+    Общая `verbatim_ranges()` работает с текстом после `analyze()` (там
+    `&nbsp;` заменён на однобайтовый маркер), поэтому для проверок по сырому
+    `desc_html` нужны диапазоны именно в нём.
+    """
+    ranges = []
+    for frag in fragments or []:
+        f = str(frag)
+        variants = {f, f.replace("&nbsp;", "\u00a0"), f.replace("\u00a0", "&nbsp;")}
+        for v in variants:
+            if not v:
+                continue
+            start = 0
+            while True:
+                i = t.find(v, start)
+                if i < 0:
+                    break
+                ranges.append((i, i + len(v)))
+                start = i + len(v)
+    return ranges
+
+
+def author_char_not_italic(proto: dict, sel=None) -> list:
+    """Характеристика автора рядом с упоминанием, но без `<i>…</i>`.
+
+    Урок пользователя 29.11.2026, прототип TP-4288588: «Узнаем вместе на
+    экскурсии-лекции экскурсовода Центра … Александра Локалова» — имя
+    выделено `<b><i>`, а характеристика «экскурсовода…» осталась без курсива.
+    Правило «характеристика курсивом в КАЖДОМ упоминании» действует и на
+    склонённые формы. Дословные вставки не трогаем.
+    """
+    if sel is not None and not sel_block(sel, "desc"):
+        return []
+    desc = (proto or {}).get("desc_html") or ""
+    if not desc:
+        return []
+    vrange = _raw_verbatim_ranges(desc, (proto or {}).get("verbatim_fragments"))
+    out = []
+    for a in (proto or {}).get("authors") or []:
+        stem = _author_char_stem(a)
+        srx = _author_surname_re(a.get("name") or "")
+        if not stem or srx is None:
+            continue
+        name_pos = [m.start() for m in srx.finditer(desc)]
+        if not name_pos:
+            continue
+        crx = re.compile(r"\b" + re.escape(stem) + r"[а-яёА-ЯЁ]*\b", re.I)
+        for m in crx.finditer(desc):
+            if vrange and in_verbatim(m.start(), vrange):
+                continue
+            if is_italic_at(desc, m.start(), m.end()):
+                continue
+            if not any(abs(m.start() - p) <= 180 for p in name_pos):
+                continue
+            ctx = desc[max(0, m.start() - 60):m.end() + 90].replace("\n", " ")
+            out.append((a.get("name") or "", m.group(0), ctx))
+    return out
+
+
+def author_desc_paragraph_duplicate(proto: dict, sel=None) -> list:
+    """Абзац «Имя — характеристика», если характеристика уже есть в анонсе.
+
+    Урок пользователя 29.11.2026, прототип TP-4288588: «<b><i>Александр
+    Локалов</i></b>&nbsp;— <i>экскурсовод центра …</i>.» дублировал ту же
+    информацию, что уже была в тексте анонса («экскурсовода Центра …»),
+    и был удалён. Поле 7.4 и блок автора при этом остаются.
+    """
+    if sel is not None and not sel_block(sel, "desc"):
+        return []
+    desc = (proto or {}).get("desc_html") or ""
+    if not desc:
+        return []
+    vrange = _raw_verbatim_ranges(desc, (proto or {}).get("verbatim_fragments"))
+    out = []
+    for a in (proto or {}).get("authors") or []:
+        stem = _author_char_stem(a)
+        name = (a.get("name") or "").strip()
+        if not stem or not name:
+            continue
+        crx = re.compile(r"\b" + re.escape(stem) + r"[а-яёА-ЯЁ]*\b", re.I)
+        for pm in re.finditer(r"<p\b[^>]*>(.*?)</p>", desc, re.S):
+            if vrange and in_verbatim(pm.start(1), vrange):
+                continue
+            vis = visible_text(pm.group(1))
+            if not vis.lower().startswith(name.lower()):
+                continue
+            if not re.match(re.escape(name) + r"\s*[—–-]\s*\S+", vis):
+                continue
+            if not crx.search(vis):
+                continue
+            if any(not (pm.start(1) <= m.start() < pm.end(1))
+                   and not (vrange and in_verbatim(m.start(), vrange))
+                   for m in crx.finditer(desc)):
+                out.append((name, vis[:160]))
     return out
 
 
@@ -1897,6 +2031,17 @@ def main() -> None:
                    "(если это упоминание автора, выделить <b><i>…</i></b>)"
                    % (form, name))
             warns.append(("16а", msg, context, context, display))
+        # Характеристика курсивом в КАЖДОМ упоминании и запрет дубля (29.11.2026)
+        for name, form, context in author_char_not_italic(proto, sel):
+            msg = ("характеристика автора «%s» («%s») без курсива — "
+                   "в каждом упоминании регалии выделяются <i>…</i>"
+                   % (name, form))
+            hard.append(("22", msg, context, context, display))
+        for name, vis in author_desc_paragraph_duplicate(proto, sel):
+            msg = ("абзац «%s…» дублирует характеристику автора «%s», "
+                   "уже приведённую в тексте анонса — удалите абзац"
+                   % (vis, name))
+            hard.append(("23", msg, vis, vis, display))
 
     # Слова для проверки «ё» из tools/yo_words.txt (пополняемый список)
     try:
