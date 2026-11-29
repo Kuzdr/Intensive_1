@@ -69,7 +69,11 @@
      же датой ловятся (урок 28.11.2026, 4102509 → «Элементы» 450561);
  22. МЕХАНИКА дедупликации прототипов: ссылка-источник совпадает только
      целиком, `.../piter` не считается ссылкой `.../piter-dop`
-     (урок 28.11.2026, MM-261220-drobyshevskij-piter и «Элементы» 450967).
+     (урок 28.11.2026, MM-261220-drobyshevskij-piter и «Элементы» 450967);
+ 23. МЕХАНИКА знака «№»: между ним и числом не бывает пробела (обычного
+     или `&nbsp;`), `--fix` убирает его (урок 29.11.2026, ELT-56562);
+ 24. МЕХАНИКА возраста: «12+» в описании/доп. информации ловится, «18+»
+     в доп. информации и возраст детской лекции — нет (урок ELT-56562).
 
 Требует PyYAML (проверка YAML детерминированным парсером, а не «на глаз»).
 
@@ -861,6 +865,75 @@ def check_room_in_place() -> list:
     return problems
 
 
+def check_number_sign_and_age() -> list:
+    """«№» без пробела и возраст только в поле 12 (урок ELT-56562, 29.11.2026).
+
+    Правила были в скиллах, но детерминированной проверки не было, а ручной
+    аудит написал «№⍽180 — nbsp везде. OK.» и «возраст 12+ — только в поле
+    12. OK.», хотя в desc_html стояло «№&nbsp;180», а 12+ — в абзаце
+    стоимости и регистрации. Теперь оба ловятся тегами 20 и 21.
+    """
+    cp, problems = _load_cp("_cp_num_age")
+    if cp is None:
+        return problems
+    for text, want, comment in [
+        ("Библиотеки №180 им. Н. Ф. Федорова", False, "№ слитно — верно"),
+        ("Библиотеки № 180 им. Н. Ф. Федорова", True, "№ + пробел — ошибка"),
+        ("Библиотеки №&nbsp;180 им. Н. Ф. Федорова", True,
+         "№ + nbsp — ошибка"),
+        ("№570", False, "№ с трёхзначным числом слитно — верно"),
+    ]:
+        hit = bool(cp.p_number_sign_space(cp.analyze(text)))
+        if hit != want:
+            problems.append("проверка «№» для %r дала срабатывание=%s, "
+                            "ожидалось %s (%s)" % (text, hit, want, comment))
+    fixed, n = cp.apply_fixes("Библиотеки № 180", None)
+    if not n or "№180" not in fixed or "№ 180" in fixed or "№&nbsp;180" in fixed:
+        problems.append("--fix не убрал пробел после «№»: %r → %r (правок %d)"
+                        % ("Библиотеки № 180", fixed, n))
+    fixed2, n2 = cp.apply_fixes(fixed, None)
+    if n2 or fixed2 != fixed:
+        problems.append("--fix «№» не идемпотентен: %r → %r" % (fixed, fixed2))
+    # после удаления пробела после «№» число обязано привязаться к слову
+    # ПОСЛЕ него — иначе --fix оставляет новую ошибку (урок ELT-56562)
+    fixed3, _ = cp.apply_fixes("Библиотеки №&nbsp;180 имени", None)
+    if "№180&nbsp;имени" not in fixed3 or "№&nbsp;180" in fixed3:
+        problems.append("--fix не поставил nbsp после числа за «№»: %r" % fixed3)
+    if bool(cp.p_nbsp_missing_after_number(cp.analyze(fixed3))):
+        problems.append("--fix оставил ошибку «число+слово» после «№»: %r"
+                        % fixed3)
+
+    cases = [
+        ({"fields": [{"n": "12", "value": "12+"}],
+          "desc_html": "<p>Лекция о космосе.</p>",
+          "extra_html": ["<p>Вход свободный по регистрации.</p>"]},
+         False, "возраст только в поле 12 — верно"),
+        ({"fields": [{"n": "12", "value": "12+"}],
+          "desc_html": "<p>Лекция о космосе. 12+.</p>"},
+         True, "12+ в описании — ошибка"),
+        ({"fields": [{"n": "12", "value": "12+"}],
+          "extra_html": ["<p>Вход <b>свободный</b> по регистрации. 12+.</p>"]},
+         True, "12+ в абзаце стоимости/регистрации — ошибка"),
+        ({"fields": [{"n": "12", "value": "18+"}],
+          "extra_html": ["<p>Только для взрослых. 18+.</p>"]},
+         False, "18+ в доп. информации — допустимо"),
+        ({"fields": [{"n": "14", "value": "Для школьников"}],
+          "desc_html": "<p>Лекция для детей 7+ и их родителей.</p>"},
+         False, "детская лекция — возраст в тексте допустим"),
+        ({"fields": [], "desc_html": "<p>Фестиваль NAUKA 0+.</p>"},
+         False, "NAUKA 0+ — название, не возраст"),
+        ({"fields": [], "annot": "Лекция. 16+."},
+         True, "16+ в аннотации карточки — ошибка"),
+    ]
+    for proto, want, comment in cases:
+        hit = bool(cp.p_age_outside_field12(proto))
+        if hit != want:
+            problems.append("проверка возраста дала срабатывание=%s, "
+                            "ожидалось %s (%s): %r"
+                            % (hit, want, comment, proto))
+    return problems
+
+
 def check_elementy_scope() -> list:
     """Только своё событие при разборе «Элементов»; образцы — с марта 2026.
 
@@ -1451,6 +1524,13 @@ def main() -> None:
 
     mech = check_room_in_place()
     print("%s механика: зал/аудитория не в дате/месте и не в шапке"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_number_sign_and_age()
+    print("%s механика: «№» без пробела и возраст только в поле 12"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
