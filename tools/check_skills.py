@@ -77,7 +77,11 @@
  25. МЕХАНИКА характеристики автора: регалии без курсива в упоминании
      (тег 22) и дубль абзаца «Имя — характеристика», если она уже есть
      в анонсе (тег 23), ловятся; «Экскурсия» не путается с «экскурсовод»
-     (урок 29.11.2026, прототип TP-4288588).
+     (урок 29.11.2026, прототип TP-4288588);
+  26. МЕХАНИКА цены и адреса: сведения о Пушкинской карте в абзаце цены
+      (тег 24), лишний nbsp после числа перед служебным словом (тег 25),
+      «2-й этаж» вместо «2&nbsp;этаж» (тег 26) и «вход «А»» без nbsp
+      (тег 27) ловятся, правильные варианты — нет (урок PM-besm-6).
 
 Требует PyYAML (проверка YAML детерминированным парсером, а не «на глаз»).
 
@@ -195,13 +199,19 @@ def check_verbatim_fix() -> list:
     except Exception as e:                       # noqa: BLE001
         return ["tools/check_prototype.py не импортируется: %s" % e]
     frag = ["кафедры естественно-научных и гуманитарных дисциплин"]
-    text = ("<p>Лекция 3&nbsp;октября про 15 и о 6 книгах. Факультет "
+    # «15 минут» и «6 книгах» — обычная пара число+слово: --fix обязан
+    # поставить nbsp. «15 и» — служебное слово (тег 25, урок PM-besm-6),
+    # nbsp перед «и» ставить НЕЛЬЗЯ, поэтому старый тест про "&nbsp;и"
+    # устарел 29.11.2026 и заменён на проверку обычных случаев.
+    text = ("<p>Лекция 3&nbsp;октября про 15 минут и о 6 книгах. Факультет "
             + frag[0] + ".</p>")
     out, _n = cp.apply_fixes(text, frag)
     if frag[0] not in out:
         problems.append("--fix исказил дословный фрагмент (verbatim_fragments)")
-    if "&nbsp;и" not in out or "&nbsp;книгах" not in out:
+    if "&nbsp;минут" not in out or "&nbsp;книгах" not in out:
         problems.append("--fix перестал править nbsp вне дословных фрагментов")
+    if "&nbsp;и" in out:
+        problems.append("--fix поставил лишний nbsp перед служебным «и» после числа")
     return problems
 
 
@@ -985,6 +995,74 @@ def check_author_char_and_dup() -> list:
     return problems
 
 
+def check_address_and_price() -> list:
+    """Адрес и цена по уроку PM-besm-6 (29.11.2026): теги 24–27.
+
+    Валидатор должен ловить: сведения о Пушкинской карте в абзаце цены,
+    лишний nbsp после числа перед служебным словом («№1&nbsp;по»,
+    «15:55&nbsp;до»), «2-й этаж» вместо «2&nbsp;этаж» и «вход «А»» без nbsp.
+    При этом правильные варианты не должны давать срабатываний, а `--fix`
+    не должен возвращать nbsp перед «по/до».
+    """
+    cp, problems = _load_cp("_cp_address_price")
+    if cp is None:
+        return problems
+
+    text_cases = [
+        (cp.p_nbsp_after_number_before_funcword,
+         "вход через КПП №1&nbsp;по пропуску", True, "лишний nbsp перед «по»"),
+        (cp.p_nbsp_after_number_before_funcword,
+         "вход через КПП №1 по пропуску", False, "обычный пробел перед «по»"),
+        (cp.p_nbsp_after_number_before_funcword,
+         "После лекции с&nbsp;15:55&nbsp;до 16:30", True, "лишний nbsp перед «до»"),
+        (cp.p_nbsp_after_number_before_funcword,
+         "с&nbsp;15:55 до 16:30", False, "исправленный интервал времени"),
+        (cp.p_nbsp_after_number_before_funcword,
+         "6&nbsp;декабря 2026&nbsp;года", False, "число+месяц — nbsp нужен"),
+        (cp.p_ordinal_floor, "2-й этаж, вход через КПП", True,
+         "порядковое окончание у этажа"),
+        (cp.p_ordinal_floor, "2&nbsp;этаж, вход через КПП", False,
+         "этаж с nbsp и без окончания"),
+        (cp.p_entrance_letter_plain, "далее вход «А».", True,
+         "номер входа без nbsp"),
+        (cp.p_entrance_letter_plain, "далее вход&nbsp;«А».", False,
+         "номер входа с nbsp"),
+    ]
+    for fn, text, want, comment in text_cases:
+        hit = bool(fn(cp.analyze(text)))
+        if hit != want:
+            problems.append("проверка %s для %r дала %s, ожидалось %s (%s)"
+                            % (fn.__name__, text, hit, want, comment))
+
+    # после отмены старого исключения для этажей «2 этаж» должно ловиться
+    # общим правилом «число+слово» и исправляться через --fix
+    if not cp.p_nbsp_missing_after_number(cp.analyze("2 этаж")):
+        problems.append("правило «число+слово» не требует nbsp в «2 этаж»")
+    fixed, n = cp.apply_fixes("далее 2 этаж, КПП №1 по", None)
+    if "2&nbsp;этаж" not in fixed or "№1 по" not in fixed or "№1&nbsp;по" in fixed:
+        problems.append("--fix испортил адрес: %r (правок %d)" % (fixed, n))
+    if cp.p_nbsp_missing_after_number(cp.analyze(fixed)):
+        problems.append("--fix оставил ошибку «число+слово» после правки адреса")
+
+    bad = "<p>Стоимость билета: <b>2500&nbsp;руб.</b> Оплата по Пушкинской карте недоступна.</p>"
+    good = "<p>Стоимость билета: <b>2500&nbsp;руб.</b> <a href=\"...\">Купить билет</a>.</p>"
+    cases = [
+        ({"extra_html": [bad]}, True, "карта в абзаце цены — ошибка 24"),
+        ({"extra_html": [good]}, False, "цена без сведений о карте — верно"),
+        ({"fields": [{"n": "11", "value": "2500 руб., Пушкинская карта"}],
+          "extra_html": []}, True, "карта в поле 11 — ошибка 24"),
+        ({"extra_html": [good],
+          "notes": "оплата по Пушкинской карте недоступна, 2500 руб."},
+         False, "notes — техзаметка, не информация о цене"),
+    ]
+    for proto, want, comment in cases:
+        hit = bool(cp.pushkin_card_in_price(proto))
+        if hit != want:
+            problems.append("проверка Пушкинской карты дала %s, ожидалось %s (%s)"
+                            % (hit, want, comment))
+    return problems
+
+
 def check_elementy_scope() -> list:
     """Только своё событие при разборе «Элементов»; образцы — с марта 2026.
 
@@ -1589,6 +1667,13 @@ def main() -> None:
 
     mech = check_author_char_and_dup()
     print("%s механика: характеристика автора курсивом и запрет дубля"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_address_and_price()
+    print("%s механика: цена без карты, адрес с этажом и номером входа"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
