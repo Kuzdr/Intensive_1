@@ -26,7 +26,9 @@
 если она уже есть в тексте анонса (тег 23). Урок PM-besm-6 (29.11.2026):
 сведения о Пушкинской карте в абзаце цены (тег 24), лишний nbsp после числа
 перед служебным словом «№1&nbsp;по» (тег 25), «2-й этаж» вместо «2&nbsp;этаж»
-(тег 26) и «вход «А»» без nbsp перед номером входа (тег 27).
+(тег 26) и «вход «А»» без nbsp перед номером входа (тег 27). Урок PM-feofan
+(29.11.2026): строка «Проезд», в которой только карта (тег 28), и телефон
+не в формате `+7(999)999-99-99` (тег 29).
 Второй — для проверки текста, набранного в чат.
 
 С ключом --fix скрипт ПЕРЕД проверкой применяет механические автоправки
@@ -453,6 +455,67 @@ def pushkin_card_in_price(proto: dict, sel=None) -> list:
     if sel is None or sel_block(sel, "extra"):
         for i, x in enumerate(proto.get("extra_html") or []):
             scan("доп. информация %d" % (i + 1), x)
+    return out
+
+
+_TRANSIT_LINE = re.compile(r"<b>\s*Проезд\s*:\s*</b>", re.UNICODE | re.IGNORECASE)
+
+
+def empty_transit_line(proto: dict, sel=None) -> list:
+    """Строка «Проезд», где нет ничего кроме карты (тег 28, PM-feofan).
+
+    Если метро/маршрута нет, отдельный пункт «Проезд» НЕ нужен: ссылка на
+    карту идёт сразу после адреса, в той же строке. Метро, «пешком от…»
+    и другое описание маршрута делают строку проезда осмысленной.
+    """
+    out = []
+    if sel is not None and not sel_block(sel, "extra"):
+        return out
+    for i, x in enumerate(proto.get("extra_html") or []):
+        if not isinstance(x, str):
+            continue
+        for m in _TRANSIT_LINE.finditer(x):
+            tail = x[m.end():]
+            stop = re.search(r"<br\s*/?>|</p>", tail, re.UNICODE | re.IGNORECASE)
+            if stop:
+                tail = tail[:stop.start()]
+            vis = visible_text(tail)
+            vis = vis.replace("(ЗАМЕНИТЬ!)", "")
+            vis = re.sub(r"\bКарта\b", "", vis, flags=re.UNICODE | re.IGNORECASE)
+            vis = re.sub(r"[^\w]", "", vis, flags=re.UNICODE)
+            if not vis:
+                out.append(("доп. информация %d" % (i + 1),
+                            x[m.start():m.end() + len(tail)]))
+    return out
+
+
+_PHONE = re.compile(
+    r"(?:\+7|8)?(?:&nbsp;|[ \t])*\(?(\d{3})\)?(?:&nbsp;|[ \t])*"
+    r"(\d{3})[-–—](\d{2})[-–—](\d{2})(?!\d)",
+    re.UNICODE,
+)
+
+
+def bad_phone_format(proto: dict, sel=None) -> list:
+    """Телефон не в формате `+7(999)999-99-99` (тег 29, PM-feofan).
+
+    Смотрим только «Дополнительную информацию»; дословные вставки
+    `verbatim_fragments` не переоформляем.
+    """
+    out = []
+    if sel is not None and not sel_block(sel, "extra"):
+        return out
+    fragments = proto.get("verbatim_fragments") or []
+    for i, x in enumerate(proto.get("extra_html") or []):
+        if not isinstance(x, str):
+            continue
+        vrange = _raw_verbatim_ranges(x, fragments)
+        for m in _PHONE.finditer(x):
+            if in_verbatim(m.start(), vrange):
+                continue
+            expected = "+7(%s)%s-%s-%s" % m.groups()
+            if m.group(0) != expected:
+                out.append(("доп. информация %d" % (i + 1), m.group(0), expected))
     return out
 
 
@@ -2151,6 +2214,23 @@ def main() -> None:
                 "оставьте только стоимость и ссылку на билет" % where,
                 fragment, fragment, display,
             ))
+        # Урок PM-feofan (29.11.2026): нет метро — карту ставим сразу после
+        # адреса; телефон — только +7(999)999-99-99, без скобок «(916) 008-…».
+        if sel is None or sel_block(sel, "extra"):
+            for where, fragment in empty_transit_line(proto, sel):
+                hard.append((
+                    "28",
+                    "%s: строка «Проезд» без метро/маршрута — карту ставим "
+                    "сразу после адреса, без отдельного пункта «Проезд»" % where,
+                    fragment, fragment, display,
+                ))
+            for where, phone, expected in bad_phone_format(proto, sel):
+                hard.append((
+                    "29",
+                    "%s: телефон «%s» не в формате «%s» — пишем "
+                    "+7(999)999-99-99 без пробелов и nbsp" % (where, phone, expected),
+                    phone, phone, display,
+                ))
     for m in p_nbsp_after_number_before_funcword(t):
         emit("25", "nbsp после числа перед служебным словом — пишем обычный "
              "пробел («КПП №1 по», «15:55 до 16:30»)", m)
