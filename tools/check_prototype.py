@@ -675,6 +675,31 @@ def author_photo_problems(proto) -> list:
     return out
 
 
+def combined_author_cards(proto) -> list:
+    """Одна карточка на нескольких авторов — ошибка (урок TP-4317348, 29.11.2026).
+
+    Каждый автор из источника получает СВОЮ карточку в `authors`: свои поля
+    7.1–7.6 и свой `block_html`. Общая карточка со списком имён в `name`
+    или 7.2 (`«Имя Фамилия, Имя Фамилия»`, `«Имя Фамилия и Имя Фамилия»`)
+    не создаётся — даже если все авторы новые и без фотографий.
+    """
+    out = []
+    if not isinstance(proto, dict):
+        return out
+    many = re.compile(r",\s*[А-ЯЁ][а-яё]+\s+[А-ЯЁ][а-яё]+"
+                      r"|\s+и\s+[А-ЯЁ][а-яё]+\s+[А-ЯЁ][а-яё]+")
+    for a in proto.get("authors") or []:
+        values = [("name", str(a.get("name") or ""))]
+        for f in a.get("fields") or []:
+            if str(f.get("n")) == "7.2":
+                values.append(("7.2", str(f.get("value") or "")))
+        for label, txt in values:
+            if many.search(txt):
+                out.append((label, txt[:160]))
+                break
+    return out
+
+
 def p_invariant_yo(t: str):
     hits = []
     for w in YO_INVARIANTS:
@@ -2151,6 +2176,12 @@ def main() -> None:
         # Автор с on_elementy обязан иметь фото (урок TP-4211635)
         for msg in author_photo_problems(proto):
             hard.append(("7a", msg, "", msg, display))
+        # Каждому автору — своя карточка, а не общая (урок TP-4317348)
+        for label, names in combined_author_cards(proto):
+            msg = ("карточка автора объединяет несколько имен (%s: «%s») — "
+                   "каждому автору своя карточка в `authors` со своими "
+                   "полями 7.1–7.6 и `block_html`" % (label, names))
+            hard.append(("30", msg, names, names, display))
         # Поле 7.4 «Описание автора» — с заглавной буквы (правило 18.11.2026)
         for msg in author_desc_lowercase(proto, sel):
             hard.append(("7b", msg, "", msg, display))

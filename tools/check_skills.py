@@ -1109,6 +1109,40 @@ def check_map_and_phone() -> list:
     return problems
 
 
+def check_author_cards() -> list:
+    """Каждому автору — своя карточка в `authors` (урок TP-4317348, 29.11.2026).
+
+    Одна карточка с перечислением имён в `name` или 7.2 — ошибка; одиночное
+    имя, отчество и список в `lecturer` — не ошибка.
+    """
+    cp, problems = _load_cp("_cp_author_cards")
+    if cp is None:
+        return problems
+
+    def card(name, name72):
+        return {"authors": [{"name": name, "fields": [
+            {"n": "7.2", "value": name72},
+        ]}]}
+
+    cases = [
+        (card("Дмитрий Маличенко, Сергей Корнилов", "Дмитрий Маличенко, Сергей Корнилов"),
+         True, "общая карточка на двоих через запятую"),
+        (card("Дмитрий Маличенко", "Дмитрий Маличенко и Сергей Корнилов"),
+         True, "общая карточка через «и» в поле 7.2"),
+        (card("Дмитрий Маличенко", "Дмитрий Маличенко"),
+         False, "один автор — верно"),
+        (card("Иван Дмитриевич Веневцев", "Иван Веневцев"),
+         False, "полное имя с отчеством — не список авторов"),
+    ]
+    for proto, want, comment in cases:
+        hit = bool(cp.combined_author_cards(proto))
+        if hit != want:
+            problems.append("проверка карточек авторов для %r дала %s, "
+                            "ожидалось %s (%s)"
+                            % (proto["authors"][0]["name"], hit, want, comment))
+    return problems
+
+
 def check_elementy_scope() -> list:
     """Только своё событие при разборе «Элементов»; образцы — с марта 2026.
 
@@ -1727,6 +1761,13 @@ def main() -> None:
 
     mech = check_map_and_phone()
     print("%s механика: карта сразу после адреса и формат телефона"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_author_cards()
+    print("%s механика: каждому автору своя карточка, не общая"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
