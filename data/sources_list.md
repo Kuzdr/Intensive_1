@@ -162,12 +162,21 @@
 
 ---
 
-## СПбГУ
+## СПбГУ (Санкт-Петербургский государственный университет)
 
 | Организатор/лента | URL страницы-списка | Тип | Основной способ | Запасные способы | Инструкции/примечания |
 |---|---|---|---|---|---|
-| СПбГУ (лектории новых технологий, сайт) | https://school.spbstu.ru/lektorii_novyh_tehnologiy/ | HTML | webfetch первой попыткой | Недоступность → `availability_log.md`, кэши/CDP/ручной просмотр | Указано как возможный источник; при необходимости проверять актуальность. `AGENTS.md`, `update-data` skill. |
-| spbstuni.timepad.ru | https://spbstuni.timepad.ru/events/ | Timepad (список) | **Edge + CDP** (`tools/cdp_read.py`, `tools/timepad_parse.py`) | Кэши `data/raw/cdp/`, ручной просмотр в Edge | **Timepad — только Edge/CDP.** `AGENTS.md`, `update-data` skill, `availability_log.md`. |
+| СПбГУ (календарь событий, сайт) | https://spbu.ru/news-events/calendar/ | HTML | webfetch первой попыткой | Недоступность → `availability_log.md`, кэши/CDP/ручной просмотр | Календарь событий самого госуниверситета (проверено 29.11.2026). Сюда НЕ относятся `school.spbstu.ru` и `spbstuni.timepad.ru` — это СПбПУ. `AGENTS.md`, `update-data` skill. |
+
+---
+
+## СПбПУ (Санкт-Петербургский политехнический университет Петра Великого / Санкт-Петербургский Политех)
+
+| Организатор/лента | URL страницы-списка | Тип | Основной способ | Запасные способы | Инструкции/примечания |
+|---|---|---|---|---|---|
+| СПбПУ (афиша событий, сайт «Школьникам») | https://school.spbstu.ru/events/ | HTML | webfetch первой попыткой | Недоступность → `availability_log.md`, кэши/CDP/ручной просмотр | Добавлено 29.11.2026: страницы конкретных событий, например открытый лекторий по физике. `AGENTS.md`, `update-data` skill. |
+| СПбПУ (лекторий новых технологий, сайт) | https://school.spbstu.ru/lektorii_novyh_tehnologiy/ | HTML | webfetch первой попыткой | Недоступность → `availability_log.md`, кэши/CDP/ручной просмотр | Ранее ошибочно значился под СПбГУ; домен `spbstu.ru` — это СПбПУ. `AGENTS.md`, `update-data` skill. |
+| spbstuni.timepad.ru (СПбПУ) | https://spbstuni.timepad.ru/events/ | Timepad (список) | **Edge + CDP** (`tools/cdp_read.py`, `tools/timepad_parse.py`) | Кэши `data/raw/cdp/`, ручной просмотр в Edge | **Timepad — только Edge/CDP.** Лента принадлежит СПбПУ, не СПбГУ. `AGENTS.md`, `update-data` skill, `availability_log.md`. |
 
 ---
 
