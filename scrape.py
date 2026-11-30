@@ -334,7 +334,10 @@ def parse_detail(event):
             paras_text.append(pt)
 
     # --- цена ---
-    price_kws = re.compile(r'(стоимость|цена|вход свободн|бесплатн|билет|рубл| руб\.|₽|оплат)', re.I)
+    price_kws = re.compile(
+        r'(стоимость|цена|вход свободн|бесплатн|билет|рубл| руб\.|₽|оплат'
+        r'|открытая лекц|открытая трансляц|открытое занят|оргвзнос|добровольный взнос)',
+        re.I)
     price_sentences = []
     for para in paras_text:
         sents = re.split(r'(?<=[.!?])\s+|\n', para)
@@ -577,6 +580,24 @@ def check_price_country(events):
                                                     fp_any, city or '?', want))
     return probs
 
+def check_price_consistency(events):
+    """Итоговая цена в events.json должна совпадать с расчётом из текста.
+
+    Ловит случай, когда источник говорит «открытая лекция/трансляция»,
+    а в данных осталась пустая цена (на сайте — прочерк). Проверка
+    детерминированная, без сети; вызывается и из tools/check_prices.py.
+    """
+    probs = []
+    for e in events:
+        txt = e.get('detail_text') or ''
+        want = (short_price(txt, e.get('city'), e.get('place')) or '').strip()
+        got = (e.get('price_short') or '').strip()
+        if got != want:
+            probs.append('%s «%s»: в данных цена «%s», а из текста «%s»'
+                         % (e.get('id'), (e.get('title') or '')[:50],
+                            got or '—', want or '—'))
+    return probs
+
 def amount_value(a):
     """Числовое значение суммы для сравнения цен (900, 2 900, 1.5 тыс → 1500)."""
     s = clean_amt(a).replace('\u00a0', ' ').replace(' ', '')
@@ -588,6 +609,15 @@ def amount_value(a):
     if re.search(r'тыс', clean_amt(a), re.I):
         v *= 1000
     return int(round(v))
+
+# «Открытая лекция/трансляция/занятие» и добровольный взнос = бесплатно
+# (правило пользователя 30.11.2026, событие 451009: прочерк вместо цены
+# у онлайн-занятия Ярослава Попова «Тираннозавр в лицах»).
+_OPEN_FREE_RE = re.compile(
+    r'открыт(?:ая|ое|ый)\s+(?:лекц\S*|трансляц\S*|занят\S*|доступ\S*|мероприят\S*)'
+    r'|добровольн(?:ый|ое)\s+(?:оргвзнос|взнос|пожертвован\S*)',
+    re.I)
+
 
 def short_price(text, city=None, place=None):
     low = text.lower()
@@ -605,6 +635,10 @@ def short_price(text, city=None, place=None):
         moneys = re.findall(r'(от\s*)?(\d[\d\s\u00a0.,]*?)\s*руб', text, re.I)
         if not moneys:
             if re.search(r'вход свободн|бесплатн', low):
+                return 'Бесплатно'
+            # «Открытая лекция/трансляция/занятие», добровольный взнос — бесплатно
+            # (правило пользователя 30.11.2026, событие 451009)
+            if _OPEN_FREE_RE.search(low):
                 return 'Бесплатно'
             # «Вход по билетам в музей» — не бесплатно: цену берём из самой фразы,
             # но без служебного слова «Вход» (его добавляет шаблон сайта)
@@ -977,6 +1011,11 @@ def main():
     if price_problems:
         print('REPORT: ПРОВЕРКА ЦЕН (валюта ≠ стране события):')
         for p in price_problems:
+            print('  ' + p)
+    price_consistency = check_price_consistency(new_events)
+    if price_consistency:
+        print('REPORT: ПРОВЕРКА ЦЕН (цена ≠ тексту события):')
+        for p in price_consistency:
             print('  ' + p)
     progress(100, 'Данные обновлены.')
 

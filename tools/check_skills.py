@@ -84,7 +84,11 @@
       (тег 27) ловятся, правильные варианты — нет (урок PM-besm-6).
  27. МЕХАНИКА карты и телефона: строка «Проезд» только с картой, без
      метро (тег 28), и телефон не в формате `+7(999)999-99-99` (тег 29) ловятся
-     (урок PM-feofan, комментарий пользователя 29.11.2026).
+     (урок PM-feofan, комментарий пользователя 29.11.2026);
+ 28. МЕХАНИКА цены «открытая лекция/трансляция/занятие» и добровольного
+     взноса: без числовой суммы это «Бесплатно», числовая цена важнее,
+     а прочерк в данных ловится проверкой согласованности
+     (урок 451009, комментарий пользователя 30.11.2026).
 
 Требует PyYAML (проверка YAML детерминированным парсером, а не «на глаз»).
 
@@ -105,6 +109,8 @@ except ImportError:
     yaml = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)          # scrape.py импортирует orderlib из корня
 SKILLS_DIR = os.path.join(ROOT, ".opencode", "skills")
 
 # Пути, которые ищем в тексте SKILL.md (локальные, не URL)
@@ -403,6 +409,21 @@ def _load_cp(tag: str):
     except Exception as e:                   # noqa: BLE001
         return None, ["tools/check_prototype.py не импортируется: %s" % e]
     return cp, []
+
+
+def _load_scrape(tag: str = "_scrape_price"):
+    """Импортирует scrape.py; (модуль, problems)."""
+    path = os.path.join(ROOT, "scrape.py")
+    if not os.path.isfile(path):
+        return None, ["нет scrape.py"]
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(tag, path)
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+    except Exception as e:                   # noqa: BLE001
+        return None, ["scrape.py не импортируется: %s" % e]
+    return mod, []
 
 
 def check_block_breaks() -> list:
@@ -1063,6 +1084,52 @@ def check_address_and_price() -> list:
         if hit != want:
             problems.append("проверка Пушкинской карты дала %s, ожидалось %s (%s)"
                             % (hit, want, comment))
+    return problems
+
+
+def check_open_lecture_price() -> list:
+    """«Открытая лекция/трансляция/занятие» и добровольный взнос = бесплатно.
+
+    Урок пользователя 30.11.2026: у онлайн-занятия Ярослава Попова
+    «Тираннозавр в лицах» (451009) в источнике сказано «Открытая трансляция
+    будет проводиться здесь. Регистрация и добровольный оргвзнос», а на сайте
+    был прочерк на месте цены. Числовая цена, если она есть, имеет приоритет.
+    """
+    scrape, problems = _load_scrape()
+    if scrape is None:
+        return problems
+
+    cases = [
+        ("Открытая трансляция будет проводиться здесь. "
+         "Регистрация и добровольный оргвзнос.", "ОНЛАЙН", None, "Бесплатно",
+         "реальная формулировка события 451009"),
+        ("Открытая лекция пройдёт онлайн.", "ОНЛАЙН", None, "Бесплатно",
+         "открытая лекция"),
+        ("Открытое занятие для детей.", "Москва", "КЦ", "Бесплатно",
+         "открытое занятие"),
+        ("Вход свободный, добровольный взнос приветствуется.",
+         "Москва", None, "Бесплатно", "добровольный взнос"),
+        ("Открытая лекция. Стоимость билета: 500 руб.",
+         "Москва", None, "500 руб.", "числовая цена важнее слова «открытая»"),
+        ("Открытая трансляция. Стоимость билета: от 300 до 500 руб.",
+         "Москва", None, "От 300 до 500 руб.", "диапазон цен не делаем бесплатным"),
+    ]
+    for text, city, place, want, comment in cases:
+        got = scrape.short_price(text, city, place) or ''
+        if got != want:
+            problems.append("short_price(%r) дал %r, ожидалось %r (%s)"
+                            % (text[:60], got, want, comment))
+
+    # Проверка согласованности данных: прочерк/пусто там, где текст даёт цену.
+    ev = [{"id": "TEST", "title": "Открытая трансляция",
+           "city": "ОНЛАЙН", "place": None,
+           "detail_text": cases[0][0], "price_short": None}]
+    if not scrape.check_price_consistency(ev):
+        problems.append("check_price_consistency не ловит прочерк вместо "
+                        "«Бесплатно» у открытой трансляции")
+    ev[0]["price_short"] = "Бесплатно"
+    if scrape.check_price_consistency(ev):
+        problems.append("check_price_consistency ругается на исправленную цену")
     return problems
 
 
@@ -1754,6 +1821,13 @@ def main() -> None:
 
     mech = check_address_and_price()
     print("%s механика: цена без карты, адрес с этажом и номером входа"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_open_lecture_price()
+    print("%s механика: открытая лекция/трансляция = бесплатно"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
