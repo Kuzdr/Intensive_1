@@ -28,7 +28,10 @@
 перед служебным словом «№1&nbsp;по» (тег 25), «2-й этаж» вместо «2&nbsp;этаж»
 (тег 26) и «вход «А»» без nbsp перед номером входа (тег 27). Урок PM-feofan
 (29.11.2026): строка «Проезд», в которой только карта (тег 28), и телефон
-не в формате `+7(999)999-99-99` (тег 29).
+не в формате `+7(999)999-99-99` (тег 29). Для проектов Дробышевского
+(тег 31, образец 451032, 01.12.2026): нет абзаца про лекторий; карта
+в строке проезда; нет «Инструкции как пройти»; компактные ссылки на
+соцсети; жирное выделение названия вечера и обеих лекций.
 Второй — для проверки текста, набранного в чат.
 
 С ключом --fix скрипт ПЕРЕД проверкой применяет механические автоправки
@@ -516,6 +519,131 @@ def bad_phone_format(proto: dict, sel=None) -> list:
             expected = "+7(%s)%s-%s-%s" % m.groups()
             if m.group(0) != expected:
                 out.append(("доп. информация %d" % (i + 1), m.group(0), expected))
+    return out
+
+
+def _is_fondnauk(proto: dict) -> bool:
+    """Лекторий «Проекты Станислава Дробышевского» (тег 31)."""
+    lectory = proto.get("lectory") or ""
+    url = proto.get("url") or ""
+    sources = proto.get("sources") or []
+    hay = " ".join([lectory, url] + [str(s) for s in sources]).lower()
+    return "дробышевского" in hay or "fondnauk" in hay
+
+
+def _paragraphs(html: str) -> list:
+    return re.findall(r"<p\b[^>]*>.*?</p>", html or "", re.S | re.I)
+
+
+def fondnauk_standard(proto: dict, sel=None) -> list:
+    """Стандарт оформления проектов Дробышевского (тег 31, 01.12.2026).
+
+    По опубликованному образцу «Элементов» 451032 и указанию пользователя:
+      1) не нужен абзац про лекторий («Общественное движение популяризации
+         науки «Проекты Станислава Дробышевского»…»);
+      2) ссылка на карту в той же строке, что и инструкция по проезду;
+      3) не нужна строка «Инструкция как пройти…»;
+      4) компактные ссылки на соцсети «Проектов Станислава Дробышевского»
+         одним абзацем (короткие подписи, без <br>, дословно с 451032);
+      5) название вечера и названия обеих лекций выделены жирным <b>…</b>.
+    Дословные вставки `verbatim_fragments` не переоформляем.
+    """
+    out = []
+    if not isinstance(proto, dict) or not _is_fondnauk(proto):
+        return out
+    if sel is not None and not sel_block(sel, "extra") and not sel_block(sel, "desc"):
+        return out
+    extras = [x for x in (proto.get("extra_html") or []) if isinstance(x, str)]
+    joined_extra = "\n".join(extras)
+    verbatim = [v for v in (proto.get("verbatim_fragments") or []) if isinstance(v, str)]
+    frag_set = verbatim
+
+    def _is_verbatim(snippet: str) -> bool:
+        return any(snippet in v for v in frag_set)
+
+    # 1) абзац про лекторий
+    for x in extras:
+        vis = visible_text(x).lower()
+        if _is_verbatim(visible_text(x)):
+            continue
+        if ("общественное движение популяризации науки" in vis
+                or ("некоммерческое неправительственное" in vis
+                    and "проекты станислава дробышевского" in vis)):
+            out.append(("абзац про лекторий",
+                        visible_text(x)[:200],
+                        "не нужен: уберите абзац о движении «Проекты Станислава "
+                        "Дробышевского» (образец 451032)"))
+
+    # 3) строка «Инструкция как пройти»
+    if re.search(r"инструкция\s+как\s+пройти", joined_extra, re.I | re.UNICODE):
+        m = re.search(r"инструкция\s+как\s+пройти[^<]*", joined_extra, re.I | re.UNICODE)
+        out.append(("строка «Инструкция как пройти»",
+                    (m.group(0) if m else "Инструкция как пройти")[:200],
+                    "не нужна; оставьте только «Информация о … на TimePad» "
+                    "(и «фондов» здесь неуместно)"))
+
+    # 2) карта в той же строке, что и проезд
+    for x in extras:
+        if _is_verbatim(visible_text(x)):
+            continue
+        for m in _TRANSIT_LINE.finditer(x):
+            tail = x[m.end():]
+            stop = re.search(r"</p>", tail, re.I)
+            block = tail[:stop.start()] if stop else tail
+            map_link = re.search(r"<a\b[^>]*>\s*Карта\s*</a>", block, re.I | re.UNICODE)
+            if map_link:
+                before = block[:map_link.start()]
+                if re.search(r"<br\s*/?>", before, re.I):
+                    out.append(("карта в отдельной строке",
+                                (m.group(0) + before + map_link.group(0))[:200],
+                                "ссылка на карту должна быть в той же строке, "
+                                "что и инструкция по проезду (уберите <br> перед Карта)"))
+
+    # 4) компактные ссылки на соцсети
+    BAD_SOCIAL = [
+        "проекты дробышевского вконтакте",
+        "проекты дробышевского в&nbsp;telegram",
+        "проекты дробышевского в telegram",
+        "youtube-канал",
+    ]
+    social_paras = [x for x in extras if "vk.com/fondnauk" in x
+                    or "t.me/fondnauk" in x or "youtube.com/@fondnauk" in x]
+    for x in social_paras:
+        if _is_verbatim(visible_text(x)):
+            continue
+        vis_l = visible_text(x).lower()
+        for bad in BAD_SOCIAL:
+            if bad.replace("&nbsp;", " ") in vis_l.replace("&nbsp;", " "):
+                out.append(("соцсети не компактны", visible_text(x)[:200],
+                            "компактная строка дословно с 451032; короткие подписи "
+                            "«в&nbsp;Телеграме / ВКонтакте / на YouTube»"))
+                break
+        if re.search(r"<br\s*/?>", x, re.I):
+            out.append(("соцсети не компактны", visible_text(x)[:200],
+                        "одна строка, без <br>; дословно с 451032"))
+    if len(social_paras) > 1:
+        out.append(("соцсети в нескольких абзацах", "\n".join(social_paras)[:200],
+                    "одна компактная строка, не несколько абзацев"))
+
+    # 5) жирное выделение названия вечера и обеих лекций
+    if sel is None or sel_block(sel, "desc"):
+        desc = proto.get("desc_html") or ""
+        CHECKS = [
+            ("название вечера «Человек в эпоху искусственного интеллекта»",
+             r"«Человек\s+в&nbsp;эпоху\s+искусственного\s+интеллекта»",
+             r"<b\s*[^>]*>\s*«Человек\s+в&nbsp;эпоху\s+искусственного\s+интеллекта»\s*</b>"),
+            ("название лекции «Математика в эпоху ИИ»",
+             r"«Математика\s+в&nbsp;эпоху\s+ИИ»",
+             r"<b\s*[^>]*>\s*«Математика\s+в&nbsp;эпоху\s+ИИ»\s*</b>"),
+            ("название лекции «Мозг человека в эпоху ИИ»",
+             r"«Мозг\s+человека\s+в&nbsp;эпоху\s+ИИ»",
+             r"<b\s*[^>]*>\s*«Мозг\s+человека\s+в&nbsp;эпоху\s+ИИ»\s*</b>"),
+        ]
+        for label, present_re, bold_re in CHECKS:
+            if re.search(present_re, desc, re.I | re.UNICODE) and not re.search(bold_re, desc, re.I | re.UNICODE):
+                m = re.search(present_re, desc, re.I | re.UNICODE)
+                out.append((label, m.group(0) if m else label,
+                            "выделить жирным <b>…</b> (указание пользователя 01.12.2026; образец 451032)"))
     return out
 
 
@@ -2172,6 +2300,12 @@ def main() -> None:
                        "`<p class=\"small\">…<br>⏎⏎…</p>` (образец — 449455)")
                 hard.append(("13", msg, a[:160].replace("\n", " "),
                              (a + " | " + b)[:200].replace("\n", " "), display))
+        # Стандарт оформления проектов Дробышевского (тег 31, образец 451032)
+        if sel is None or sel_block(sel, "extra") or sel_block(sel, "desc"):
+            for where, fragment, msg in fondnauk_standard(proto, sel):
+                hard.append(("31", msg + " — %s" % where,
+                             fragment[:160].replace("\n", " "),
+                             fragment[:200].replace("\n", " "), display))
     if json_mode and isinstance(proto, dict):
         # Автор с on_elementy обязан иметь фото (урок TP-4211635)
         for msg in author_photo_problems(proto):

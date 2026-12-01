@@ -1210,6 +1210,85 @@ def check_author_cards() -> list:
     return problems
 
 
+def check_fondnauk_standard() -> list:
+    """Стандарт оформления проектов Дробышевского (тег 31, образец 451032).
+
+    Валидатор должен ловить для лектория fondnauk: абзац про лекторий;
+    карту в отдельной строке; «Инструкцию как пройти»; некомпактные
+    соцсети; отсутствие жирного у названия вечера и обеих лекций.
+    Дословные вставки и чужие лектории — не ошибка.
+    """
+    cp, problems = _load_cp("_cp_fondnauk")
+    if cp is None:
+        return problems
+
+    base = {"lectory": "Проекты Станислава Дробышевского",
+            "url": "https://fondnauk.timepad.ru/event/1/", "extra_html": [], "desc_html": ""}
+
+    def proto(extra=None, desc="", **kw):
+        q = dict(base)
+        q["extra_html"] = extra or []
+        q["desc_html"] = desc
+        q.update(kw)
+        return q
+
+    SOCIAL = ("<p class=\"small\">«Проекты Станислава Дробышевского» "
+              "<a href=\"https://t.me/fondnauk\" target=_blank>в&nbsp;Телеграме</a>, "
+              "<a href=\"https://vk.com/fondnauk\" target=_blank>ВКонтакте</a>, "
+              "<a href=\"https://www.youtube.com/@fondnauk\" target=_blank>на YouTube</a>.</p>")
+
+    desc_ok = ("<p>Предновогодняя встреча интеллектуального клуба "
+               "<b><i>Алексея Савватеева</i></b> и&nbsp;<b><i>Станислава Дробышевского</i></b> "
+               "<b>«Человек в&nbsp;эпоху искусственного интеллекта»</b>.</p>"
+               "<KLBLOCK eltclub_authors_about/>"
+               "<blockquote class=\"small\">"
+               "<p><b><i>Алексей Савватеев</i></b>&nbsp;— <b>«Математика в&nbsp;эпоху ИИ»</b>. X</p>"
+               "<p><b><i>Станислав Дробышевский</i></b>&nbsp;— <b>«Мозг человека в&nbsp;эпоху ИИ»</b>. Y</p>"
+               "</blockquote>")
+
+    cases = [
+        # не фонд — всегда чисто
+        (proto(extra=["<p><b>Адрес:</b> X.<br>\n\n<b>Проезд:</b> Y.<br>\n\n"
+                     "<a href=\"https://yandex.ru/maps/-/A\" target=\"_blank\">Карта</a>.</p>"],
+               desc="«Математика в&nbsp;эпоху ИИ»", lectory="Архэ", url="https://arhe.ru/x"),
+         False, "не проекты Дробышевского — не проверяем"),
+        # абзац про лекторий
+        (proto(extra=["<p>Общественное движение популяризации науки "
+                      "<b>«Проекты Станислава Дробышевского»</b>&nbsp;— это некоммерческое.</p>"]),
+         True, "абзац про лекторий — ошибка"),
+        # карта в отдельной строке
+        (proto(extra=["<p><b>Адрес:</b> Москва.<br>\n\n<b>Проезд:</b> метро «Х»."
+                     "<br>\n\n<a href=\"https://yandex.ru/maps/-/A\" target=\"_blank\">Карта</a>.</p>"]),
+         True, "карта в отдельной строке — ошибка"),
+        # карта в строке проезда — верно
+        (proto(extra=["<p><b>Адрес:</b> Москва.<br>\n\n<b>Проезд:</b> метро «Х». "
+                     "<a href=\"https://yandex.ru/maps/-/A\" target=\"_blank\">Карта</a>.</p>"]),
+         False, "карта в строке проезда — верно"),
+        # Инструкция как пройти
+        (proto(extra=["<p class=\"small\">Информация о&nbsp;событии X.<br>\n\n"
+                     "Инструкция как пройти: <a href=\"https://t.me/fondnauk/1\">в Telegram-канале фондов</a>.</p>"]),
+         True, "строка «Инструкция как пройти» — ошибка"),
+        # соцсети не компактны
+        (proto(extra=["<p class=\"small\"><a href=\"https://vk.com/fondnauk\">Проекты Дробышевского ВКонтакте</a><br>\n\n"
+                     "<a href=\"https://t.me/fondnauk\">Проекты Дробышевского в&nbsp;Telegram</a></p>"]),
+         True, "длинные подписи соцсетей — ошибка"),
+        # компактные соцсети — верно
+        (proto(extra=[SOCIAL], verbatim_fragments=[SOCIAL]), False, "компактные соцсети дословно — верно"),
+        # жирное выделение
+        (proto(desc="<p><b><i>Алексея Савватеева</i></b> «Человек в&nbsp;эпоху искусственного интеллекта».</p>"
+                   "<blockquote><p><b><i>Алексей Савватеев</i></b>&nbsp;— «Математика в&nbsp;эпоху ИИ». X</p>"
+                   "<p><b><i>Станислав Дробышевский</i></b>&nbsp;— «Мозг человека в&nbsp;эпоху ИИ». Y</p></blockquote>"),
+         True, "названия без жирного — ошибка"),
+        (proto(desc=desc_ok), False, "всё жирное на месте — верно"),
+    ]
+    for q, want, comment in cases:
+        hit = bool(cp.fondnauk_standard(q))
+        if hit != want:
+            problems.append("проверка стандарта Дробышевского для %s дала %s, "
+                            "ожидалось %s (%s)" % (comment, hit, want, comment))
+    return problems
+
+
 def check_elementy_scope() -> list:
     """Только своё событие при разборе «Элементов»; образцы — с марта 2026.
 
@@ -1842,6 +1921,13 @@ def main() -> None:
 
     mech = check_author_cards()
     print("%s механика: каждому автору своя карточка, не общая"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_fondnauk_standard()
+    print("%s механика: стандарт проектов Дробышевского (тег 31, образец 451032)"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
