@@ -834,3 +834,19 @@ Edge/CDP поднимался `tools/cdp_read.py` (порт 9224, профиль
 - Проверка API: https://api.vdnh.ru/api/v1 отвечает (404 на пробные пути /events, /poster, /afisha и др.), рабочий эндпоинт афиши из JS-бандла не найден; SSR-данных событий в HTML нет.
 - Число попыток: 2 (афиша и лекторий), повторов через 1 и 5 минут не делалось — работа продолжена по Timepad-лентам ВДНХ (lektorij-vdnh, cosmos-vdnh, slovo-vdnh, muzey-biotekh), где те же события есть с точными датами.
 - Итог: dnh_events_afisha_cards.json и dnh_events_lektorij_cards.json были записаны пустыми; карточки восстановлены из последних снимков DOM от 28.11.2026 (dnh_events_afisha_step3.html, dnh_events_lektorij_step4.html) скриптом-восстановлением. Даты в этих карточках относительные («Сегодня», «Завершится»), поэтому кандидатов с сайта ВДНХ в отчёте 03.12 нужно сверять по Timepad/странице события. Сайт ВДНХ считается недоступным для сбора 03.12.2026.
+
+
+## 03.12.2026 ~14:00 — moscowzoo.ru (Открытый лекторий, второй источник TP-4339199)
+
+- https://moscowzoo.ru/education/open-lecture — webfetch: Transport error (GET https://moscowzoo.ru/education/open-lecture), попыток 1; повтор через CDP/скрипты проекта — УСПЕХ, страница прочитана, кэш data/raw/cdp/zoo_open_lecture.html (время 19:30, адрес «Открытый лекторий на Главном входе», Москва, ул. Большая Грузинская, 1). Итог: доступен через CDP, webfetch нет.
+
+## 03.12.2026 ~15:00 — astro-camp.com (поиск второго источника TP-4339451)
+
+- http://astro-camp.com/lectures_december_2026 (и варианты lectures_dec2026/lectures_dec_2026/lectures_december2026/sokolniki_astro_winter2026) — HTTP 403, попыток 5; webfetch http://astro-camp.com/ — 200. sitemap.xml (88 URL): декабрь только http://astro-camp.com/calendar_december_2026, страниц лекций декабря нет (последняя lectures_november_2026). Итог: второй источник не найден.
+- Проверены Telegram @moscowastro (декабрьский календарь есть, анонса 15.12 нет), @parksokolniki (дайджест начала декабря без лекции), https://parksokolniki.mos.ru/about/afisha/ (только летние события), websearch. Второй источник не найден.
+
+## 03.12.2026 ~15:00 — libfl.ru (поиск второго источника TP-4340476)
+
+- slug-варианты https://libfl.ru/ru/event/* (indoneziya*, indonesia*, indoneziya-ot-drevnih-korolevstv*) — HTTP 500, попыток 6. Итог: несуществующие slug отдают 500.
+- https://libfl.ru/ru/eventlist?s=N&l=200 — 200, total 929; полный перебор 929 событий: «Полонский»/«полонск» отсутствует; «Индонезия» только уроки языка (Индонезийский язык в «Иностранке»). Второй источник не найден.
+- Проверены Telegram @mediacenter_brics (лента до 03.12, анонса 14.12 нет; сообщение /504 — лекция Цыси 14.12? нет, иной цикл), @fondnauk, VK (заглушка «браузер устарел»), culture.ru, websearch. Второй источник не найден.
