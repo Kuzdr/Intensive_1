@@ -11,8 +11,8 @@
  "time_end": "16:30",
  "price_short": "Бесплатно",
  "sources": [
-  "https://cosmos-vdnh.timepad.ru/event/4335544/",
-  "https://vdnh.ru/events/4332/"
+  "https://vdnh.ru/events/4332/",
+  "https://cosmos-vdnh.timepad.ru/event/4335544/"
  ],
  "url": "https://cosmos-vdnh.timepad.ru/event/4335544/",
  "annot": "Первой мелодией, которую человек услышал за пределами Земли, стал вальс «Амурские волны» (1909). Антрополог, кандидат философских наук Денис Сивков поговорит о&nbsp;музыке космонавтов при участии Игната Красикова (бас-кларнет, альт-саксофон, электроника) и&nbsp;Катарины Мелик-О (электроника; автор аранжировки).",
@@ -115,7 +115,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://cosmos-vdnh.timepad.ru/event/4335544/\nhttps://vdnh.ru/events/4332/"
+   "value": "https://vdnh.ru/events/4332/\nhttps://cosmos-vdnh.timepad.ru/event/4335544/"
   },
   {
    "n": "10",
@@ -149,7 +149,7 @@
   "<p>Вход в&nbsp;конгресс-центр&nbsp;— с&nbsp;обратной стороны павильона «Космос»; обход павильона удобнее с&nbsp;правой стороны.</p>",
   "<p><b>Адрес:</b> Москва, проспект Мира, д.119, стр.34, ВДНХ, конгресс-центр «Космонавтика и&nbsp;авиация».<br>\n\n<b>Проезд:</b> метро «ВДНХ». <a href=\"https://yandex.ru/maps/?text=%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B8%D1%80%D0%B0%20119%20%D1%81%D1%82%D1%80%2034%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0\" target=\"_blank\">Карта</a> (ЗАМЕНИТЬ!)</p>",
   "<!-- @@@ -->",
-  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://cosmos-vdnh.timepad.ru/event/4335544/\" target=\"_blank\">на TimePad</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://vdnh.ru/events/4332/\" target=\"_blank\">на сайте ВДНХ</a>.</p>"
+  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://vdnh.ru/events/4332/\" target=\"_blank\">на сайте ВДНХ</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://cosmos-vdnh.timepad.ru/event/4335544/\" target=\"_blank\">на TimePad</a>.</p>"
  ],
  "authors": [
   {

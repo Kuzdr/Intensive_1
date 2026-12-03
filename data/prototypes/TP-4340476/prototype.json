@@ -11,6 +11,7 @@
   "time_end": "20:30",
   "price_short": "Бесплатно",
   "sources": [
+    "https://libfl.ru/ru/event/indoneziya-ot-drevnih-korolevstv-do-sovremennoy-respubliki",
     "https://mediacenter-brics.timepad.ru/event/4340476/"
   ],
   "url": "https://mediacenter-brics.timepad.ru/event/4340476/",
@@ -113,7 +114,7 @@
     {
       "n": "9",
       "name": "Источники",
-      "value": "https://mediacenter-brics.timepad.ru/event/4340476/"
+      "value": "https://libfl.ru/ru/event/indoneziya-ot-drevnih-korolevstv-do-sovremennoy-respubliki\nhttps://mediacenter-brics.timepad.ru/event/4340476/"
     },
     {
       "n": "10",
@@ -146,7 +147,7 @@
     "<p>Вход <b>свободный</b>, необходима <a href=\"https://mediacenter-brics.timepad.ru/event/4340476/#register\" target=_blank>предварительная регистрация</a>. Для входа необходим читательский билет или документ, удостоверяющий личность.</p>",
     "<p><b>Адрес:</b> Москва, ул.&nbsp;Николоямская, д.&nbsp;1. Библиотека иностранной литературы, 3&nbsp;этаж, <a href=\"https://libfl.ru/ru/department/informacionno-kulturnyy-mediacentr-briks\" target=_blank>Информационно-культурный медиацентр БРИКС+</a>, из лифта направо.<br>\n\n<b>Проезд:</b> метро «Китай-город». <a href=\"https://yandex.ru/maps/-/CVTkvD39\" target=_blank>Карта</a>.</p>",
     "<!-- @@@ -->",
-    "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://mediacenter-brics.timepad.ru/event/4340476/\" target=\"_blank\">на TimePad</a>.</p>"
+    "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://libfl.ru/ru/event/indoneziya-ot-drevnih-korolevstv-do-sovremennoy-respubliki\" target=\"_blank\">на сайте библиотеки</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://mediacenter-brics.timepad.ru/event/4340476/\" target=\"_blank\">на TimePad</a>.</p>"
   ],
   "authors": [
     {
@@ -157,7 +158,7 @@
       "full_name": "Николай Полонский"
     }
   ],
-  "notes": "[модель: Seaglass Alpha Free] ИСТОЧНИК 1: Timepad https://mediacenter-brics.timepad.ru/event/4340476/ (CDP, кэш tp4340476.html). ВТОРОЙ ИСТОЧНИК НЕ НАЙДЕН после исчерпывающего поиска (libfl.ru: список 929 событий — «Полонский» отсутствует, «Индонезия» только уроки языка; slug-варианты — 500; Telegram @mediacenter_brics — анонса 14.12 нет; @fondnauk — нет; VK заглушка; culture.ru — нет; websearch — нет). Автор Николай Полонский есть на «Элементах». Решение о публикации с одним источником — за пользователем.",
+  "notes": "[модель: Seaglass Alpha Free] ИСТОЧНИК 1: Timepad https://mediacenter-brics.timepad.ru/event/4340476/ (CDP, кэш tp4340476.html). Второй источник найден: https://libfl.ru/ru/event/indoneziya-ot-drevnih-korolevstv-do-sovremennoy-respubliki (libfl, тот же день/время, «вход по читательскому билету»). Источники: сайт библиотеки первым, TimePad вторым.",
   "verbatim_fragments": [],
   "created_by_model": "Seaglass Alpha Free"
 }

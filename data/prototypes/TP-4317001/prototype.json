@@ -18,8 +18,8 @@
  "annot": "Открытая запись подкаста «Интервью с&nbsp;инженером» проекта «Истовый инженер»: разговор с RTL-разработчиками YADRO о&nbsp;пути в&nbsp;цифровую схемотехнику, переходе от ПЛИС к ASIC и&nbsp;наставничестве в&nbsp;Школе синтеза цифровых схем.",
  "url": "https://yadro-engineer.timepad.ru/event/4317001/",
  "sources": [
-  "https://yadro-engineer.timepad.ru/event/4317001/",
-  "https://engineer.yadro.com/"
+  "https://engineer.yadro.com/",
+  "https://yadro-engineer.timepad.ru/event/4317001/"
  ],
  "fields": [
   {
@@ -110,7 +110,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://yadro-engineer.timepad.ru/event/4317001/\nhttps://engineer.yadro.com/"
+   "value": "https://engineer.yadro.com/\nhttps://yadro-engineer.timepad.ru/event/4317001/"
   },
   {
    "n": "10",

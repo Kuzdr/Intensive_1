@@ -11,8 +11,8 @@
  "time_end": "21:30",
  "price_short": "Бесплатно",
  "sources": [
-  "https://zilcc.timepad.ru/event/4338234/",
-  "https://zilcc.ru/afisha#otkrytaya_vstrecha_moskovskogo_astronomicheskogo_kluba_1172"
+  "https://zilcc.ru/afisha#otkrytaya_vstrecha_moskovskogo_astronomicheskogo_kluba_1172",
+  "https://zilcc.timepad.ru/event/4338234/"
  ],
  "url": "https://zilcc.timepad.ru/event/4338234/",
  "annot": "Космос Данте начинается с&nbsp;первых строк «Божественной комедии», пронизывает весь непроглядный ад и&nbsp;в&nbsp;итоге доводит до абсолюта: Любви, что движет солнце и&nbsp;светила. Выпускник аспирантуры МГУ, заведующий библиотекой КЦ ЗИЛ, дантовед Евгений Добров в&nbsp;докладе «Непредсказательная астрология у&nbsp;Данте» разберет объяснение пятен на лунной поверхности, опровержение учения о&nbsp;душах умерших, устройство Солнечной системы и&nbsp;архитектонику Дантовского иномирья. После доклада при хорошей погоде&nbsp;— наблюдения в&nbsp;парке Липки.",
@@ -114,7 +114,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://zilcc.timepad.ru/event/4338234/\nhttps://zilcc.ru/afisha#otkrytaya_vstrecha_moskovskogo_astronomicheskogo_kluba_1172"
+   "value": "https://zilcc.ru/afisha#otkrytaya_vstrecha_moskovskogo_astronomicheskogo_kluba_1172\nhttps://zilcc.timepad.ru/event/4338234/"
   },
   {
    "n": "10",
@@ -147,7 +147,7 @@
   "<p>Стоимость билета: <b>Бесплатно</b>. <a href=\"https://zilcc.timepad.ru/event/4338234/#register\" target=\"_blank\">Предварительная регистрация</a>.</p>",
   "<p><b>Адрес:</b> Москва, улица Восточная, д.4, к.1, 3&nbsp;этаж, Культурный центр ЗИЛ, лекторий.<br>\n\n<b>Проезд:</b> метро «Автозаводская». <a href=\"https://yandex.ru/maps/-/CHUOAA6n\" target=\"_blank\">Карта</a></p>",
   "<!-- @@@ -->",
-  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://zilcc.timepad.ru/event/4338234/\" target=\"_blank\">на TimePad</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://zilcc.ru/afisha#otkrytaya_vstrecha_moskovskogo_astronomicheskogo_kluba_1172\" target=\"_blank\">на сайте Культурного центра ЗИЛ</a>.</p>"
+  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://zilcc.ru/afisha#otkrytaya_vstrecha_moskovskogo_astronomicheskogo_kluba_1172\" target=\"_blank\">на сайте Культурного центра ЗИЛ</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://zilcc.timepad.ru/event/4338234/\" target=\"_blank\">на TimePad</a>.</p>"
  ],
  "authors": [
   {

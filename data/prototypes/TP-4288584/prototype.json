@@ -11,8 +11,8 @@
  "time_end": "20:00",
  "price_short": "Бесплатно",
  "sources": [
-  "https://cosmos-vdnh.timepad.ru/event/4288584/",
-  "https://vdnh.ru/events/4191/"
+  "https://vdnh.ru/events/4191/",
+  "https://cosmos-vdnh.timepad.ru/event/4288584/"
  ],
  "url": "https://cosmos-vdnh.timepad.ru/event/4288584/",
  "annot": "Экскурсия-лекция от ведущего экскурсовода Центра «Космонавтика и&nbsp;авиация» Сергея Антонова. Для многих слово «космодром» ассоциируется с&nbsp;секретным объектом, куда попадают только избранные. Рассмотрим космическую гавань как туристический объект с&nbsp;невероятными маршрутами и&nbsp;завораживающими видами. Вы узнаете о&nbsp;пусковых площадках и&nbsp;сборочных цехах, услышите легенду о&nbsp;велосипеде в&nbsp;тарелке и&nbsp;увидите самых больших «кузнечиков».",
@@ -114,7 +114,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://cosmos-vdnh.timepad.ru/event/4288584/\nhttps://vdnh.ru/events/4191/"
+   "value": "https://vdnh.ru/events/4191/\nhttps://cosmos-vdnh.timepad.ru/event/4288584/"
   },
   {
    "n": "10",
@@ -148,7 +148,7 @@
   "<p>Билеты выдаются в&nbsp;ИМК «Буран» по списку зарегистрировавшихся за 10&nbsp;минут до начала мероприятия.</p>",
   "<p><b>Адрес:</b> Москва, проспект Мира, д.119, стр.333, ВДНХ, ИМК «Буран».<br>\n\n<b>Проезд:</b> метро «ВДНХ». <a href=\"https://yandex.ru/maps/?text=%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B8%D1%80%D0%B0%20119%20%D1%81%D1%82%D1%80%20333%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0\" target=\"_blank\">Карта</a> (ЗАМЕНИТЬ!)</p>",
   "<!-- @@@ -->",
-  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://cosmos-vdnh.timepad.ru/event/4288584/\" target=\"_blank\">на TimePad</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://vdnh.ru/events/4191/\" target=\"_blank\">на сайте ВДНХ</a>.</p>"
+  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://vdnh.ru/events/4191/\" target=\"_blank\">на сайте ВДНХ</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://cosmos-vdnh.timepad.ru/event/4288584/\" target=\"_blank\">на TimePad</a>.</p>"
  ],
  "authors": [
   {

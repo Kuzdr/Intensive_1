@@ -11,9 +11,9 @@
  "time_end": "17:30",
  "price_short": "Бесплатно",
  "sources": [
-  "https://mediacenter-brics.timepad.ru/event/4313699/",
   "https://libfl.ru/ru/event/lekciya-cvet-kak-yazyk-podnebesnoy",
-  "https://libfl.ru/ru/news/ezhegodnyy-festival-kitayskiy-novyy-god-v-inostranke"
+  "https://libfl.ru/ru/news/ezhegodnyy-festival-kitayskiy-novyy-god-v-inostranke",
+  "https://mediacenter-brics.timepad.ru/event/4313699/"
  ],
  "url": "https://mediacenter-brics.timepad.ru/event/4313699/",
  "annot": "Китай, как древняя цивилизация, всегда видел цвет как нечто большее. Если для европейца цвет&nbsp;— это скорее эстетика, то для китайца&nbsp;— космологическая схема, социальный код и&nbsp;способ восприятия мира. Цвет здесь встроен в&nbsp;систему «У-Син» (Пяти элементов). На лекции рассмотрим китайскую культуру через призму ее палитры, историю «пяти цветов» и&nbsp;промежуточных оттенков, систему У-Син, сакральные и&nbsp;новые значения цветов, удивительные названия. В&nbsp;рамках фестиваля «Китайская мозаика».",
@@ -115,7 +115,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://mediacenter-brics.timepad.ru/event/4313699/\nhttps://libfl.ru/ru/event/lekciya-cvet-kak-yazyk-podnebesnoy\nhttps://libfl.ru/ru/news/ezhegodnyy-festival-kitayskiy-novyy-god-v-inostranke"
+   "value": "https://libfl.ru/ru/event/lekciya-cvet-kak-yazyk-podnebesnoy\nhttps://libfl.ru/ru/news/ezhegodnyy-festival-kitayskiy-novyy-god-v-inostranke\nhttps://mediacenter-brics.timepad.ru/event/4313699/"
   },
   {
    "n": "10",
@@ -149,7 +149,7 @@
   "<p>Вход по читательскому билету или документу, удостоверяющему личность.</p>",
   "<p><b>Адрес:</b> Москва, ул.&nbsp;Николоямская, д.&nbsp;1. Библиотека иностранной литературы, 3&nbsp;этаж, <a href=\"https://libfl.ru/ru/department/informacionno-kulturnyy-mediacentr-briks\" target=_blank>Информационно-культурный медиацентр БРИКС+</a>.<br>\n\n<b>Проезд:</b> метро «Китай-город». <a href=\"https://yandex.ru/maps/-/CVTkvD39\" target=_blank>Карта</a>.</p>",
   "<!-- @@@ -->",
-  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://mediacenter-brics.timepad.ru/event/4313699/\" target=\"_blank\">на TimePad</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://libfl.ru/ru/event/lekciya-cvet-kak-yazyk-podnebesnoy\" target=\"_blank\">на сайте Библиотеки иностранной литературы</a>.</p>"
+  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://libfl.ru/ru/event/lekciya-cvet-kak-yazyk-podnebesnoy\" target=\"_blank\">на сайте Библиотеки иностранной литературы</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://mediacenter-brics.timepad.ru/event/4313699/\" target=\"_blank\">на TimePad</a>.</p>"
  ],
  "authors": [
   {

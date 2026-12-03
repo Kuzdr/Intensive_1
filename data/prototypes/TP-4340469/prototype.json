@@ -11,8 +11,8 @@
  "time_end": "15:30",
  "price_short": "Бесплатно",
  "sources": [
-  "https://lektorij-vdnh.timepad.ru/event/4340469/",
-  "https://vdnh.ru/events/4343/"
+  "https://vdnh.ru/events/4343/",
+  "https://lektorij-vdnh.timepad.ru/event/4340469/"
  ],
  "url": "https://lektorij-vdnh.timepad.ru/event/4340469/",
  "annot": "Каковы особенности мозга одарённого человека? Восстанавливаются ли нервные клетки? Действительно ли мы задействуем лишь 10% нашего мозга? На лекции поговорим о&nbsp;заблуждениях, стереотипах и&nbsp;мифах, связанных с&nbsp;человеческим мозгом.",
@@ -113,7 +113,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://lektorij-vdnh.timepad.ru/event/4340469/\nhttps://vdnh.ru/events/4343/"
+   "value": "https://vdnh.ru/events/4343/\nhttps://lektorij-vdnh.timepad.ru/event/4340469/"
   },
   {
    "n": "10",
@@ -146,7 +146,7 @@
   "<p>Стоимость билета: <b>Бесплатно</b>. <a href=\"https://lektorij-vdnh.timepad.ru/event/4340469/#register\" target=\"_blank\">Предварительная регистрация</a>.</p>",
   "<p><b>Адрес:</b> Москва, проспект Мира, д.123Б, ВДНХ, павильон «Рабочий и&nbsp;колхозница».<br>\n\n<b>Проезд:</b> метро «ВДНХ». <a href=\"https://yandex.ru/maps/?text=%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B8%D1%80%D0%B0%20123%D0%91%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0\" target=\"_blank\">Карта</a> (ЗАМЕНИТЬ!)</p>",
   "<!-- @@@ -->",
-  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://lektorij-vdnh.timepad.ru/event/4340469/\" target=\"_blank\">на TimePad</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://vdnh.ru/events/4343/\" target=\"_blank\">на сайте ВДНХ</a>.</p>"
+  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://vdnh.ru/events/4343/\" target=\"_blank\">на сайте ВДНХ</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://lektorij-vdnh.timepad.ru/event/4340469/\" target=\"_blank\">на TimePad</a>.</p>"
  ],
  "authors": [
   {

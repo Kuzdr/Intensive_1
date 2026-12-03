@@ -21,8 +21,8 @@
  "url": "https://darwinmuseum.timepad.ru/event/4301442/",
  "sources": [
   "https://www.darwinmuseum.ru/projects/event/lekciya-yu-a-kraus-lichinki-embriony-i-evolyuciya-kak-ustroeny-zhiznennye-cikly",
-  "https://darwinmuseum.timepad.ru/event/4301442/",
-  "https://elementy.ru/events"
+  "https://elementy.ru/events",
+  "https://darwinmuseum.timepad.ru/event/4301442/"
  ],
  "fields": [
   {
@@ -113,7 +113,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://www.darwinmuseum.ru/projects/event/lekciya-yu-a-kraus-lichinki-embriony-i-evolyuciya-kak-ustroeny-zhiznennye-cikly\nhttps://darwinmuseum.timepad.ru/event/4301442/\nhttps://elementy.ru/events"
+   "value": "https://www.darwinmuseum.ru/projects/event/lekciya-yu-a-kraus-lichinki-embriony-i-evolyuciya-kak-ustroeny-zhiznennye-cikly\nhttps://elementy.ru/events\nhttps://darwinmuseum.timepad.ru/event/4301442/"
   },
   {
    "n": "10",

@@ -20,9 +20,9 @@
  "annot": "О&nbsp;географии Ватикана, картах Апостольского дворца и&nbsp;о&nbsp;том, как крошечное государство влияло на мир.",
  "url": "https://oxta8.timepad.ru/event/4314268/",
  "sources": [
+  "https://elementy.ru/events",
   "https://oxta8.timepad.ru/event/4314268/",
-  "https://oxta8.timepad.ru/events/",
-  "https://elementy.ru/events"
+  "https://oxta8.timepad.ru/events/"
  ],
  "fields": [
   {
@@ -113,7 +113,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://oxta8.timepad.ru/event/4314268/\nhttps://oxta8.timepad.ru/events/\nhttps://elementy.ru/events"
+   "value": "https://elementy.ru/events\nhttps://oxta8.timepad.ru/event/4314268/\nhttps://oxta8.timepad.ru/events/"
   },
   {
    "n": "10",

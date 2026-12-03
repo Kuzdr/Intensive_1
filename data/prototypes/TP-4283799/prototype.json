@@ -21,9 +21,9 @@
  "annot": "О&nbsp;том, как алхимики искали лекарства и&nbsp;изучали яды, и&nbsp;как их опыт подготовил современную фармакологию.",
  "url": "https://oxta8.timepad.ru/event/4283799/",
  "sources": [
+  "https://elementy.ru/events",
   "https://oxta8.timepad.ru/event/4283799/",
-  "https://oxta8.timepad.ru/events/",
-  "https://elementy.ru/events"
+  "https://oxta8.timepad.ru/events/"
  ],
  "fields": [
   {
@@ -114,7 +114,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://oxta8.timepad.ru/event/4283799/\nhttps://oxta8.timepad.ru/events/\nhttps://elementy.ru/events"
+   "value": "https://elementy.ru/events\nhttps://oxta8.timepad.ru/event/4283799/\nhttps://oxta8.timepad.ru/events/"
   },
   {
    "n": "10",

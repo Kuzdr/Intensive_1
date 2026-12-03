@@ -11,8 +11,8 @@
  "time_end": "21:00",
  "price_short": "Бесплатно",
  "sources": [
-  "https://moscowzoo.timepad.ru/event/4339199/",
-  "https://moscowzoo.ru/education/open-lecture"
+  "https://moscowzoo.ru/education/open-lecture",
+  "https://moscowzoo.timepad.ru/event/4339199/"
  ],
  "url": "https://moscowzoo.timepad.ru/event/4339199/",
  "annot": "Венсенский зоопарк (Париж, Франция)&nbsp;— один из самых современных зоопарков Европы, в&nbsp;ведении Национального музея естественной истории. Сотрудник Методического отдела Московского зоопарка Николай Карпов поговорит про лемуров Мадагаскара, пингвинов Патагонии и&nbsp;жирафов зоны Сахель-Садан, о&nbsp;том, как архитектура зоопарка помогает скрывать границы между человеком и&nbsp;дикой природой, и&nbsp;о&nbsp;роли зоопарка в&nbsp;программах сохранения редких видов.",
@@ -114,7 +114,7 @@
   {
    "n": "9",
    "name": "Источники",
-   "value": "https://moscowzoo.timepad.ru/event/4339199/\nhttps://moscowzoo.ru/education/open-lecture"
+   "value": "https://moscowzoo.ru/education/open-lecture\nhttps://moscowzoo.timepad.ru/event/4339199/"
   },
   {
    "n": "10",
@@ -147,7 +147,7 @@
   "<p>Стоимость билета: <b>Бесплатно</b> по регистрации. <a href=\"https://moscowzoo.timepad.ru/event/4339199/#register\" target=\"_blank\">Регистрация</a>.</p>",
   "<p><b>Адрес:</b> Москва, улица Большая Грузинская, д.1, Московский зоопарк, Открытый лекторий на Главном входе.<br>\n\n<b>Проезд:</b> метро «Баррикадная». <a href=\"https://yandex.ru/maps/?text=%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%201%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0\" target=\"_blank\">Карта</a> (ЗАМЕНИТЬ!)</p>",
   "<!-- @@@ -->",
-  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://moscowzoo.timepad.ru/event/4339199/\" target=\"_blank\">на TimePad</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://moscowzoo.ru/education/open-lecture\" target=\"_blank\">на сайте Московского зоопарка</a>.</p>"
+  "<p class=\"small\">Информация о&nbsp;лекции <a href=\"https://moscowzoo.ru/education/open-lecture\" target=\"_blank\">на сайте Московского зоопарка</a>.<br>\n\nИнформация о&nbsp;лекции <a href=\"https://moscowzoo.timepad.ru/event/4339199/\" target=\"_blank\">на TimePad</a>.</p>"
  ],
  "authors": [
   {
