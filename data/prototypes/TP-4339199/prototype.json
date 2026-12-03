@@ -158,6 +158,7 @@
    "full_name": "Николай Карпов"
   }
  ],
- "notes": "ИСТОЧНИК 1: Timepad https://moscowzoo.timepad.ru/event/4339199/ (CDP, кэш tp4339199.html). ИСТОЧНИК 2: https://moscowzoo.ru/education/open-lecture (кэш data/raw/cdp/zoo_open_lecture.html; время 19:30 и адрес «Открытый лекторий на Главном входе», Москва, ул. Большая Грузинская, 1; webfetch сначала дал Transport error, затем прочитано через CDP). Автор Николай Карпов есть на «Элементах».",
- "verbatim_fragments": []
+ "notes": "[модель: Seaglass Alpha Free] ИСТОЧНИК 1: Timepad https://moscowzoo.timepad.ru/event/4339199/ (CDP, кэш tp4339199.html). ИСТОЧНИК 2: https://moscowzoo.ru/education/open-lecture (кэш data/raw/cdp/zoo_open_lecture.html; время 19:30 и адрес «Открытый лекторий на Главном входе», Москва, ул. Большая Грузинская, 1; webfetch сначала дал Transport error, затем прочитано через CDP). Автор Николай Карпов есть на «Элементах».",
+ "verbatim_fragments": [],
+ "created_by_model": "Seaglass Alpha Free"
 }

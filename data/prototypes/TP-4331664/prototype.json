@@ -156,6 +156,7 @@
    "block_html": "<p>Географ, исследовательница городской среды.</p>"
   }
  ],
- "notes": "ИСТОЧНИК 1: Timepad https://planetalib.timepad.ru/event/4331664/ (CDP, кэш tp4331664.html). Второй источник: пост ВКонтакте wall-187367581_7517 «Афиша на декабрь» (nojs.vk.com/planetalib) с датой 22.12 и названием. АВТОР НОВЫЙ: Елизавета Закураева — не найдена на «Элементах» (проверка tools/author_batch_check.py).",
- "verbatim_fragments": []
+ "notes": "[модель: Seaglass Alpha Free] ИСТОЧНИК 1: Timepad https://planetalib.timepad.ru/event/4331664/ (CDP, кэш tp4331664.html). Второй источник: пост ВКонтакте wall-187367581_7517 «Афиша на декабрь» (nojs.vk.com/planetalib) с датой 22.12 и названием. АВТОР НОВЫЙ: Елизавета Закураева — не найдена на «Элементах» (проверка tools/author_batch_check.py).",
+ "verbatim_fragments": [],
+ "created_by_model": "Seaglass Alpha Free"
 }

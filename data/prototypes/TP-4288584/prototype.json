@@ -159,6 +159,7 @@
    "full_name": "Сергей Сергеевич Антонов"
   }
  ],
- "notes": "ИСТОЧНИК 1: Timepad https://cosmos-vdnh.timepad.ru/event/4288584/ (CDP, кэш data/raw/cdp/tp4288584.html). ИСТОЧНИК 2: https://vdnh.ru/events/4191/ (кэш data/raw/cdp/vdnh_ev_4288584.html). Автор Сергей Антонов есть на «Элементах». Билеты выдаются в «Буране» по списку за 10 минут.",
- "verbatim_fragments": []
+ "notes": "[модель: Seaglass Alpha Free] ИСТОЧНИК 1: Timepad https://cosmos-vdnh.timepad.ru/event/4288584/ (CDP, кэш data/raw/cdp/tp4288584.html). ИСТОЧНИК 2: https://vdnh.ru/events/4191/ (кэш data/raw/cdp/vdnh_ev_4288584.html). Автор Сергей Антонов есть на «Элементах». Билеты выдаются в «Буране» по списку за 10 минут.",
+ "verbatim_fragments": [],
+ "created_by_model": "Seaglass Alpha Free"
 }

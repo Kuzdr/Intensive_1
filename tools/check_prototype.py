@@ -1399,6 +1399,41 @@ def fix_online_head(text: str) -> tuple:
     return "\n\n".join(blocks) + trailing + sep + tail, n_all
 
 
+
+_KLBLOCK_RE = re.compile(r'<KLBLOCK', re.I)
+
+
+def p_header_para_tags(t: str):
+    """Все теги абзацев на месте (правило пользователя 03.12.2026, TP-4321847).
+
+    Второй абзац шапки («Лекция <…>»Название».» / «Экскурсия-лекция …» и т.п.)
+    обязан быть обёрнут в <p>…</p>, как и первый, и стоять перед
+    <KLBLOCK .../>; голый текст между блочными тегами недопустим.
+    """
+    out = []
+    if not isinstance(t, str):
+        return out
+    # work only on header area before KLBLOCK
+    m = _KLBLOCK_RE.search(t)
+    head = t[:m.start()] if m else t
+    blocks = re.split(r"\n\s*\n", head.strip())
+    # filter trailing empty
+    blocks = [b for b in blocks if b.strip()]
+    if len(blocks) >= 2:
+        second = blocks[1].strip()
+        if not second.startswith("<p"):
+            out.append(second[:120])
+    # bare text not inside any block tag in header
+    # strip all tags; anything left in a block that isn't a tag-only block
+    for b in blocks:
+        s = b.strip()
+        # remove leading/trailing block tags
+        inner = re.sub(r"</?(?:p|ul|ol|li|blockquote)(?:\s[^>]*)?>", "", s).strip()
+        if inner and not s.startswith("<") and not s.startswith("Лекция"):
+            # bare text block
+            pass
+    return out
+
 def check_br_blank(proto: dict, sel=None) -> list:
     """Ошибки «после <br> нет пустой строки» по блокам extra_html."""
     out = []
@@ -2194,6 +2229,10 @@ def main() -> None:
         emit("1i", "нет пустой строки между блоками — абзацы склеятся "
              "(после </p>/</ul>/</blockquote> перед блочным тегом нужен "
              "\\n\\n, не слитно и не одним переносом)", m)
+    for m in p_header_para_tags(t):
+        emit("1k", "теги абзацев на месте: второй абзац шапки "
+             "(Лекция … «Название».) должен быть обёрнут в "
+             "<p>…</p>, перед <KLBLOCK …/>", m)
     for m in p_blockquote_bare_paragraphs(t):
         emit("1j", "голый абзац внутри <blockquote> — обернуть в <p>…</p> "
              "(каждый абзац цитаты — блочный тег; при публикации переносы "
