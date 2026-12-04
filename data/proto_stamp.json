@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04 03:10:38",
+  "date": "2026-12-04 06:17:44",
   "protos": {
     "DWM-uchitelskij-klub": "prototype.json:13954:6a4c6e512e73|_state.json:-",
     "ELT-56531": "prototype.json:15042:1c789a674fc8|_state.json:-",
@@ -96,11 +96,11 @@
     "TP-4330590": "prototype.json:16562:8a6823c1230c|_state.json:-",
     "TP-4331664": "prototype.json:9069:1671d382900d|_state.json:-",
     "TP-4335544": "prototype.json:9746:2c4e848265d9|_state.json:-",
-    "TP-4338234": "prototype.json:10429:e27836f204a8|_state.json:-",
+    "TP-4338234": "prototype.json:10425:6774adb8ed5b|_state.json:-",
     "TP-4339096": "prototype.json:13475:f637a35fa65f|_state.json:-",
     "TP-4339199": "prototype.json:10598:ce97876a6189|_state.json:-",
     "TP-4339451": "prototype.json:8167:c1def17f113b|_state.json:-",
-    "TP-4340469": "prototype.json:8889:77462800a87d|_state.json:-",
+    "TP-4340469": "prototype.json:10362:821e923a4c40|_state.json:-",
     "TP-4340476": "prototype.json:9564:bccc5bf8a661|_state.json:-",
     "VS-261205-khoruzhaya-neyrofiziologiya": "prototype.json:15792:7f23bca0ef57|_state.json:-",
     "VS-261206-leontev-ii": "prototype.json:13736:0bf6a0d8784f|_state.json:-",
