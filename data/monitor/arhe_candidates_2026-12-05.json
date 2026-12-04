@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "external_id": "4339080",
+      "id_kind": "timepad",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4339080/",
+      "title": "Онлайн-занятие для детей «Тираннозавр в лицах: биографии королей мезозоя»",
+      "date": "2026-12-07"
+    },
+    {
+      "external_id": "4341765",
+      "id_kind": "timepad",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4341765/",
+      "title": "Онлайн-лекция Павла Квартальнова «Зима, животные и человек»",
+      "date": "2026-12-09"
+    },
+    {
+      "external_id": "4343690",
+      "id_kind": "timepad",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4343690/",
+      "title": "Онлайн-лекция Михаила Чистосердова «Сталин в Тбилиси: как сын сапожника стал революционером»",
+      "date": "2026-12-10"
+    },
+    {
+      "external_id": "4344392",
+      "id_kind": "timepad",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4344392/",
+      "title": "Онлайн-лекция «Почему мы любим не ту Цветаеву»",
+      "date": "2026-12-17"
+    },
+    {
+      "external_id": "4343502",
+      "id_kind": "timepad",
+      "url": "https://arhe-events.timepad.ru/event/4343502/",
+      "title": "Лекция биолога Ильи Удалова «Лобоподы: бедные родственники членистоногих»",
+      "date": "2026-12-22"
+    },
+    {
+      "external_id": "4343728",
+      "id_kind": "timepad",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4343728/",
+      "title": "Онлайн-лекция «Дары волхвов: ботаническая история Рождества»",
+      "date": "2026-12-22"
+    },
+    {
+      "external_id": "4343604",
+      "id_kind": "timepad",
+      "url": "https://arhe-events.timepad.ru/event/4343604/",
+      "title": "Лекция Алексея Водовозова «Медицинские итоги 2026 года»",
+      "date": "2027-01-21"
+    }
+  ]
+}
