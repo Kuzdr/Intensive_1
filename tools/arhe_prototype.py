@@ -51,6 +51,26 @@ def load_data():
     return mod
 
 
+_ARHE_LONG = re.compile(
+    r"https?://arhe\.msk\.ru/\?post_type=tribe_events&(?:amp;)?p=(\d+)")
+
+
+def short_arhe_url(url: str) -> str:
+    """Короткая публичная ссылка на страницу события «Архэ»: `?p=<id+1>`.
+
+    В календаре «Архэ» адрес события выглядит как
+    `https://arhe.msk.ru/?post_type=tribe_events&p=N`, но такая страница
+    отдаёт 404 и на сайте не публикуется: публичная копия события — пост
+    N+1 (`<link rel='shortlink'>` в HTML указывает N, однако работает
+    именно N+1; проверено 05.12.2026 на семи событиях — заголовки страниц
+    `?p=N+1` совпали с событиями). Поэтому и в поле 9 «Источники», и в
+    «Доп. информации» публикуем ТОЛЬКО короткую форму `?p=N+1`
+    (правило пользователя, повторено 05.12.2026).
+    """
+    return _ARHE_LONG.sub(
+        lambda m: "https://arhe.msk.ru/?p=%d" % (int(m.group(1)) + 1), url)
+
+
 def merge(cfg):
     """Читает оба источника и сливает в одно событие."""
     site = tribe.read(cfg["arhe"], file=cfg.get("arhe_file")) if cfg.get("arhe") else {}
@@ -225,6 +245,15 @@ def build(cfg, today_dt=None):
     ev = merge(cfg)
     if not ev["date_iso"] or not ev["time_start"]:
         raise SystemExit("нет даты/времени: проверьте источники " + cfg["id"])
+    # Публичные ссылки «Архэ» — только в короткой форме `?p=<id+1>`
+    # (см. short_arhe_url). Нормализуем и источники, и notes, чтобы длинная
+    # форма не утекала ни в поле 9, ни в «Доп. информацию», ни в заметки.
+    cfg = dict(cfg)
+    cfg["sources"] = [short_arhe_url(s) for s in cfg.get("sources") or []]
+    if cfg.get("info_links"):
+        cfg["info_links"] = [short_arhe_url(s) for s in cfg["info_links"]]
+    if cfg.get("notes"):
+        cfg["notes"] = short_arhe_url(cfg["notes"])
     today_dt = today_dt or P.today()
     authors = build_authors(cfg)
     model = cfg.get("created_by_model") or "Big Pickle"

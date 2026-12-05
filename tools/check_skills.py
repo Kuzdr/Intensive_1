@@ -1759,6 +1759,41 @@ def check_source_url_boundary() -> list:
     return problems
 
 
+def check_arhe_short_url() -> list:
+    """Ссылки «Архэ» публикуем в короткой форме `?p=<id+1>`.
+
+    Урок 05.12.2026 (повторный): в поле 9 и «Доп. информации» снова оказались
+    адреса `https://arhe.msk.ru/?post_type=tribe_events&p=N` — на сайте таких
+    ссылок нет, и они отдают 404. Рабочая публичная страница — `?p=N+1`
+    (проверяется по заголовку страницы).
+    """
+    problems = []
+    tools_dir = os.path.join(ROOT, "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    try:
+        import arhe_prototype as AP
+    except Exception as exc:                        # noqa: BLE001
+        return ["не удалось импортировать arhe_prototype: %s" % exc]
+
+    cases = [
+        ("https://arhe.msk.ru/?post_type=tribe_events&p=158592",
+         "https://arhe.msk.ru/?p=158593", "длинная форма → короткая (+1)"),
+        ("https://arhe.msk.ru/?post_type=tribe_events&amp;p=157315",
+         "https://arhe.msk.ru/?p=157316", "HTML-вариант &amp; → короткая"),
+        ("https://arhe.msk.ru/?p=158593",
+         "https://arhe.msk.ru/?p=158593", "короткая форма не меняется"),
+        ("https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4344392/",
+         "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4344392/",
+         "чужая ссылка не меняется"),
+    ]
+    for src, want, label in cases:
+        got = AP.short_arhe_url(src)
+        if got != want:
+            problems.append("%s: получено %s, ожидалось %s" % (label, got, want))
+    return problems
+
+
 def main() -> None:
     if not os.path.isdir(SKILLS_DIR):
         print("нет каталога .opencode/skills")
@@ -1977,6 +2012,13 @@ def main() -> None:
 
     mech = check_source_url_boundary()
     print("%s механика: ссылка-источник не совпадает по префиксу"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_arhe_short_url()
+    print("%s механика: ссылки «Архэ» — короткая форма ?p=<id+1>"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)
