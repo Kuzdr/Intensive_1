@@ -53,7 +53,7 @@ def load_data():
 
 def merge(cfg):
     """Читает оба источника и сливает в одно событие."""
-    site = tribe.read(cfg["arhe"], file=cfg.get("arhe_file"))
+    site = tribe.read(cfg["arhe"], file=cfg.get("arhe_file")) if cfg.get("arhe") else {}
     try:
         reg = tp.read(cfg.get("timepad") or site.get("timepad_url"),
                       file=cfg.get("timepad_file"))
@@ -65,7 +65,12 @@ def merge(cfg):
     date_iso = cfg.get("date_iso") or site.get("date_iso") or ""
     date_iso_end = cfg.get("date_iso_end") or ""
     time_start = cfg.get("time_start") or site.get("time_start") or reg.get("time_start") or ""
-    time_end = cfg.get("time_end") or reg.get("time_end") or ""
+    # Явная пустая строка в конфиге («time_end: ""») должна ПОБЕЖДАТЬ Timepad:
+    # так мы осознанно отказываемся от времени окончания, если источники
+    # расходятся или интервал неправдоподобен (правило 29.11.2026).
+    time_end = cfg.get("time_end")
+    if time_end is None:
+        time_end = reg.get("time_end") or ""
     return {"site": site, "reg": reg, "date_iso": date_iso, "date_iso_end": date_iso_end,
             "time_start": time_start, "time_end": time_end}
 
@@ -119,7 +124,7 @@ def build_fields(ev, cfg, venue, today_dt):
     fields.append(P.field("4", "Полный заголовок без подзаголовка", line4))
     fields.append(P.field("5", "Название лекции", title))
     fields.append(P.field("6", "Подзаголовок", sub))
-    fields.append(P.field("6.1", "Тип", cfg.get("type", "Лекция")))
+    fields.append(P.field("6.1", "Тип", cfg.get("kind") or cfg.get("type", "Лекция")))
     fields.append(P.field("6.2", "Место (из списка)", "%s, %s" % (city, short)))
     fields.append(P.field("6.3", "Лекторий", lectory))
     fields.append(P.field("6.4", "Тематики", P.nbsp_normalize(", ".join(cfg.get("topics") or [])) or "—"))
@@ -222,6 +227,10 @@ def build(cfg, today_dt=None):
         raise SystemExit("нет даты/времени: проверьте источники " + cfg["id"])
     today_dt = today_dt or P.today()
     authors = build_authors(cfg)
+    model = cfg.get("created_by_model") or "Big Pickle"
+    notes = cfg.get("notes", "")
+    if notes and not notes.startswith("[модель"):
+        notes = "[модель: %s] %s" % (model, notes)
     proto = {
         "id": cfg["id"],
         "lectory": cfg.get("lectory") or "Лекторий Культурно-просветительского центра «Архэ»",
@@ -247,7 +256,8 @@ def build(cfg, today_dt=None):
         "authors": authors,
         "verbatim_fragments": cfg.get("verbatim_fragments") or [],
         "photo_file": "",
-        "notes": cfg.get("notes", ""),
+        "notes": notes,
+        "created_by_model": model,
     }
     return proto
 
