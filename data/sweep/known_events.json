@@ -4774,5 +4774,1241 @@
       "source": "manual",
       "note": "пользователь 04.12.2026: оставить в не решенных"
     }
+  },
+  "vsmysle": {
+    "note": "ВСмысле (vsmysle.spb.ru + Timepad soobshchestvo-vsmysle). Сбор 2026-12-05: нужна только лекция «История Рождества от Сатурналий до Нового года», остальные отклонены пользователем.",
+    "updated": "2026-12-05",
+    "entries": [
+      {
+        "key": "prakticheskoe-zanyatie-neo-potrebnosti-chto-takoe-intentsiya-",
+        "title": "Практическое занятие НЕО «Потребности. Что такое интенция?»",
+        "date": "2026-12-05",
+        "url": "https://vsmysle.spb.ru/afisha/prakticheskoe-zanyatie-neo-potrebnosti-chto-takoe-intentsiya-/",
+        "timepad_urls": [],
+        "lecturer": "Анна Бурмистрова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "teatralnaya-improvizatsiya3",
+        "title": "Театральная импровизация",
+        "date": "2026-12-05",
+        "url": "https://vsmysle.spb.ru/afisha/teatralnaya-improvizatsiya3/",
+        "timepad_urls": [],
+        "lecturer": "Павлов Павел",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-praktikum-tatyany-ilay-dopustimye-seksualnye-praktiki-kak-issledovatelskiy-opyt",
+        "title": "Лекция-практикум Татьяны Илай «Допустимые сексуальные практики как исследовательский опыт»",
+        "date": "2026-12-05",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-praktikum-tatyany-ilay-dopustimye-seksualnye-praktiki-kak-issledovatelskiy-opyt/",
+        "timepad_urls": [],
+        "lecturer": "Татьяна Илай",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "prosmotr-obsuzhdenie-filma-matritsa",
+        "title": "Просмотр-обсуждение фильма «Матрица»",
+        "date": "2026-12-05",
+        "url": "https://vsmysle.spb.ru/afisha/prosmotr-obsuzhdenie-filma-matritsa/",
+        "timepad_urls": [],
+        "lecturer": "Мария Ксенич",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "arkhitektura-novogodney-skazki-kamernyy-uzhin-ob-istorii-glavnogo-zimnego-prazdnika",
+        "title": "Камерный ужин \"Архитектура Новогодней сказки\" с Даниилом Ведерниковым",
+        "date": "2026-12-05",
+        "url": "https://vsmysle.spb.ru/afisha/arkhitektura-novogodney-skazki-kamernyy-uzhin-ob-istorii-glavnogo-zimnego-prazdnika/",
+        "timepad_urls": [],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-taynyy-kantsler4",
+        "title": "Социальная игра на блеф, убеждение и логику «Тайный канцлер»",
+        "date": "2026-12-05",
+        "url": "https://vsmysle.spb.ru/afisha/sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-taynyy-kantsler4/",
+        "timepad_urls": [],
+        "lecturer": "Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "chitki-so-smyslom-ilf-i-petrov-silnoe-chuvstvo",
+        "title": "Читаем пьесу по ролям. Ильф и Петров «Сильное чувство»",
+        "date": "2026-12-06",
+        "url": "https://vsmysle.spb.ru/afisha/chitki-so-smyslom-ilf-i-petrov-silnoe-chuvstvo/",
+        "timepad_urls": [],
+        "lecturer": "Екатерина Маслякова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "karta-semi-prakticheskoe-zanyatie-tema-siblingovaya-i-funktsionalnaya-pozitsiya-v-seme",
+        "title": "«Карта семьи» практическое занятие. Тема: Сиблинговая и функциональная позиция в семье",
+        "date": "2026-12-06",
+        "url": "https://vsmysle.spb.ru/afisha/karta-semi-prakticheskoe-zanyatie-tema-siblingovaya-i-funktsionalnaya-pozitsiya-v-seme/",
+        "timepad_urls": [],
+        "lecturer": "Васильева Ксения, Лысенко Анастасия",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "otkrytaya-lektsiya-kak-delegirovat-bez-trevogi-i-kontrolya",
+        "title": "Открытая лекция «Как делегировать без тревоги и контроля»",
+        "date": "2026-12-06",
+        "url": "https://vsmysle.spb.ru/afisha/otkrytaya-lektsiya-kak-delegirovat-bez-trevogi-i-kontrolya/",
+        "timepad_urls": [],
+        "lecturer": "Гамаюнов Михаил",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "spektakl-pisma-lyubvi",
+        "title": "Спектакль «Письма любви»",
+        "date": "2026-12-06",
+        "url": "https://vsmysle.spb.ru/afisha/spektakl-pisma-lyubvi/",
+        "timepad_urls": [],
+        "lecturer": "Реальный театр",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "izuchaem-smysl-deystviy-100-esse-o-chuzhom-postupke-maksima-plaksina",
+        "title": "Изучаем «Смысл действий. 10 Эссе о чужом поступке» Максима Плаксина",
+        "date": "2026-12-07",
+        "url": "https://vsmysle.spb.ru/afisha/izuchaem-smysl-deystviy-100-esse-o-chuzhom-postupke-maksima-plaksina/",
+        "timepad_urls": [],
+        "lecturer": "Елена Морозова, Эд",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "trening-praktikum-instruktsiya-k-vashey-golove5",
+        "title": "Тренинг-практикум «Инструкция к вашей голове»",
+        "date": "2026-12-07",
+        "url": "https://vsmysle.spb.ru/afisha/trening-praktikum-instruktsiya-k-vashey-golove5/",
+        "timepad_urls": [],
+        "lecturer": "Сонина Ирина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "knizhnyy-klub-vsmysle-gofman-shchelkunchik-i-myshinyy-korol",
+        "title": "Книжный клуб ВСмысле. Гофман «Щелкунчик и Мышиный король»",
+        "date": "2026-12-08",
+        "url": "https://vsmysle.spb.ru/afisha/knizhnyy-klub-vsmysle-gofman-shchelkunchik-i-myshinyy-korol/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин, Мария Ксенич",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "onlayn-praktikum-passivnaya-agressiya-kak-raspoznat-i-obezvredit0812",
+        "title": "Онлайн-практикум «Пассивная агрессия: как распознать и обезвредить»",
+        "date": "2026-12-08",
+        "url": "https://vsmysle.spb.ru/afisha/onlayn-praktikum-passivnaya-agressiya-kak-raspoznat-i-obezvredit0812/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4238807/"
+        ],
+        "lecturer": "Тома Стулова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4238807",
+        "title": "Онлайн-практикум «Пассивная агрессия: как распознать и обезвредить»",
+        "date": "2026-12-08",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4238807/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/onlayn-praktikum-passivnaya-agressiya-kak-raspoznat-i-obezvredit0812/)"
+      },
+      {
+        "key": "lektsiya-samoaktualiziruyushchiesya-prorochestva-i-magicheskoe-myshlenie",
+        "title": "Лекция «Самоактуализирующиеся пророчества и магическое мышление»",
+        "date": "2026-12-08",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-samoaktualiziruyushchiesya-prorochestva-i-magicheskoe-myshlenie/",
+        "timepad_urls": [],
+        "lecturer": "",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "intellektualnye-praktiki-s-elenoy-morozovoy3",
+        "title": "Интеллектуальные практики с Еленой Морозовой",
+        "date": "2026-12-09",
+        "url": "https://vsmysle.spb.ru/afisha/intellektualnye-praktiki-s-elenoy-morozovoy3/",
+        "timepad_urls": [],
+        "lecturer": "Елена Морозова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-praktikum-anastasii-lukyanovoy-komiksoterapiya-strakhov",
+        "title": "Лекция-практикум Анастасии Лукьяновой «Комиксотерапия страхов»",
+        "date": "2026-12-09",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-praktikum-anastasii-lukyanovoy-komiksoterapiya-strakhov/",
+        "timepad_urls": [],
+        "lecturer": "Лукьянова Анастасия",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "otkrytaya-lektsiya-doverie-v-komande-kak-ono-stroitsya-i-pochemu-razrushaetsya",
+        "title": "Открытая лекция «Доверие в команде: как оно строится и почему разрушается»",
+        "date": "2026-12-09",
+        "url": "https://vsmysle.spb.ru/afisha/otkrytaya-lektsiya-doverie-v-komande-kak-ono-stroitsya-i-pochemu-razrushaetsya/",
+        "timepad_urls": [],
+        "lecturer": "Гамаюнов Михаил",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "transformatsionnaya-igra-trevogi-vykhod-iz-sostoyaniya1012",
+        "title": "Трансформационная игра «Тревоги. Выход из состояния»",
+        "date": "2026-12-10",
+        "url": "https://vsmysle.spb.ru/afisha/transformatsionnaya-igra-trevogi-vykhod-iz-sostoyaniya1012/",
+        "timepad_urls": [],
+        "lecturer": "Радченко Ульяна",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "stendap-lektsiya-sandro-botichelli-muzhik-kotoryy-narisoval-veneru-",
+        "title": "Стендап-лекция «Сандро Ботичелли: мужик, который нарисовал Венеру»",
+        "date": "2026-12-11",
+        "url": "https://vsmysle.spb.ru/afisha/stendap-lektsiya-sandro-botichelli-muzhik-kotoryy-narisoval-veneru-/",
+        "timepad_urls": [],
+        "lecturer": "Шубин Никита",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-zhizn-posle-razvoda",
+        "title": "Лекция «Жизнь после развода»",
+        "date": "2026-12-11",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-zhizn-posle-razvoda/",
+        "timepad_urls": [],
+        "lecturer": "Васильева Ксения, Лысенко Анастасия",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "neznakomye-lyudi-razgovornaya-vstrecha0",
+        "title": "НеЗнакомые люди - разговорная встреча",
+        "date": "2026-12-11",
+        "url": "https://vsmysle.spb.ru/afisha/neznakomye-lyudi-razgovornaya-vstrecha0/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "mastermaynd-ii-kultura-ot-idey-k-praktike",
+        "title": "Мастермайнд «ИИ Культура»: от идей к практике",
+        "date": "2026-12-12",
+        "url": "https://vsmysle.spb.ru/afisha/mastermaynd-ii-kultura-ot-idey-k-praktike/",
+        "timepad_urls": [],
+        "lecturer": "Арсений Фефелов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "psikhologicheskaya-igra-dilemmy1212",
+        "title": "Психологическая игра «Дилеммы»",
+        "date": "2026-12-12",
+        "url": "https://vsmysle.spb.ru/afisha/psikhologicheskaya-igra-dilemmy1212/",
+        "timepad_urls": [],
+        "lecturer": "Бычкова Алина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-beseda-metel-kogda-proshloe-nakhodit-nas",
+        "title": "Лекция-беседа «\"Метель\": когда прошлое находит нас»",
+        "date": "2026-12-12",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-beseda-metel-kogda-proshloe-nakhodit-nas/",
+        "timepad_urls": [],
+        "lecturer": "Алексеева Евгения",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-taynyy-kantsler5",
+        "title": "Социальная игра на блеф, убеждение и логику «Тайный канцлер»",
+        "date": "2026-12-12",
+        "url": "https://vsmysle.spb.ru/afisha/sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-taynyy-kantsler5/",
+        "timepad_urls": [],
+        "lecturer": "Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-fedora-balabanova-kino-v-90-e-i-segodnya-chto-izmenilos-za-30-let-",
+        "title": "Лекция Федора Балабанова «Кино в 90-е и сегодня: что изменилось за 30 лет?»",
+        "date": "2026-12-12",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-fedora-balabanova-kino-v-90-e-i-segodnya-chto-izmenilos-za-30-let-/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4292542/"
+        ],
+        "lecturer": "Балабанов Федор",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4292542",
+        "title": "Лекция Федора Балабанова «Кино в 90-е и сегодня: что изменилось за 30 лет?»",
+        "date": "2026-12-12",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4292542/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-fedora-balabanova-kino-v-90-e-i-segodnya-chto-izmenilos-za-30-let-/)"
+      },
+      {
+        "key": "master-klass-iskusstvo-igry-v-go1212",
+        "title": "Мастер-класс «Искусство игры в Го»",
+        "date": "2026-12-12",
+        "url": "https://vsmysle.spb.ru/afisha/master-klass-iskusstvo-igry-v-go1212/",
+        "timepad_urls": [],
+        "lecturer": "Турчина Нина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tvorcheskiy-master-klass-sozday-svoi-novogodnie-igrushki",
+        "title": "Творческий мастер-класс «Создай свои новогодние игрушки»",
+        "date": "2026-12-13",
+        "url": "https://vsmysle.spb.ru/afisha/tvorcheskiy-master-klass-sozday-svoi-novogodnie-igrushki/",
+        "timepad_urls": [],
+        "lecturer": "Вилкова Кристина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "kino-so-smyslom-laboratoriya-8-epizod-3",
+        "title": "Кино Со Смыслом. Лаборатория #8. Эпизод 3. Тема: \"Три грани здоровых отношений\"",
+        "date": "2026-12-13",
+        "url": "https://vsmysle.spb.ru/afisha/kino-so-smyslom-laboratoriya-8-epizod-3/",
+        "timepad_urls": [],
+        "lecturer": "Коган Борис",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "ekskursiya-vosstanie-dekabristov",
+        "title": "Экскурсия «Восстание декабристов»",
+        "date": "2026-12-13",
+        "url": "https://vsmysle.spb.ru/afisha/ekskursiya-vosstanie-dekabristov/",
+        "timepad_urls": [],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "zhenskiy-praktikum-vozvrashchenie-zhenskoy-sily-s-tatyanoy-titovoy",
+        "title": "Терапевтический практикум «Освобождение от вины» с Татьяной Титовой",
+        "date": "2026-12-13",
+        "url": "https://vsmysle.spb.ru/afisha/zhenskiy-praktikum-vozvrashchenie-zhenskoy-sily-s-tatyanoy-titovoy/",
+        "timepad_urls": [],
+        "lecturer": "Титова Татьяна",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "znakomstva-so-smyslom",
+        "title": "«Знакомства со смыслом»",
+        "date": "2026-12-13",
+        "url": "https://vsmysle.spb.ru/afisha/znakomstva-so-smyslom/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "nastolnaya-igra-iskrennost1312",
+        "title": "Настольная игра «Искренность»",
+        "date": "2026-12-13",
+        "url": "https://vsmysle.spb.ru/afisha/nastolnaya-igra-iskrennost1312/",
+        "timepad_urls": [],
+        "lecturer": "Радченко Ульяна",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "vstrecha-s-mak-kartami-instruktsiya-k-sebe-kak-vklyuchit-vzroslogo1412",
+        "title": "Встреча с МАК-картами «Инструкция к себе: как включить взрослого»",
+        "date": "2026-12-14",
+        "url": "https://vsmysle.spb.ru/afisha/vstrecha-s-mak-kartami-instruktsiya-k-sebe-kak-vklyuchit-vzroslogo1412/",
+        "timepad_urls": [],
+        "lecturer": "Радченко Ульяна",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "izuchaem-smysl-deystviy-101-esse-o-chuzhom-postupke-maksima-plaksina",
+        "title": "Изучаем «Смысл действий. 10 Эссе о чужом поступке» Максима Плаксина",
+        "date": "2026-12-14",
+        "url": "https://vsmysle.spb.ru/afisha/izuchaem-smysl-deystviy-101-esse-o-chuzhom-postupke-maksima-plaksina/",
+        "timepad_urls": [],
+        "lecturer": "Елена Морозова, Эд",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "dumaem-vmeste-s-olegom-plaksinym-vypusk-61-gordynya",
+        "title": "Думаем вместе с Олегом Плаксиным. Выпуск 61: Гордыня",
+        "date": "2026-12-15",
+        "url": "https://vsmysle.spb.ru/afisha/dumaem-vmeste-s-olegom-plaksinym-vypusk-61-gordynya/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "intellektualnye-praktiki-s-elenoy-morozovoy4",
+        "title": "Интеллектуальные практики с Еленой Морозовой",
+        "date": "2026-12-16",
+        "url": "https://vsmysle.spb.ru/afisha/intellektualnye-praktiki-s-elenoy-morozovoy4/",
+        "timepad_urls": [],
+        "lecturer": "Елена Морозова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "psikhologicheskiy-kruzhok-sostoyanie4",
+        "title": "Психологический кружок «Состояние»",
+        "date": "2026-12-16",
+        "url": "https://vsmysle.spb.ru/afisha/psikhologicheskiy-kruzhok-sostoyanie4/",
+        "timepad_urls": [],
+        "lecturer": "Плотницкий Валерий",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "rolevoy-kvest-maskarad-nuar-tayna-gibeli-elly-arden-gala-vecher",
+        "title": "ГАЛА-ВЕЧЕР! Ролевой квест «Маскарад Нуар. Тайна гибели Эллы Арден»",
+        "date": "2026-12-16",
+        "url": "https://vsmysle.spb.ru/afisha/rolevoy-kvest-maskarad-nuar-tayna-gibeli-elly-arden-gala-vecher/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-obsuzhdenie-maykl-dzhekson-mozhet-li-muzyka-izmenit-mir-",
+        "title": "Лекция-обсуждение «Майкл Джексон: может ли музыка изменить мир?»",
+        "date": "2026-12-16",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-obsuzhdenie-maykl-dzhekson-mozhet-li-muzyka-izmenit-mir-/",
+        "timepad_urls": [],
+        "lecturer": "",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-brodskiy-zima",
+        "title": "Паша читает. Моноспектакль «Бродский. Зима»",
+        "date": "2026-12-17",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-brodskiy-zima/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "f-ckup-nights-s-olegom-plaksinym1",
+        "title": "F*ckUp Nights с Олегом Плаксиным",
+        "date": "2026-12-18",
+        "url": "https://vsmysle.spb.ru/afisha/f-ckup-nights-s-olegom-plaksinym1/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "neznakomye-lyudi-razgovornaya-vstrecha10",
+        "title": "НеЗнакомые люди - разговорная встреча",
+        "date": "2026-12-18",
+        "url": "https://vsmysle.spb.ru/afisha/neznakomye-lyudi-razgovornaya-vstrecha10/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "teatralnaya-improvizatsiya4",
+        "title": "Театральная импровизация",
+        "date": "2026-12-19",
+        "url": "https://vsmysle.spb.ru/afisha/teatralnaya-improvizatsiya4/",
+        "timepad_urls": [],
+        "lecturer": "Павлов Павел",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "ukroshchenie-vnutrennego-kritika-psikhologicheskiy-trening-s-elementami-art-terapii1912",
+        "title": "«Укрощение внутреннего критика» психологический тренинг с элементами арт-терапии",
+        "date": "2026-12-19",
+        "url": "https://vsmysle.spb.ru/afisha/ukroshchenie-vnutrennego-kritika-psikhologicheskiy-trening-s-elementami-art-terapii1912/",
+        "timepad_urls": [],
+        "lecturer": "Румия Евдокимова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "kskursiya-rozhdestvo-v-peterburge",
+        "title": "Экскурсия «Рождество в Петербурге»",
+        "date": "2026-12-19",
+        "url": "https://vsmysle.spb.ru/afisha/kskursiya-rozhdestvo-v-peterburge/",
+        "timepad_urls": [],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "podarok-sebe-pod-yelku-itogi-2026-i-tochka-rosta-2027",
+        "title": "Подарок себе под ёлку: итоги 2026 и точка роста 2027",
+        "date": "2026-12-19",
+        "url": "https://vsmysle.spb.ru/afisha/podarok-sebe-pod-yelku-itogi-2026-i-tochka-rosta-2027/",
+        "timepad_urls": [],
+        "lecturer": "Румия Евдокимова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "kino-so-smyslom1",
+        "title": "Кино со смыслом. Смотрим и осмысляем «Рождество, снова...» [Christmas, Again, 2014]",
+        "date": "2026-12-19",
+        "url": "https://vsmysle.spb.ru/afisha/kino-so-smyslom1/",
+        "timepad_urls": [],
+        "lecturer": "Коган Борис",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "chitaem-pesu-po-rolyam-leonid-filatov-pro-fedota-streltsa-udalogo-molodtsa",
+        "title": "Читаем пьесу по ролям. Леонид Филатов «Про Федота-стрельца, удалого молодца»",
+        "date": "2026-12-19",
+        "url": "https://vsmysle.spb.ru/afisha/chitaem-pesu-po-rolyam-leonid-filatov-pro-fedota-streltsa-udalogo-molodtsa/",
+        "timepad_urls": [],
+        "lecturer": "Камкова Екатерина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-anastasii-lukyanovoy-kozha-v-kotoroy-ya-zhivu-psikhosomatika-allergii-i-atopicheskogo-derma",
+        "title": "Лекция Анастасии Лукьяновой «Кожа, в которой я живу: психосоматика аллергии и атопического дерматита»",
+        "date": "2026-12-20",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-anastasii-lukyanovoy-kozha-v-kotoroy-ya-zhivu-psikhosomatika-allergii-i-atopicheskogo-derma/",
+        "timepad_urls": [],
+        "lecturer": "Лукьянова Анастасия",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "karta-semi-prakticheskoe-zanyatie-tema-separatsiya-v-otnosheniyakh",
+        "title": "«Карта семьи» практическое занятие. Тема: «Сепарация в отношениях»",
+        "date": "2026-12-20",
+        "url": "https://vsmysle.spb.ru/afisha/karta-semi-prakticheskoe-zanyatie-tema-separatsiya-v-otnosheniyakh/",
+        "timepad_urls": [],
+        "lecturer": "Васильева Ксения, Лысенко Анастасия",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "master-klass-ozhidanie-chuda-upakovyvaem-novogodnie-podarki-surguchnymi-pechatyami",
+        "title": "Мастер-класс «Ожидание чуда»: упаковываем новогодние подарки сургучными печатями",
+        "date": "2026-12-20",
+        "url": "https://vsmysle.spb.ru/afisha/master-klass-ozhidanie-chuda-upakovyvaem-novogodnie-podarki-surguchnymi-pechatyami/",
+        "timepad_urls": [],
+        "lecturer": "Турчина Нина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "dumaem-vmeste-s-olegom-plaksinym-vypusk-62-agressiya",
+        "title": "Думаем вместе с Олегом Плаксиным. Выпуск 62: Агрессия",
+        "date": "2026-12-22",
+        "url": "https://vsmysle.spb.ru/afisha/dumaem-vmeste-s-olegom-plaksinym-vypusk-62-agressiya/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-pervaya-mirovaya-voyna-otrazhenie-v-iskusstve-i-kulture-chast-iv-ssha",
+        "title": "Лекция «Искусство и культура США в Первую мировую войну»",
+        "date": "2026-12-22",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-pervaya-mirovaya-voyna-otrazhenie-v-iskusstve-i-kulture-chast-iv-ssha/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4249871/"
+        ],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4249871",
+        "title": "Лекция «Искусство и культура США в Первую мировую войну»",
+        "date": "2026-12-22",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4249871/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-pervaya-mirovaya-voyna-otrazhenie-v-iskusstve-i-kulture-chast-iv-ssha/)"
+      },
+      {
+        "key": "intellektualnye-praktiki-s-elenoy-morozovoy5",
+        "title": "Интеллектуальные практики с Еленой Морозовой",
+        "date": "2026-12-23",
+        "url": "https://vsmysle.spb.ru/afisha/intellektualnye-praktiki-s-elenoy-morozovoy5/",
+        "timepad_urls": [],
+        "lecturer": "Елена Морозова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-alesi-knyazevoy-kitay-krupnym-planom-puteshestviya-lyudi-i-mir-proizvodstva",
+        "title": "Лекция Алеси Князевой «Китай крупным планом. Путешествия, люди и мир производства»",
+        "date": "2026-12-23",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-alesi-knyazevoy-kitay-krupnym-planom-puteshestviya-lyudi-i-mir-proizvodstva/",
+        "timepad_urls": [],
+        "lecturer": "",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "iskusstvo-legkogo-obshcheniya-kak-za-pyat-minut-raspolozhit-k-sebe-nuzhnogo-cheloveka",
+        "title": "Искусство легкого общения. Как за пять минут расположить к себе нужного человека?",
+        "date": "2026-12-23",
+        "url": "https://vsmysle.spb.ru/afisha/iskusstvo-legkogo-obshcheniya-kak-za-pyat-minut-raspolozhit-k-sebe-nuzhnogo-cheloveka/",
+        "timepad_urls": [],
+        "lecturer": "Коткин Дмитрий",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "netipichnyy-netvorking-znakomimsya-po-novomu2412",
+        "title": "Нетипичный нетворкинг: Новый год!",
+        "date": "2026-12-24",
+        "url": "https://vsmysle.spb.ru/afisha/netipichnyy-netvorking-znakomimsya-po-novomu2412/",
+        "timepad_urls": [],
+        "lecturer": "Тома Стулова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "avalon-sotsialnaya-igra-na-blef-ubezdenie-i-logiku-po-motivam-legendy-o-korole-arture",
+        "title": "«Авалон» социальная игра на блеф, убеждение и логику по мотивам легенды о короле Артуре",
+        "date": "2026-12-24",
+        "url": "https://vsmysle.spb.ru/afisha/avalon-sotsialnaya-igra-na-blef-ubezdenie-i-logiku-po-motivam-legendy-o-korole-arture/",
+        "timepad_urls": [],
+        "lecturer": "Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "neznakomye-lyudi-razgovornaya-vstrecha11",
+        "title": "НеЗнакомые люди - разговорная встреча",
+        "date": "2026-12-25",
+        "url": "https://vsmysle.spb.ru/afisha/neznakomye-lyudi-razgovornaya-vstrecha11/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "death-cafe-so-smyslom-fridrikh-nitsshe-vechnoe-vozvrashchenie",
+        "title": "Death Cafe со Смыслом: Фридрих Ницше. Вечное возвращение",
+        "date": "2026-12-25",
+        "url": "https://vsmysle.spb.ru/afisha/death-cafe-so-smyslom-fridrikh-nitsshe-vechnoe-vozvrashchenie/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-istoriya-rozhdestva-ot-saturnaliy-do-novogo-goda",
+        "title": "Лекция «История Рождества от Сатурналий до Нового года»",
+        "date": "2026-12-25",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-istoriya-rozhdestva-ot-saturnaliy-do-novogo-goda/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4249866/"
+        ],
+        "lecturer": "Даниил Ведерников",
+        "status": "needed",
+        "note": "пользователь 05.12.2026: нужна (Рождество от Сатурналий до Нового года)"
+      },
+      {
+        "key": "tp-4249866",
+        "title": "Лекция «История Рождества от Сатурналий до Нового года»",
+        "date": "2026-12-25",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4249866/",
+        "status": "needed",
+        "note": "пользователь 05.12.2026: нужна (Рождество от Сатурналий до Нового года) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-istoriya-rozhdestva-ot-saturnaliy-do-novogo-goda/)"
+      },
+      {
+        "key": "praktikum-kak-my-podvodim-itogi-goda-3",
+        "title": "Практикум \"Как мы подводим Итоги года?\"",
+        "date": "2026-12-26",
+        "url": "https://vsmysle.spb.ru/afisha/praktikum-kak-my-podvodim-itogi-goda-3/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "novogodniy-vecher-veselykh-igr-na-skrytye-roli-odna-noch-s-oborotnem-noch-nindzya-i-dr",
+        "title": "Новогодний вечер веселых игр на скрытые роли: «Одна ночь с оборотнем», «Ночь ниндзя» и др",
+        "date": "2026-12-26",
+        "url": "https://vsmysle.spb.ru/afisha/novogodniy-vecher-veselykh-igr-na-skrytye-roli-odna-noch-s-oborotnem-noch-nindzya-i-dr/",
+        "timepad_urls": [],
+        "lecturer": "Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "code-names-kodneyms-novogodniy-turnir",
+        "title": "CODE NAMES (Коднеймс) | Новогодний турнир",
+        "date": "2026-12-27",
+        "url": "https://vsmysle.spb.ru/afisha/code-names-kodneyms-novogodniy-turnir/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "karta-semi-prakticheskoe-zanyatie-tema-kommunikatsiya-v-seme",
+        "title": "«Карта семьи» практическое занятие. Тема: «Коммуникация в семье»",
+        "date": "2026-12-27",
+        "url": "https://vsmysle.spb.ru/afisha/karta-semi-prakticheskoe-zanyatie-tema-kommunikatsiya-v-seme/",
+        "timepad_urls": [],
+        "lecturer": "Васильева Ксения, Лысенко Анастасия",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tri-dukha-i-odno-rozhdestvo-kinovecherinka-po-dikkensu",
+        "title": "«Три духа и одно Рождество: киновечеринка по Диккенсу»",
+        "date": "2026-12-27",
+        "url": "https://vsmysle.spb.ru/afisha/tri-dukha-i-odno-rozhdestvo-kinovecherinka-po-dikkensu/",
+        "timepad_urls": [],
+        "lecturer": "Мария Ксенич",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "premera-detektivnaya-igra-rassledovanie-opasnoe-sosedstvo-delo-morgana-morze",
+        "title": "ПРЕМЬЕРА! Детективная игра-расследование «Опасное соседство. Дело Моргана Морзе»",
+        "date": "2026-12-28",
+        "url": "https://vsmysle.spb.ru/afisha/premera-detektivnaya-igra-rassledovanie-opasnoe-sosedstvo-delo-morgana-morze/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "izuchaem-smysl-deystviy-10-esse-o-chuzhom-postupke-maksima-plaksina8",
+        "title": "Изучаем «Смысл действий. 10 Эссе о чужом поступке» Максима Плаксина",
+        "date": "2026-12-28",
+        "url": "https://vsmysle.spb.ru/afisha/izuchaem-smysl-deystviy-10-esse-o-chuzhom-postupke-maksima-plaksina8/",
+        "timepad_urls": [],
+        "lecturer": "Елена Морозова, Эд",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "igra-trening-korporatsiya-zhelaniy1",
+        "title": "Игра-тренинг \"Корпорация желаний\"",
+        "date": "2027-01-04",
+        "url": "https://vsmysle.spb.ru/afisha/igra-trening-korporatsiya-zhelaniy1/",
+        "timepad_urls": [],
+        "lecturer": "Анна Бурмистрова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "detektivnaya-igra-rassledovanie-ubiystvo-na-ville-kortni1",
+        "title": "Детективная игра-расследование \"Убийство на вилле Кортни\"",
+        "date": "2027-01-04",
+        "url": "https://vsmysle.spb.ru/afisha/detektivnaya-igra-rassledovanie-ubiystvo-na-ville-kortni1/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "igra-trening-emotsionalnyy-intellekt7",
+        "title": "Игра-тренинг \"Эмоциональный интеллект\"",
+        "date": "2027-01-04",
+        "url": "https://vsmysle.spb.ru/afisha/igra-trening-emotsionalnyy-intellekt7/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "mafiya-intellektualno-rolevaya-igra2",
+        "title": "Мафия. Интеллектуально-ролевая игра",
+        "date": "2027-01-04",
+        "url": "https://vsmysle.spb.ru/afisha/mafiya-intellektualno-rolevaya-igra2/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "igra-prinyatiya-resheniy-sovet-direktorov3",
+        "title": "Игра принятия решений «Совет директоров»",
+        "date": "2027-01-05",
+        "url": "https://vsmysle.spb.ru/afisha/igra-prinyatiya-resheniy-sovet-direktorov3/",
+        "timepad_urls": [],
+        "lecturer": "Анна Бурмистрова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "znakomstva-so-smyslom1",
+        "title": "«Знакомства со смыслом»",
+        "date": "2027-01-05",
+        "url": "https://vsmysle.spb.ru/afisha/znakomstva-so-smyslom1/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "avalon-sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-po-motivam-legendy-o-korole-arture6",
+        "title": "«Авалон» социальная игра на блеф, убеждение и логику по мотивам легенды о короле Артуре",
+        "date": "2027-01-05",
+        "url": "https://vsmysle.spb.ru/afisha/avalon-sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-po-motivam-legendy-o-korole-arture6/",
+        "timepad_urls": [],
+        "lecturer": "Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "igra-trenazher-verbalnoy-i-neverbalnoy-kommunikatsii-tvoy-vykhod1",
+        "title": "Игра-тренажер вербальной и невербальной коммуникации «Твой выход»",
+        "date": "2027-01-06",
+        "url": "https://vsmysle.spb.ru/afisha/igra-trenazher-verbalnoy-i-neverbalnoy-kommunikatsii-tvoy-vykhod1/",
+        "timepad_urls": [],
+        "lecturer": "Анна Бурмистрова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "detektivnaya-igra-rassledovanie-delo-devida-khantera2",
+        "title": "Детективная игра-расследование «Дело Дэвида Хантера»",
+        "date": "2027-01-07",
+        "url": "https://vsmysle.spb.ru/afisha/detektivnaya-igra-rassledovanie-delo-devida-khantera2/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "neznakomye-lyudi-razgovornaya-vstrecha18",
+        "title": "НеЗнакомые люди - разговорная встреча",
+        "date": "2027-01-08",
+        "url": "https://vsmysle.spb.ru/afisha/neznakomye-lyudi-razgovornaya-vstrecha18/",
+        "timepad_urls": [],
+        "lecturer": "Александр Неустроев",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "psikhologicheskiy-eksperiment-otrazhenie2",
+        "title": "Психологический эксперимент «Отражение»",
+        "date": "2027-01-08",
+        "url": "https://vsmysle.spb.ru/afisha/psikhologicheskiy-eksperiment-otrazhenie2/",
+        "timepad_urls": [],
+        "lecturer": "Волкова Валентина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "detektivnaya-igra-rassledovanie-smertelnaya-illyuziya-delo-avrory-dyuval2",
+        "title": "Детективная игра-расследование «Смертельная иллюзия. Дело Авроры Дюваль»",
+        "date": "2027-01-09",
+        "url": "https://vsmysle.spb.ru/afisha/detektivnaya-igra-rassledovanie-smertelnaya-illyuziya-delo-avrory-dyuval2/",
+        "timepad_urls": [],
+        "lecturer": "Виктория Самойлова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-taynyy-kantsler7",
+        "title": "Социальная игра на блеф, убеждение и логику «Тайный канцлер»",
+        "date": "2027-01-09",
+        "url": "https://vsmysle.spb.ru/afisha/sotsialnaya-igra-na-blef-ubezhdenie-i-logiku-taynyy-kantsler7/",
+        "timepad_urls": [],
+        "lecturer": "Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "transformatsionnaya-igra-trevogi-vykhod-iz-sostoyaniya1001",
+        "title": "Трансформационная игра «Тревоги. Выход из состояния»",
+        "date": "2027-01-10",
+        "url": "https://vsmysle.spb.ru/afisha/transformatsionnaya-igra-trevogi-vykhod-iz-sostoyaniya1001/",
+        "timepad_urls": [],
+        "lecturer": "Радченко Ульяна",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "master-klass-po-kitayskoy-zhivopisi-zasnezhennye-gory",
+        "title": "Мастер-класс по китайской живописи «Заснеженные горы»",
+        "date": "2027-01-10",
+        "url": "https://vsmysle.spb.ru/afisha/master-klass-po-kitayskoy-zhivopisi-zasnezhennye-gory/",
+        "timepad_urls": [],
+        "lecturer": "Александрова Мария",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "knizhnyy-klub-vsmysle-zhan-batist-andrea-khrani-eye",
+        "title": "Книжный клуб ВСмысле. Жан-Батист Андреа «Храни её»",
+        "date": "2027-01-12",
+        "url": "https://vsmysle.spb.ru/afisha/knizhnyy-klub-vsmysle-zhan-batist-andrea-khrani-eye/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "frending-igrovye-kommunikatsii3",
+        "title": "Френдинг \"Игровые коммуникации\"",
+        "date": "2027-01-12",
+        "url": "https://vsmysle.spb.ru/afisha/frending-igrovye-kommunikatsii3/",
+        "timepad_urls": [],
+        "lecturer": "Болотов Сергей",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-magiya-gollivudskogo-platya-ot-merilin-monro-do-odri-khepbyern",
+        "title": "Лекция «Магия голливудского платья: от Мэрилин Монро до Одри Хепбёрн»",
+        "date": "2027-01-15",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-magiya-gollivudskogo-platya-ot-merilin-monro-do-odri-khepbyern/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4313367/"
+        ],
+        "lecturer": "Милана Каурин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4313367",
+        "title": "Лекция «Магия голливудского платья: от Мэрилин Монро до Одри Хепбёрн»",
+        "date": "2027-01-15",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4313367/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-magiya-gollivudskogo-platya-ot-merilin-monro-do-odri-khepbyern/)"
+      },
+      {
+        "key": "lektsiya-na-temu-istoriya-nashikh-ud-istoriya-bezmolvnogo-organa-i-persta-boga",
+        "title": "Лекция «Перст Бога и безмолвный орган: история селезёнки и поджелудочной железы»",
+        "date": "2027-01-16",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-na-temu-istoriya-nashikh-ud-istoriya-bezmolvnogo-organa-i-persta-boga/",
+        "timepad_urls": [],
+        "lecturer": "",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-monospektakl-1929-2",
+        "title": "Паша читает. Моноспектакль «1929»",
+        "date": "2027-01-16",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-monospektakl-1929-2/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-skandaly-intrigi-rassledovaniya-pokusheniya-na-velikie-shedevry-i-krazhi-kartin-iz-muzeev",
+        "title": "Лекция «Скандалы. Интриги. Расследования : покушения на великие шедевры и кражи картин из музеев»",
+        "date": "2027-01-17",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-skandaly-intrigi-rassledovaniya-pokusheniya-na-velikie-shedevry-i-krazhi-kartin-iz-muzeev/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4306776/"
+        ],
+        "lecturer": "Шарцева Дарья",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4306776",
+        "title": "Лекция «Скандалы. Интриги. Расследования : покушения на великие шедевры и кражи картин из музеев»",
+        "date": "2027-01-17",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4306776/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-skandaly-intrigi-rassledovaniya-pokusheniya-na-velikie-shedevry-i-krazhi-kartin-iz-muzeev/)"
+      },
+      {
+        "key": "dumaem-vmeste-s-olegom-plaksinym-vypusk-63-protivorechie",
+        "title": "Думаем вместе с Олегом Плаксиным. Выпуск 63: Противоречие",
+        "date": "2027-01-19",
+        "url": "https://vsmysle.spb.ru/afisha/dumaem-vmeste-s-olegom-plaksinym-vypusk-63-protivorechie/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-daniila-vedernikova-germaniya-otrazhenie-iskusstva-i-kultury-pervoy-mirovoy-voyny",
+        "title": "Лекция Даниила Ведерникова «Германия: отражение искусства и культуры Первой мировой войны»",
+        "date": "2027-01-20",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-daniila-vedernikova-germaniya-otrazhenie-iskusstva-i-kultury-pervoy-mirovoy-voyny/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4339441/"
+        ],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4339441",
+        "title": "Лекция Даниила Ведерникова «Германия: отражение искусства и культуры Первой мировой войны»",
+        "date": "2027-01-20",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4339441/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-daniila-vedernikova-germaniya-otrazhenie-iskusstva-i-kultury-pervoy-mirovoy-voyny/)"
+      },
+      {
+        "key": "netipichnyy-netvorking-znakomimsya-po-novomu2201",
+        "title": "Нетипичный нетворкинг: знакомимся по-новому!",
+        "date": "2027-01-22",
+        "url": "https://vsmysle.spb.ru/afisha/netipichnyy-netvorking-znakomimsya-po-novomu2201/",
+        "timepad_urls": [],
+        "lecturer": "Тома Стулова",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "kognitivnaya-perezagruzka-otklyuchite-vizualnyy-shum1",
+        "title": "Когнитивная перезагрузка: отключите визуальный шум",
+        "date": "2027-01-23",
+        "url": "https://vsmysle.spb.ru/afisha/kognitivnaya-perezagruzka-otklyuchite-vizualnyy-shum1/",
+        "timepad_urls": [],
+        "lecturer": "Волкова Валентина",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-daniila-vedernikova-baukhaus-arkhitektura-i-dizayn",
+        "title": "Лекция Даниила Ведерникова «Баухаус: Архитектура и дизайн»",
+        "date": "2027-01-24",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-daniila-vedernikova-baukhaus-arkhitektura-i-dizayn/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4339149/"
+        ],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4339149",
+        "title": "Лекция Даниила Ведерникова «Баухаус: Архитектура и дизайн»",
+        "date": "2027-01-24",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4339149/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-daniila-vedernikova-baukhaus-arkhitektura-i-dizayn/)"
+      },
+      {
+        "key": "kniga-so-smyslom-konrad-lorents-agressiya-ili-tak-nazyvaemoe-zlo-vedushchiy-oleg-plaksin",
+        "title": "Книга со Смыслом. Конрад Лоренц «Агрессия, или Так называемое зло» Ведущий Олег Плаксин",
+        "date": "2027-01-25",
+        "url": "https://vsmysle.spb.ru/afisha/kniga-so-smyslom-konrad-lorents-agressiya-ili-tak-nazyvaemoe-zlo-vedushchiy-oleg-plaksin/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "dumaem-vmeste-s-olegom-plaksinym-vypusk-64-dilemma-vagonetki",
+        "title": "Думаем вместе с Олегом Плаксиным. Выпуск 64: Дилемма вагонетки",
+        "date": "2027-01-26",
+        "url": "https://vsmysle.spb.ru/afisha/dumaem-vmeste-s-olegom-plaksinym-vypusk-64-dilemma-vagonetki/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-vostochnaya-aziya-otrazhenie-iskusstva-i-kultury-pervoy-mirovoy-voyny",
+        "title": "Лекция Даниила Ведерникова «Восточная Азия: отражение искусства и культуры Первой мировой войны»",
+        "date": "2027-01-27",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-vostochnaya-aziya-otrazhenie-iskusstva-i-kultury-pervoy-mirovoy-voyny/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4339406/"
+        ],
+        "lecturer": "Даниил Ведерников",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4339406",
+        "title": "Лекция Даниила Ведерникова «Восточная Азия: отражение искусства и культуры Первой мировой войны»",
+        "date": "2027-01-27",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4339406/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-vostochnaya-aziya-otrazhenie-iskusstva-i-kultury-pervoy-mirovoy-voyny/)"
+      },
+      {
+        "key": "kino-so-smyslom3",
+        "title": "Кино со смыслом",
+        "date": "2027-01-30",
+        "url": "https://vsmysle.spb.ru/afisha/kino-so-smyslom3/",
+        "timepad_urls": [],
+        "lecturer": "Коган Борис",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "monospektakl-skaz-pro-fedota-streltsa-udalogo-molodtsa",
+        "title": "Моноспектакль «Сказ про Федота-стрельца, удалого молодца»",
+        "date": "2027-01-31",
+        "url": "https://vsmysle.spb.ru/afisha/monospektakl-skaz-pro-fedota-streltsa-udalogo-molodtsa/",
+        "timepad_urls": [],
+        "lecturer": "Роденко Андрей",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-nochi-dostoevskogo-1",
+        "title": "Паша читает. Моноспектакль «Ночи Достоевского»",
+        "date": "2027-02-06",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-nochi-dostoevskogo-1/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "interaktivnyy-spektakl-chervi",
+        "title": "Интерактивный спектакль «Черви»",
+        "date": "2027-02-07",
+        "url": "https://vsmysle.spb.ru/afisha/interaktivnyy-spektakl-chervi/",
+        "timepad_urls": [],
+        "lecturer": "Научный театр",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "knizhnyy-klub-vsmysle-erikh-mariya-remark-triumfalnaya-arka",
+        "title": "Книжный клуб ВСмысле. Эрих Мария Ремарк «Триумфальная арка»",
+        "date": "2027-02-09",
+        "url": "https://vsmysle.spb.ru/afisha/knizhnyy-klub-vsmysle-erikh-mariya-remark-triumfalnaya-arka/",
+        "timepad_urls": [],
+        "lecturer": "Олег Плаксин, Мария Ксенич",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "lektsiya-l-amour-frantsuzskie-istorii-lyubvi",
+        "title": "Лекция «L’amour: французские истории любви»",
+        "date": "2027-02-11",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-l-amour-frantsuzskie-istorii-lyubvi/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4313508/"
+        ],
+        "lecturer": "Милана Каурин",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4313508",
+        "title": "Лекция «L’amour: французские истории любви»",
+        "date": "2027-02-11",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4313508/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-l-amour-frantsuzskie-istorii-lyubvi/)"
+      },
+      {
+        "key": "lektsiya-s-aktivnym-vzaimodeystviem-s-auditoriey-kak-byt-vmeste-i-ne-poteryat-sebya",
+        "title": "Лекция с активным взаимодействием с аудиторией «Как быть вместе и не потерять себя»",
+        "date": "2027-02-14",
+        "url": "https://vsmysle.spb.ru/afisha/lektsiya-s-aktivnym-vzaimodeystviem-s-auditoriey-kak-byt-vmeste-i-ne-poteryat-sebya/",
+        "timepad_urls": [
+          "https://soobshchestvo-vsmysle.timepad.ru/event/4299847/"
+        ],
+        "lecturer": "",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "tp-4299847",
+        "title": "Лекция с активным взаимодействием с аудиторией «Как быть вместе и не потерять себя»",
+        "date": "2027-02-14",
+        "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4299847/",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05) (timepad-ссылка события https://vsmysle.spb.ru/afisha/lektsiya-s-aktivnym-vzaimodeystviem-s-auditoriey-kak-byt-vmeste-i-ne-poteryat-sebya/)"
+      },
+      {
+        "key": "pasha-chitaet-monospektakl-lyubov-i-sneg",
+        "title": "Паша читает. Моноспектакль «Любовь и снег»",
+        "date": "2027-02-14",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-monospektakl-lyubov-i-sneg/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-monospektakl-brodskiy-zima2",
+        "title": "Паша читает. Моноспектакль «Бродский. Зима»",
+        "date": "2027-02-18",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-monospektakl-brodskiy-zima2/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-performans-zhenshchiny-esenina1",
+        "title": "Паша читает. Перформанс «Женщины Есенина»",
+        "date": "2027-02-28",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-performans-zhenshchiny-esenina1/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-monospektakl-lyubov-i-sneg1",
+        "title": "Паша читает. Моноспектакль «Любовь и снег»",
+        "date": "2027-03-04",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-monospektakl-lyubov-i-sneg1/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-prigov-militsaner",
+        "title": "Паша читает. Моноспектакль «Пригов. МилицАнер»",
+        "date": "2027-03-11",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-prigov-militsaner/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      },
+      {
+        "key": "pasha-chitaet-monospektakl-brodskiy-vesna",
+        "title": "Паша читает. Моноспектакль «Бродский. Весна»",
+        "date": "2027-03-20",
+        "url": "https://vsmysle.spb.ru/afisha/pasha-chitaet-monospektakl-brodskiy-vesna/",
+        "timepad_urls": [],
+        "lecturer": "Павел Михайлов",
+        "status": "rejected",
+        "note": "пользователь 05.12.2026: не нужна (массовое решение по сбору vsmysle 2026-12-05)"
+      }
+    ]
   }
 }
