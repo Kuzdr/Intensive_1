@@ -1199,6 +1199,10 @@ def source_num_id(u):
     m = re.search(r't\.me/(?:s/)?[^/\s?#]+/(\d+)', u or '')
     if m:
         return m.group(1), 'Telegram'
+    # Яндекс Афиша (виджет): .../sessions/ticketsteam-9711@523078
+    m = re.search(r'widget\.afisha\.yandex\.ru/[^"\s]*@(\d+)', u or '')
+    if m:
+        return m.group(1), 'Яндекс Афиша'
     return None, ''
 
 
@@ -1296,11 +1300,17 @@ def reg_rows(p, f):
             name = '%s: %s' % (f['name'], lab) if lab else f['name']
         else:
             name = lab or 'ссылка на регистрацию %d' % (i + 1)
+        btns = edit_btns('reg', str(i), 'ссылку на регистрацию %d' % (i + 1), u)
+        num, kind = source_num_id(u)
+        if num:
+            btns = btns.replace('</span>',
+                '<button type="button" class="fb" data-act="copyid" data-text="%s"'
+                ' title="Скопировать ID источника: %s (%s)">ID</button></span>'
+                % (esc(num), esc(num), esc(kind)))
         rows.append('<tr class="ftable-reg-row"><td class="fname">%s</td>'
                     '<td class="fval src-url"><a href="%s" target="_blank" rel="noopener">%s</a></td>'
                     '<td class="fbtns-cell">%s</td></tr>'
-                    % (esc(name), esc(u), esc(u),
-                       edit_btns('reg', str(i), 'ссылку на регистрацию %d' % (i + 1), u)))
+                    % (esc(name), esc(u), esc(u), btns))
     if not rows:
         rows.append('<tr class="ftable-reg-row"><td class="fname">%s</td>'
                     '<td class="fval">—</td><td class="fbtns-cell"></td></tr>' % esc(f['name']))
