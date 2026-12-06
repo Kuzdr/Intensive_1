@@ -1442,8 +1442,12 @@ def check_timepad_registry() -> list:
                         % (usual, done))
 
     # Решение в реестре обновляет ID-запись; прошедшая дата удаляется.
+    # Дата «в будущем» считается от сегодняшнего дня, иначе тест состарится.
+    import datetime
+    future = (datetime.date.today()
+              + datetime.timedelta(days=30)).isoformat()
     reg2 = {"lectories": {"a": {"events": [
-        {"key": "TP-4455667", "date": "2026-12-05", "status": "added",
+        {"key": "TP-4455667", "date": future, "status": "added",
          "url": "https://a.timepad.ru/event/4455667/",
          "title": "Будущее событие"},
         {"key": "TP-1111111", "date": "2026-10-01", "status": "rejected",
@@ -1472,9 +1476,9 @@ def check_timepad_registry() -> list:
     # «сайт + Timepad», иначе пересборка реестра вернула бы старый статус.
     import copy
     reg4 = {"lectories": {"vdnh": {"events": [
-        {"key": "TP-5555555", "date": "2026-12-05", "status": "duplicate",
+        {"key": "TP-5555555", "date": future, "status": "duplicate",
          "url": "https://x.timepad.ru/event/5555555/"},
-        {"key": "VD-123", "date": "2026-12-05", "status": "duplicate",
+        {"key": "VD-123", "date": future, "status": "duplicate",
          "also_ids": ["TP-5555555"], "url": "https://vdnh.ru/events/123"}]}}}
     proto_empty = {"urls": set(), "ids": {}}
     idx4, _ = S.sync_timepad_index(reg4, proto_empty, save=False)

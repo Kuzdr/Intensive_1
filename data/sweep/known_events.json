@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Статусы: candidate (ждёт решения), added (в прототипе/на сайте), on_elementy (уже на «Элементах»), rejected (отвергнуто, причина в note), duplicate (дубль, ID в note), undecided (не решено, вернуться позже), needs_update (в прототипе, требуется обновление источника).",
+  "note": "Статусы: candidate (ждёт решения), added (в прототипе/на сайте), on_elementy (уже на «Элементах»), rejected (отвергнуто, причина в note), duplicate (дубль, ID в note), undecided (не решено, вернуться позже), needs_update (в прототипе, требуется обновление источника). 06.12.2026: обход всех источников — 13 записей «Не нужно» (12 форматов Medio Modo и научное шоу Капицы), 1 дубль (Герцен «Стекло с памятью» = «Элементы» 451053), 4333581 приведён к прежнему решению пользователя 04.12.2026.",
   "lectories": {
     "pryamaya": {
       "events": [
@@ -1267,6 +1267,21 @@
           "lectory": "kapitsa",
           "source": "full_sweep_2026-11-28",
           "last_seen": "2026-11-28"
+        },
+        {
+          "key": "KAP-nauchnoe-shou-nikolya",
+          "date": "2026-12-24",
+          "time": "19:00",
+          "title": "Научное шоу с участием профессора Николя",
+          "url": "https://kapitsa.center/lectures/nauchnoe-shou-s-uchastiem-professora-nikolya/",
+          "status": "rejected",
+          "review": "hide",
+          "note": "научное шоу для детей — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
         }
       ]
     },
@@ -1300,6 +1315,20 @@
           "note": "ДУБЛЬ: уже на «Элементах» (ID 450959)",
           "first_seen": "2026-11-22",
           "last_seen": "2026-11-22",
+          "updated": ""
+        },
+        {
+          "key": "HZ-261209-steklo-s-pamyatyu",
+          "date": "2026-12-09",
+          "time": "",
+          "title": "Стекло с памятью: зачем искусственному интеллекту сера и селен",
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74007/",
+          "status": "duplicate",
+          "note": "ДУБЛЬ: уже на «Элементах» (ID 451053), обход 2026-12-06",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
           "updated": ""
         }
       ]
@@ -2476,6 +2505,21 @@
           "review": "hide",
           "note": "обзорная экскурсия",
           "updated": "2026-11-26"
+        },
+        {
+          "key": "TP-4333581",
+          "date": "2026-12-12",
+          "time": "18:00",
+          "title": "Лекция: «Случай, рок, судьба»",
+          "url": "https://lektorij-vdnh.timepad.ru/event/4333581/",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 04.12.2026: может претендовать на философию, но не берём",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
         }
       ]
     },
@@ -3207,6 +3251,171 @@
           "last_seen": "2026-11-28",
           "updated": "",
           "prototype_id": "MM-261220-nikita-obraztsov-spb"
+        },
+        {
+          "key": "MM-261213-quiz",
+          "date": "2026-12-13",
+          "time": "19:00",
+          "title": "Medio Modo Квиз.",
+          "url": "https://mediomodo.ru/quiz-msk",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: квиз — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-261220-dating",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "title": "Быстрые свидания от Medio Modo.",
+          "url": "https://mediomodo.ru/bystrye-svidaniya-msk-dop",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: свидание — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-261227-dating",
+          "date": "2026-12-27",
+          "time": "19:00",
+          "title": "Быстрые свидания от Medio Modo.",
+          "url": "https://mediomodo.ru/bystrye-svidaniya-msk",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: свидание — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270110-nastolki",
+          "date": "2027-01-10",
+          "time": "16:00",
+          "title": "Medio Modo. Детективные настолки с Домниным.",
+          "url": "https://mediomodo.ru/msk-nastolki-s-domninym",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: настольная игра — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270126-faust-samara",
+          "date": "2027-01-26",
+          "time": "19:00",
+          "title": "Василий Бейнарович. Фауст 21 века. Как не воспитать серийного убийцу.",
+          "url": "https://mediomodo.ru/faust-samara",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: Бейнарович не берём (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270127-faust-saratov",
+          "date": "2027-01-27",
+          "time": "19:00",
+          "title": "Василий Бейнарович. Фауст 21 века. Как не воспитать серийного убийцу.",
+          "url": "https://mediomodo.ru/faust-saratov",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: Бейнарович не берём (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270205-zhshch-ekb",
+          "date": "2027-02-05",
+          "time": "19:00",
+          "title": "ЖЩ. Невероятный Екатеринбург.",
+          "url": "https://mediomodo.ru/zhshch-ekb",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: серия «ЖЩ» — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270207-zhshch-chlb",
+          "date": "2027-02-07",
+          "time": "20:00",
+          "title": "ЖЩ. Челябинск. В отражении.",
+          "url": "https://mediomodo.ru/zhshch-chlb",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: серия «ЖЩ» — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270209-zhshch-omsk",
+          "date": "2027-02-09",
+          "time": "19:00",
+          "title": "ЖЩ. Омск. Нет пути домой.",
+          "url": "https://mediomodo.ru/zhshch-omsk",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: серия «ЖЩ» — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270211-zhshch-nsk",
+          "date": "2027-02-11",
+          "time": "20:00",
+          "title": "ЖЩ. Новосибирск. Высокое напряжение.",
+          "url": "https://mediomodo.ru/zhshch-nsk",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: серия «ЖЩ» — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270212-zhshch-krsk",
+          "date": "2027-02-12",
+          "time": "19:30",
+          "title": "ЖЩ. Красноярск. Новый день.",
+          "url": "https://mediomodo.ru/zhshch-krasnoyarsk",
+          "status": "rejected",
+          "review": "hide",
+          "note": "решение пользователя 30.09.2026 об отборе Medio Modo: квизы, свидания, настольные игры, серия «ЖЩ» и лекции Бейнаровича не берём: серия «ЖЩ» — не лекция (обход 2026-12-06)",
+          "subtitle": "",
+          "author": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
         }
       ]
     },
@@ -3767,42 +3976,6 @@
     }
   },
   "timepad": {
-    "4229360": {
-      "date": "2026-12-04",
-      "key": "TP-4229360",
-      "lectory": "arhe",
-      "status": "added",
-      "title": "Онлайн-лекция Михаила Магида «Йемен: государство многих конфликтов»",
-      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4229360/",
-      "source": "registry"
-    },
-    "4263754": {
-      "date": "2026-12-04",
-      "key": "TP-4263754",
-      "lectory": "arhe",
-      "status": "added",
-      "title": "Лекция со свободным входом «Можно ли выучить грамматику без учебника?»",
-      "url": "https://arhe-events.timepad.ru/event/4263754/",
-      "source": "registry"
-    },
-    "4301559": {
-      "date": "2026-12-05",
-      "key": "TP-4301559",
-      "lectory": "arhe",
-      "status": "rejected",
-      "title": "Лекция П.В. Рябова «Портреты: Иван Пущин и братья Кюхельбекеры (Вильгельм и Михаил)»",
-      "url": "https://arhe-events.timepad.ru/event/4301559/",
-      "source": "registry"
-    },
-    "4306009": {
-      "date": "2026-12-05",
-      "key": "TP-4306009",
-      "lectory": "arhe",
-      "status": "added",
-      "title": "Презентация книги Василия Щепкина «Как Япония стала Японией?» и беседа с её научным редактором Степаном Родиным",
-      "url": "https://arhe-events.timepad.ru/event/4306009/",
-      "source": "registry"
-    },
     "4252104": {
       "date": "2026-12-08",
       "key": "TP-4252104",
@@ -3927,24 +4100,6 @@
       "status": "added",
       "title": "Лекция астрофизика Сергея Попова «Скорости и горизонты»",
       "url": "https://arhe-events.timepad.ru/event/4185646/",
-      "source": "registry"
-    },
-    "4318314": {
-      "date": "2026-12-05",
-      "key": "TP-4318314",
-      "lectory": "vdnh",
-      "status": "added",
-      "title": "Аэлита Алексея Толстого и экранизация 1924 года",
-      "url": "https://cosmos-vdnh.timepad.ru/event/4318314/",
-      "source": "registry"
-    },
-    "4314509": {
-      "date": "2026-12-05",
-      "key": "TP-4314509",
-      "lectory": "vdnh",
-      "status": "added",
-      "title": "Невидимые гении: женщины науки и искусства, стертые из истории",
-      "url": "https://lektorij-vdnh.timepad.ru/event/4314509/",
       "source": "registry"
     },
     "4317015": {
@@ -4154,15 +4309,6 @@
       "url": "https://vdnh.ru/events/4312",
       "source": "registry"
     },
-    "4307285": {
-      "date": "2026-12-05",
-      "key": "ZIL-4307285-berneys",
-      "lectory": "zil",
-      "status": "added",
-      "title": "От Бернейса до блогеров: сто лет управления общественным мнением",
-      "url": "https://zilcc.timepad.ru/event/4307285/",
-      "source": "registry"
-    },
     "4297583": {
       "date": "2026-12-10",
       "key": "ZIL-4297583-ii-pedagog",
@@ -4244,15 +4390,6 @@
       "url": "https://darwinmuseum.timepad.ru/event/4301442/",
       "source": "registry"
     },
-    "4319010": {
-      "date": "2026-12-05",
-      "key": "TP-4319010",
-      "lectory": "spitsbergen",
-      "status": "added",
-      "title": "Когда Шпицберген был на экваторе",
-      "url": "https://spitsbergen.timepad.ru/event/4319010/",
-      "source": "registry"
-    },
     "4318603": {
       "date": "",
       "key": "4318603",
@@ -4312,14 +4449,6 @@
       "status": "added",
       "title": "Феномен Льва Семеновича Выготского в&nbsp;отечественной психологии",
       "url": "https://zaobiblio.timepad.ru/event/4299795/",
-      "source": "prototype"
-    },
-    "4282970": {
-      "key": "VS-261205-khoruzhaya-neyrofiziologiya",
-      "date": "2026-12-05",
-      "status": "added",
-      "title": "Нейрофизиология впечатлений: инструкция по сборке запоминающегося путешествия",
-      "url": "https://vsmysle.spb.ru/community/afisha/anna-khoruzhaya-neyrofiziologiya-vpechatleniy-instruktsiya-po-sborke-zapominayushchegosya-puteshestv/",
       "source": "prototype"
     },
     "4249864": {
@@ -4389,20 +4518,6 @@
       "title": "Как расширялась, расширяется и&nbsp;будет расширяться Вселенная",
       "url": "https://trovant.ru/events/",
       "source": "prototype"
-    },
-    "4328296": {
-      "status": "duplicate",
-      "note": "склеено с ELT-56562: сайт Ельцин-центра и Timepad — одно событие",
-      "lectory": "yeltsin-ekb",
-      "source": "full_sweep_2026-11-28",
-      "last_seen": "2026-11-28",
-      "also_ids": [
-        "ELT-56562"
-      ],
-      "key": "ELT-56562",
-      "date": "2026-12-05",
-      "title": "Будущее со всеми и&nbsp;для всех: футурология русского космизма",
-      "url": "https://yeltsin.ru/affair/anastasiya-gacheva-budushee-so-vsemi-i-dlya-vseh-futurologiya-russkogo-kosmizma/?id=56562"
     },
     "4311992": {
       "status": "added",
@@ -4518,17 +4633,6 @@
       "source": "full_sweep_2026-11-28",
       "last_seen": "2026-11-28"
     },
-    "4288588": {
-      "status": "added",
-      "note": "прототип TP-4288588; решение пользователя 28.11.2026 (Космос и авиация)",
-      "title": "Экскурсия-лекция «Закат в сто солнц пылал, его художник написал!»",
-      "url": "https://cosmos-vdnh.timepad.ru/event/4288588/",
-      "lectory": "vdnh",
-      "source": "full_sweep_2026-11-28",
-      "last_seen": "2026-11-28",
-      "key": "TP-4288588",
-      "date": "2026-12-05"
-    },
     "4317001": {
       "status": "added",
       "note": "прототип TP-4317001; решение пользователя 28.11.2026",
@@ -4595,30 +4699,6 @@
       "status": "added",
       "title": "Байконур&nbsp;— врата во Вселенную",
       "url": "https://cosmos-vdnh.timepad.ru/event/4288584/",
-      "source": "prototype"
-    },
-    "4313699": {
-      "key": "TP-4313699",
-      "date": "2026-12-05",
-      "status": "added",
-      "title": "Цвет как язык Поднебесной",
-      "url": "https://mediacenter-brics.timepad.ru/event/4313699/",
-      "source": "prototype"
-    },
-    "4321847": {
-      "key": "TP-4321847",
-      "date": "2026-12-05",
-      "status": "added",
-      "title": "Сосна, айва и&nbsp;кипарис: символика деревьев и&nbsp;трав в&nbsp;древней и&nbsp;средневековой китайской поэзии",
-      "url": "https://mediacenter-brics.timepad.ru/event/4321847/",
-      "source": "prototype"
-    },
-    "4325256": {
-      "key": "TP-4325256",
-      "date": "2026-12-05",
-      "status": "added",
-      "title": "Астрономическая символика на надгробиях кладбища Пулковской обсерватории",
-      "url": "https://planetalib.timepad.ru/event/4325256/",
       "source": "prototype"
     },
     "4325711": {
@@ -4754,16 +4834,6 @@
       "source": "manual",
       "note": "пользователь 04.12.2026: не нужно (интенсив ЕГЭ, не научпоп-лекция)"
     },
-    "4328399": {
-      "date": "2026-12-04",
-      "key": "TP-4328399",
-      "lectory": "your-sector-of-space",
-      "status": "rejected",
-      "title": "Экскурсия в новый музей Центра имени Хруничева",
-      "url": "https://your-sector-of-space.timepad.ru/event/4328399/",
-      "source": "manual",
-      "note": "пользователь 04.12.2026: не нужно"
-    },
     "4341346": {
       "date": "2026-12-19",
       "key": "TP-4341346",
@@ -4773,6 +4843,95 @@
       "url": "https://astrocamp.timepad.ru/event/4341346/",
       "source": "manual",
       "note": "пользователь 04.12.2026: оставить в не решенных"
+    },
+    "4333581": {
+      "date": "2026-12-12",
+      "key": "TP-4333581",
+      "lectory": "vdnh",
+      "status": "rejected",
+      "title": "Лекция: «Случай, рок, судьба»",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4333581/",
+      "source": "registry"
+    },
+    "4323677": {
+      "key": "TP-4323677",
+      "date": "2026-12-17",
+      "status": "added",
+      "title": "Тупики эволюции: почему вымирали люди?",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4323677/",
+      "source": "prototype"
+    },
+    "4339030": {
+      "key": "TP-4339030",
+      "date": "2026-12-19",
+      "status": "added",
+      "title": "Советская ёлочная игрушка. Космические свершения, царица полей и&nbsp;образы из детства",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4339030/",
+      "source": "prototype"
+    },
+    "4339080": {
+      "key": "TP-4339080",
+      "date": "2026-12-07",
+      "status": "added",
+      "title": "Тираннозавр в&nbsp;лицах: биографии королей мезозоя",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4339080/",
+      "source": "prototype"
+    },
+    "4341765": {
+      "key": "TP-4341765",
+      "date": "2026-12-09",
+      "status": "added",
+      "title": "Зима, животные и&nbsp;человек",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4341765/",
+      "source": "prototype"
+    },
+    "4343502": {
+      "key": "TP-4343502",
+      "date": "2026-12-22",
+      "status": "added",
+      "title": "Лобоподы: бедные родственники членистоногих",
+      "url": "https://arhe-events.timepad.ru/event/4343502/",
+      "source": "prototype"
+    },
+    "4343604": {
+      "key": "TP-4343604",
+      "date": "2027-01-21",
+      "status": "added",
+      "title": "Медицинские итоги 2026&nbsp;года",
+      "url": "https://arhe-events.timepad.ru/event/4343604/",
+      "source": "prototype"
+    },
+    "4343690": {
+      "key": "TP-4343690",
+      "date": "2026-12-10",
+      "status": "added",
+      "title": "Сталин в&nbsp;Тбилиси: как сын сапожника стал революционером",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4343690/",
+      "source": "prototype"
+    },
+    "4343728": {
+      "key": "TP-4343728",
+      "date": "2026-12-22",
+      "status": "added",
+      "title": "Дары волхвов: ботаническая история Рождества",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4343728/",
+      "source": "prototype"
+    },
+    "4344392": {
+      "key": "TP-4344392",
+      "date": "2026-12-17",
+      "status": "added",
+      "title": "Почему мы любим не ту Цветаеву",
+      "url": "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4344392/",
+      "source": "prototype"
+    },
+    "4249866": {
+      "key": "VS-261225-vedernikov-rozhdestvo",
+      "date": "2026-12-25",
+      "status": "added",
+      "title": "История Рождества от Сатурналий до Нового года",
+      "url": "https://vsmysle.spb.ru/afisha/lektsiya-istoriya-rozhdestva-ot-saturnaliy-do-novogo-goda/",
+      "source": "prototype"
     }
   },
   "vsmysle": {

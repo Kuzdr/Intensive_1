@@ -1,0 +1,2061 @@
+{
+  "date": "2026-12-06",
+  "count": 25,
+  "errors": 4,
+  "items": [
+    {
+      "section": "КЦ ЗИЛ",
+      "name": "КЦ ЗИЛ (афиша, сайт)",
+      "url": "https://zilcc.ru/afisha",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://zilcc.ru/afisha",
+      "bytes": 163251,
+      "snapshot": "data/raw/sites/2026-12-06/zilcc-ru.html",
+      "page_title": "Афиша мероприятий в Москве — Культурный центр ЗИЛ",
+      "candidates": [
+        {
+          "url": "https://zilcc.ru/afisha",
+          "title": "АФИША"
+        },
+        {
+          "url": "https://iframeab-pre8338.intickets.ru/events",
+          "title": "КУПИТЬ БИЛЕТ #rec1280393111 .t-btnflex.t-btnflex_type_button{color:#ffffff;background-color:#000000;border-style:solid !important;border-color:#db0000 !important;--border-width:2px"
+        },
+        {
+          "url": "https://iframeab-pre8338.intickets.ru/event/71162589/",
+          "title": ""
+        },
+        {
+          "url": "https://iframeab-pre8338.intickets.ru/event/75195447/#abiframe",
+          "title": ""
+        },
+        {
+          "url": "https://iframeab-pre8338.intickets.ru/event/70808012/",
+          "title": ""
+        },
+        {
+          "url": "https://iframeab-pre8338.intickets.ru/event/71164035/",
+          "title": ""
+        }
+      ],
+      "candidates_total": 6,
+      "headings": []
+    },
+    {
+      "section": "Medio Modo",
+      "name": "Medio Modo (сайт)",
+      "url": "https://mediomodo.ru/catalog",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://mediomodo.ru/catalog",
+      "bytes": 180975,
+      "snapshot": "data/raw/sites/2026-12-06/mediomodo-ru.html",
+      "page_title": "Афиша научпоп лекций, концертов и фестивалей – MedioModo",
+      "candidates": [
+        {
+          "url": "https://mediomodo.ru/catalog/moscow",
+          "title": "Лекции в Москве"
+        },
+        {
+          "url": "https://mediomodo.ru/catalog/s-petersburg",
+          "title": "Лекции в Санкт-Петербурге"
+        },
+        {
+          "url": "https://mediomodo.ru/meropriyatiya-regions",
+          "title": "Лекции в регионах"
+        },
+        {
+          "url": "https://mediomodo.ru/catalog",
+          "title": "Все лекции"
+        },
+        {
+          "url": "https://mediomodo.ru/catalog/online",
+          "title": "Видеозаписи"
+        },
+        {
+          "url": "https://mediomodo.ru/catalog/non-lectures",
+          "title": "Не-лекции"
+        },
+        {
+          "url": "https://mediomodo.ru/catalog/lectures",
+          "title": "Лекции"
+        }
+      ],
+      "candidates_total": 7,
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "По любым вопросам свяжитесь с нами"
+        },
+        {
+          "tag": "h4",
+          "text": "СветланаВопросы по мероприятиям в Москве, Питере и регионах"
+        },
+        {
+          "tag": "h2",
+          "text": "Сообщество любителей интеллектуального отдыха"
+        }
+      ]
+    },
+    {
+      "section": "Прямая речь",
+      "name": "Сайт «Прямая речь» (pryamaya.ru)",
+      "url": "https://www.pryamaya.ru/?page=1&dateFrom=&dateTo=&formats%5B%5D=85",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.pryamaya.ru/?page=1&dateFrom=&dateTo=&formats%5B%5D=85",
+      "bytes": 87790,
+      "snapshot": "data/raw/sites/2026-12-06/pryamaya-ru.html",
+      "page_title": "Лекторий. Прямая речь.",
+      "candidates": [
+        {
+          "url": "https://www.pryamaya.ru/lecturers/listing",
+          "title": "Авторы"
+        },
+        {
+          "url": "https://www.pryamaya.ru/afisha",
+          "title": "лекторий Самое интеллектуальноеместо Москвы Приходите на лекции лучших спикеров Независимая культурная площадка"
+        }
+      ],
+      "candidates_total": 2,
+      "headings": []
+    },
+    {
+      "section": "Лекторий «Живой город» (lectory2)",
+      "name": "Живой город (сайт)",
+      "url": "https://lectory2.ru/",
+      "kind": "HTML/JS",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://lectory2.ru/",
+      "bytes": 1007,
+      "snapshot": "data/raw/sites/2026-12-06/lectory2-ru.html",
+      "page_title": "Живой город",
+      "candidates": [],
+      "candidates_total": 0,
+      "headings": []
+    },
+    {
+      "section": "Neurocampus",
+      "name": "Neurocampus (сайт)",
+      "url": "https://neurocampus.su/events",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://neurocampus.su/events",
+      "bytes": 118349,
+      "snapshot": "data/raw/sites/2026-12-06/neurocampus-su.html",
+      "page_title": "События Нейрокампуса",
+      "candidates": [
+        {
+          "url": "https://neurocampus.su/events",
+          "title": "события"
+        }
+      ],
+      "candidates_total": 1,
+      "headings": []
+    },
+    {
+      "section": "РГПУ им. А.И. Герцена (Открытый кампус и проекты)",
+      "name": "Открытый кампус Герценовского университета (анонсы)",
+      "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/",
+      "bytes": 121257,
+      "snapshot": "data/raw/sites/2026-12-06/herzen-spb-ru.html",
+      "page_title": "Анонсы",
+      "candidates": [
+        {
+          "url": "https://www.herzen.spb.ru/nauka/nauchnye-meropriyatiya-na-baze-rgpu-im-a-i-gertsena",
+          "title": "Научные мероприятия на базе РГПУ им. А. И. Герцена"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/news-events/",
+          "title": "Новости и анонсы"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/news-events/news/",
+          "title": "Новости"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/news-events/news-department/",
+          "title": "Новости подразделений"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/news-events/events/",
+          "title": "Анонсы"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/news-events/events-partners/",
+          "title": "Анонсы от партнеров"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy",
+          "title": "Анонсы мероприятий"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74011/",
+          "title": "07 декабря Казанская, 1 (гостиная Открытого кампуса)"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74009/",
+          "title": "08 декабря Казанская, 1 (гостиная Открытого кампуса)"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74007/",
+          "title": "09 декабря Казанская, 1 (гостиная Открытого кампуса)"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74095/",
+          "title": "10 декабря Казанская, 1 (гостиная Открытого кампуса)"
+        },
+        {
+          "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74096/",
+          "title": "11 декабря Казанская, 1 (гостиная Открытого кампуса)"
+        }
+      ],
+      "candidates_total": 12,
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "Анонсы"
+        },
+        {
+          "tag": "h5",
+          "text": "Мастер-класс «Сторителлинг в школьном музее: как попросить предмет рассказать свою историю»"
+        },
+        {
+          "tag": "h5",
+          "text": "Лекция «Научная иллюстрация как универсальное умение школьника»"
+        },
+        {
+          "tag": "h5",
+          "text": "Лекция «Стекло с памятью: зачем искусственному интеллекту сера и селен»"
+        },
+        {
+          "tag": "h5",
+          "text": "Мастер-класс «Полезные и вредные игрушки: психологическая экспертиза»"
+        },
+        {
+          "tag": "h5",
+          "text": "Лекция «Герцоги Ольденбургские в истории культуры России»"
+        }
+      ]
+    },
+    {
+      "section": "РГПУ им. А.И. Герцена (Открытый кампус и проекты)",
+      "name": "Проект «Современные достижения науки и техники» (Институт физики РГПУ)",
+      "url": "https://sdnt-project.herzen.spb.ru/openlectures/",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://sdnt-project.herzen.spb.ru/openlectures/",
+      "bytes": 115944,
+      "snapshot": "data/raw/sites/2026-12-06/sdnt-project-herzen-spb-ru.html",
+      "page_title": "Открытые научно-популярные лекции — Современные достижения науки и техники",
+      "candidates": [
+        {
+          "url": "https://sdnt-project.herzen.spb.ru/gallery/openlecture_grabov_2020/",
+          "title": "Фоторепортаж"
+        },
+        {
+          "url": "https://sdnt-project.herzen.spb.ru/gallery/openlecture_23-11-2018/",
+          "title": "Фоторепортаж"
+        },
+        {
+          "url": "https://sdnt-project.herzen.spb.ru/gallery/openlecture_08-12-2018/",
+          "title": "Фоторепортаж"
+        },
+        {
+          "url": "https://sdnt-project.herzen.spb.ru/openlectures/",
+          "title": "Открытые лекции"
+        }
+      ],
+      "candidates_total": 4,
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2026/2027 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<ИИ или как человечество учило машины думать(от Тьюринга до трансформеров)>>"
+        },
+        {
+          "tag": "h4",
+          "text": "9 ноября 2026, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Астероидно-кометная опасность>>"
+        },
+        {
+          "tag": "h4",
+          "text": "25 ноября 2026, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2025/2026 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Чем знаменит кот Шрёдингера? (квантовая физика для чайников)>>"
+        },
+        {
+          "tag": "h4",
+          "text": "01 декабря 2025, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Зачем и как мы измеряем небо?>>"
+        },
+        {
+          "tag": "h4",
+          "text": "13 ноября 2025, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2024/2025 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Теории относительности: фантастика и реальность>>"
+        },
+        {
+          "tag": "h4",
+          "text": "07 ноября 2024, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<История и будущее космонавтики>>"
+        },
+        {
+          "tag": "h4",
+          "text": "19 ноября 2024 г., в 14.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Проблемы поиска жизни вне Земли>>"
+        },
+        {
+          "tag": "h4",
+          "text": "10 декабря 2024 г., в 14.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2023/2024 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Живой и мёртвый кот и квантовая связь>>"
+        },
+        {
+          "tag": "h4",
+          "text": "26 октября 2023, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Как «приручить» энергию солнца в токамаке?>>"
+        },
+        {
+          "tag": "h4",
+          "text": "08 ноября 2023, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Сверхпроводимость: история, теория, сегодняшний деньи перспективы на будущее>>"
+        },
+        {
+          "tag": "h4",
+          "text": "22 ноября 2023, 15.00"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2022/2023 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Танцы и парадоксы в астрономии>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Путешествие в удивительный мир черных дыр>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Сверхпроводимость: как она изменила физику и как она может изменить нашу жизнь>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2021/2022 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Биотехнологии в современном мире. Генномодифицированные организмы (ГМО) и пищевые продукты>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Геофизические исследования в Арктике и Антарктике>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2020/2021 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Изображения Земли из космоса: технологии и возможности применения>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2019/2020 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Астероиды, кометы, транснептуновые объекты и проблема астероидно-кометной опасности>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Закономерности процессов эволюции и самоорганизации в окружающем мире>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекции проекта 2018/2019 учебного года"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Как изучают миры>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h4",
+          "text": "<<Виртуальная обсерватория: от развлечения к научным исследованиям>>"
+        },
+        {
+          "tag": "h5",
+          "text": "О лекции"
+        },
+        {
+          "tag": "h2",
+          "text": "Мероприятия"
+        },
+        {
+          "tag": "h5",
+          "text": "YouTube канал проекта"
+        }
+      ]
+    },
+    {
+      "section": "Некрасовка (ЦУНБ им. Н.А. Некрасова)",
+      "name": "Некрасовка (афиша)",
+      "url": "https://nekrasovka.ru/afisha",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://nekrasovka.ru/afisha",
+      "bytes": 812866,
+      "snapshot": "data/raw/sites/2026-12-06/nekrasovka-ru.html",
+      "page_title": "Афиша мероприятий в Москве для подростков, взрослых и детей",
+      "candidates": [
+        {
+          "url": "https://nekrasovka.ru/afisha",
+          "title": "Афиша"
+        },
+        {
+          "url": "http://biblioteka.nekrasovka.ru/event",
+          "title": "Проекты"
+        },
+        {
+          "url": "\n                                                                                                http://nekrasovka.ru/afisha\n                                                                                                ",
+          "title": "Афиша мероприятий"
+        },
+        {
+          "url": "https://nekrasovka.ru/articles/colleague/events                                                                                                ",
+          "title": "События"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/06-12-2026/9129",
+          "title": "Клуб маджонга «Фурин»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/06-12-2026/9111",
+          "title": "Медитация Heartfulness с профессиональным инструктором"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/06-12-2026/9138",
+          "title": "Клуб игры в Го"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/06-12-2026/9163",
+          "title": "Мастер-класс по вязанию «Бабушкины квадраты»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/07-12-2026/9039",
+          "title": "Клуб настольных игр «Фишки»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/07-12-2026/9048",
+          "title": "Бауманский клуб переговоров"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/07-12-2026/9246",
+          "title": "«Междисциплинарный анализ истории Элизабет Холмс». Лекция философа Екатерины Звоновой"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/07-12-2026/9082",
+          "title": "Клуб вышивания без схем «Интуитивная вышивка»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/08-12-2026/9222",
+          "title": "«Путешествие на Южные Курилы и в Японию». Лекция биолога Екатерины Железной"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/08-12-2026/9155",
+          "title": "Мастер-класс по вязанию без схем «Интуитивное вязание»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/09-12-2026/9074",
+          "title": "Клуб грамотности Екатерины Пермяковой"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/09-12-2026/9147",
+          "title": "Клуб игры в Го"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/09-12-2026/8989",
+          "title": "Оперный клуб. Встречи любителей оперного искусства"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/09-12-2026/9076",
+          "title": "Мастерская по созданию аудиокниги"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/10-12-2026/9232",
+          "title": "«Полярная станция. Новый год среди льдов». Актёрский и повествовательный интенсив для детей 7–9 лет"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/10-12-2026/9233",
+          "title": "«Полярная экспедиция. Новый год на краю света». Актёрский интенсив по сторителлингу и документальным историям для детей 10–13 лет"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/10-12-2026/9244",
+          "title": "«Отечественная психология развития: почему человек играет?» Лекция психолога Юлии Агиевич"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/10-12-2026/9121",
+          "title": "Медитация Heartfulness с профессиональным инструктором"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/10-12-2026/9203",
+          "title": "«Экологический код бурят: система мировоззрения и практик традиционного природопользования». Лекция историка Суржаны Миягашевой"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/11-12-2026/9249",
+          "title": "Книжный клуб по чтению вслух с библиотекарями Некрасовки «Громко сказано». Встреча на даче"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/11-12-2026/9092",
+          "title": "Разговорный клуб на чувашском языке «Сӑмахкун»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/11-12-2026/9103",
+          "title": "Клуб общения на английском языке «Speaking club with Nastushka»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/12-12-2026/9248",
+          "title": "«Семена надежды». Показ и обсуждение документального фильма"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/12-12-2026/9096",
+          "title": "Разговорный клуб на французском языке «Coucou, chouchou»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/13-12-2026/9130",
+          "title": "Клуб маджонга «Фурин»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/13-12-2026/9112",
+          "title": "Медитация Heartfulness с профессиональным инструктором"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/13-12-2026/9139",
+          "title": "Клуб игры в Го"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/13-12-2026/9164",
+          "title": "Мастер-класс по вязанию «Бабушкины квадраты»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/13-12-2026/9239",
+          "title": "«Шесть персонажей в поисках автора». Театрализованная читка пьесы Луиджи Пиранделло"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/14-12-2026/9040",
+          "title": "Клуб настольных игр «Фишки»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/14-12-2026/9049",
+          "title": "Бауманский клуб переговоров"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/14-12-2026/9247",
+          "title": "«Роль биосферы в глобальном потеплении: тормоз или ускоритель?» Лекция биолога Владимира Фридмана"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/14-12-2026/9269",
+          "title": "Встреча женского дискуссионного клуба «Между нами»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/15-12-2026/9223",
+          "title": "«Железнодорожная Америка: поездами по городам и весям США». Лекция путешественника Георгия Красникова"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/15-12-2026/9156",
+          "title": "Мастер-класс по вязанию без схем «Интуитивное вязание»"
+        },
+        {
+          "url": "https://nekrasovka.ru/afisha/16-12-2026/9237",
+          "title": "«Незваный гость». Премьера спектакля по пьесе Леонида Филатова «Часы с кукушкой»"
+        }
+      ],
+      "candidates_total": 85,
+      "headings": [
+        {
+          "tag": "h4",
+          "text": "Тема"
+        },
+        {
+          "tag": "h3",
+          "text": "События"
+        },
+        {
+          "tag": "h3",
+          "text": "Календарь"
+        }
+      ]
+    },
+    {
+      "section": "Политехнический музей",
+      "name": "Политех — цикл «Вечерняя школа»",
+      "url": "https://polymus.ru/education/cycle/vechernyaya-shkola-politekhnicheskogo-muzeya",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://polymus.ru/education/cycle/vechernyaya-shkola-politekhnicheskogo-muzeya",
+      "bytes": 1757843,
+      "snapshot": "data/raw/sites/2026-12-06/polymus-ru.html",
+      "page_title": "",
+      "candidates": [],
+      "candidates_total": 0,
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "Новости"
+        },
+        {
+          "tag": "h3",
+          "text": "В Новосибирске открылась первая Политехническая гостиная"
+        },
+        {
+          "tag": "h3",
+          "text": "В Новосибирске открылась первая Политехническая гостиная"
+        },
+        {
+          "tag": "h2",
+          "text": "Медиа"
+        },
+        {
+          "tag": "h3",
+          "text": "Учебные исследовательские проекты"
+        },
+        {
+          "tag": "h3",
+          "text": "Учебные исследовательские проекты"
+        }
+      ]
+    },
+    {
+      "section": "Политехнический музей",
+      "name": "Политех — календарь/афиша",
+      "url": "https://polymus.ru/pages/calendar",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://polymus.ru/pages/calendar",
+      "bytes": 2114955,
+      "snapshot": "data/raw/sites/2026-12-06/polymus-ru.html",
+      "page_title": "Политехнический музей «Афиша»",
+      "candidates": [
+        {
+          "url": "https://polymus.ru/events/detail/magiya-dvizheniya-illyuziya-i-animatsiya",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/besm-6-glavnyy-kompyuter-sovetskoy-nauki",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/den-geroev-otechestva-dialog-pokoleniy",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/100-voprosov-uchyenom",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/kak-ustroena-mikroelektronika-novogo-pokoleniya",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/karernyy-konstruktor-261211",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/biblioteka-feofana-prokopovicha-kak-chast-naslediya-velikogo-novgoroda",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/istorii-knigi-i-tekhniki",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/novogodniy-dizayn-bioukrasheniya",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/vek-informatsii-aboniment",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/chelovecheskoe-v-tekhnike-260619",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/sozday-svoyu-vystavku",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/nauka-polyeta",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/chasovaya-masterskaya",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/tayny-vremeni",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/nauchnaya-yelka-politekhnicheskogo-muzeya-v-velikom-novgorode",
+          "title": ""
+        },
+        {
+          "url": "https://polymus.ru/events/detail/nauchnaya-yelka-politekhnicheskogo-muzeya-27",
+          "title": ""
+        }
+      ],
+      "candidates_total": 17,
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "6.12.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Магия движения: иллюзия и анимация"
+        },
+        {
+          "tag": "h3",
+          "text": "БЭСМ-6: главный компьютер советской науки"
+        },
+        {
+          "tag": "h2",
+          "text": "9.12.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "День Героев Отечества: диалог поколений"
+        },
+        {
+          "tag": "h3",
+          "text": "100 вопросов учёному"
+        },
+        {
+          "tag": "h3",
+          "text": "Как устроена микроэлектроника нового поколения?"
+        },
+        {
+          "tag": "h2",
+          "text": "11.12.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Карьерный конструктор"
+        },
+        {
+          "tag": "h3",
+          "text": "Библиотека Феофана Прокоповича как часть наследия Великого Новгорода"
+        },
+        {
+          "tag": "h2",
+          "text": "16.12.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Истории книги и техники"
+        },
+        {
+          "tag": "h2",
+          "text": "12.5.2026 — 12.12.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Новогодний дизайн: биоукрашения"
+        },
+        {
+          "tag": "h2",
+          "text": "11.28.2026 — 12.19.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Век информации"
+        },
+        {
+          "tag": "h2",
+          "text": "7.29.2025 — 12.30.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Моделирование с Политехническим музеем"
+        },
+        {
+          "tag": "h2",
+          "text": "7.31.2025 — 12.30.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Приключения электроников"
+        },
+        {
+          "tag": "h2",
+          "text": "2.12.2025 — 12.30.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Энергия вокруг нас"
+        },
+        {
+          "tag": "h2",
+          "text": "1.14.2024 — 12.30.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Обзорная экскурсия по Открытой коллекции Политехнического музея"
+        },
+        {
+          "tag": "h2",
+          "text": "6.7.2025 — 12.30.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Как рождался музей: история и архитектура Политехнического"
+        },
+        {
+          "tag": "h2",
+          "text": "7.22.2022 — 12.30.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Жизнь до и после смартфона"
+        },
+        {
+          "tag": "h2",
+          "text": "2.21.2025 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Тайны хранилища"
+        },
+        {
+          "tag": "h2",
+          "text": "9.13.2026 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Век информации"
+        },
+        {
+          "tag": "h3",
+          "text": "Век информации"
+        },
+        {
+          "tag": "h2",
+          "text": "10.18.2026 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Человеческое в технике"
+        },
+        {
+          "tag": "h2",
+          "text": "1.10.2024 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Автомобильные коллекции"
+        },
+        {
+          "tag": "h2",
+          "text": "9.19.2026 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Создай свою выставку"
+        },
+        {
+          "tag": "h2",
+          "text": "11.1.2026 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Наука полёта"
+        },
+        {
+          "tag": "h2",
+          "text": "10.4.2026 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Часовая мастерская"
+        },
+        {
+          "tag": "h2",
+          "text": "1.12.2024 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Тайны времени"
+        },
+        {
+          "tag": "h2",
+          "text": "12.31.2023 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Человек. Полёт. Наука"
+        },
+        {
+          "tag": "h2",
+          "text": "2.22.2026 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Техника защиты"
+        },
+        {
+          "tag": "h2",
+          "text": "5.1.2025 — 12.31.2026"
+        },
+        {
+          "tag": "h3",
+          "text": "Автобиография Политехнического музея"
+        },
+        {
+          "tag": "h2",
+          "text": "12.23.2026 — 1.6.2027"
+        },
+        {
+          "tag": "h3",
+          "text": "Научная ёлка Политехнического музея в Великом Новгороде"
+        },
+        {
+          "tag": "h2",
+          "text": "12.19.2026 — 1.8.2027"
+        },
+        {
+          "tag": "h3",
+          "text": "Научная ёлка «Тайны времени»"
+        }
+      ]
+    },
+    {
+      "section": "Дарвиновский музей",
+      "name": "Дарвиновский музей (сайт, проекты/события)",
+      "url": "https://www.darwinmuseum.ru/projects/event",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://www.darwinmuseum.ru/projects/event",
+      "bytes": 93359,
+      "snapshot": "data/raw/sites/2026-12-06/darwinmuseum-ru.html",
+      "page_title": "музей Государственный Дарвиновский музей",
+      "candidates": [
+        {
+          "url": "https://afisha.mos.ru/",
+          "title": ""
+        },
+        {
+          "url": "https://www.mos.ru/afisha/",
+          "title": ""
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event",
+          "title": "Мероприятия"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/proekt-moskva-sreda-obitaniya",
+          "title": "МОСКВА. Среда обитания"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/ekskursii-vyhodnogo-dnya",
+          "title": "Экскурсии выходного дня"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/evolconf-v",
+          "title": "Мероприятия"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/rol-estestvenno-nauchnyh-muzeev-v-ekologicheskom-prosveshenii",
+          "title": "Конференция 2027"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/konferenciya-rannee-razvitie-detej-v-muzee-cennosti-strategii-perspektivy",
+          "title": "Конференция 2026"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/homo-museicus-o-muzejnyh-professiyah-i-lyudyah-muzeya",
+          "title": "Конференция 2024"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/obraz-y-severa-v-russkom-i-evropejskom-iskusstve",
+          "title": "Конференция 2023"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/kursy-povysheniya-kvalifikacii-sotrudnikov-estestvenno-istoricheskih-muzeev-2027",
+          "title": "Курсы 2027"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/uchitel-skij-klub",
+          "title": "Учительский клуб"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/avtorskaya-ekskursiya-po-vystavke-darvin-i-ostrova",
+          "title": "17 декабря 2026 Выставочные залы музея / 2 этаж / Выставочный зал №5"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/lekciya-yu-a-kraus-lichinki-embriony-i-evolyuciya-kak-ustroeny-zhiznennye-cikly",
+          "title": "24 декабря 2026 Выставочные залы музея / 3 этаж / Аудитория ЭКОзанятий В рамках лектория Дарвиновского музея"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/lichinki-embriony-i-evolyuciya-kak-ustroeny-zhiznennye-cikly",
+          "title": "24 декабря 2026 Выставочные залы музея / 3 этаж / Аудитория ЭКОзанятий В рамках лектория Дарвиновского музея"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/master-klass-vatnaya-igrushka",
+          "title": "5 января 2027 Выставочные залы музея / 5 этаж / Выставочный зал №11 (Оранжерея) в рамках выставки «Новогодние открытки СССР: старая добрая сказка»"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/vystavochnaya-programma-na-vystavke-novogodnie-otkrytki-sssr",
+          "title": "1 декабря — 7 февраля 2027 Выставочные залы музея / 5 этаж / Выставочный зал №11 (Оранжерея) От открытки — к адресу, дому, семье и семейной истории: на выставке работает «Новогодня"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/vystavochnaya-programma-na-vystavke-ochen-neobychnye-zhivotnye",
+          "title": "11 ноября — 14 февраля 2027 Выставочные залы музея / 0 этаж (цоколь) / Выставочный зал №1"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/vystavochnaya-programma-na-vystavke-darvin-i-ostrova",
+          "title": "1 декабря — 7 марта 2027 Выставочные залы музея / 2 этаж / Выставочный зал №5 от скелета дронта до штурвала «Бигля»"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/muzei-parki-usad-by",
+          "title": "1 сентября — 31 марта 2027 Основное здание Олимпиада"
+        },
+        {
+          "url": "https://www.darwinmuseum.ru/projects/event/zanyatie-dlya-doshkol-nikov-samye-samye",
+          "title": "1 января — 31 декабря 2030 Основное здание Дошкольная академия"
+        }
+      ],
+      "candidates_total": 21,
+      "headings": [
+        {
+          "tag": "h4",
+          "text": "Вход на сайт"
+        },
+        {
+          "tag": "h3",
+          "text": "Авторская экскурсия по выставке «Дарвин и острова»"
+        },
+        {
+          "tag": "h3",
+          "text": "УЧИТЕЛЬСКИЙ КЛУБ"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекция Ю.А. Краус «Личинки, эмбрионы и эволюция: как устроены жизненные циклы»"
+        },
+        {
+          "tag": "h3",
+          "text": "Лекция Ю.А. Краус «Личинки, эмбрионы и эволюция: как устроены жизненные циклы»"
+        },
+        {
+          "tag": "h3",
+          "text": "Мастер-класс «Ватная игрушка»"
+        },
+        {
+          "tag": "h3",
+          "text": "Выставочная программа на выставке «Новогодние открытки СССР»"
+        },
+        {
+          "tag": "h3",
+          "text": "Выставочная программа на выставке \"Очень необычные животные\""
+        },
+        {
+          "tag": "h3",
+          "text": "Выставочная программа на выставке \"Дарвин и острова\""
+        },
+        {
+          "tag": "h3",
+          "text": "Музеи, парки, усадьбы"
+        },
+        {
+          "tag": "h3",
+          "text": "Курсы повышения квалификации сотрудников естественно-исторических музеев 2027"
+        },
+        {
+          "tag": "h3",
+          "text": "Конференция «Роль естественно-научных музеев в экологическом просвещении»"
+        },
+        {
+          "tag": "h3",
+          "text": "Современные проблемы биологической эволюции"
+        },
+        {
+          "tag": "h3",
+          "text": "Занятие для дошкольников: «Самые-самые»"
+        },
+        {
+          "tag": "h3",
+          "text": "Партнеры и друзья музея →"
+        }
+      ]
+    },
+    {
+      "section": "Московский зоопарк",
+      "name": "Московский зоопарк (образовательные лекции)",
+      "url": "https://moscowzoo.ru/education/open-lecture",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://moscowzoo.ru/education/open-lecture",
+      "bytes": 1398,
+      "snapshot": "data/raw/sites/2026-12-06/moscowzoo-ru.html",
+      "page_title": "Зоопарк",
+      "candidates": [],
+      "candidates_total": 0,
+      "headings": []
+    },
+    {
+      "section": "СПбГУ (Санкт-Петербургский государственный университет)",
+      "name": "СПбГУ (календарь событий, сайт)",
+      "url": "https://spbu.ru/news-events/calendar/",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://spbu.ru/news-events/calendar",
+      "bytes": 92734,
+      "snapshot": "data/raw/sites/2026-12-06/spbu-ru.html",
+      "page_title": "Календарь событий | Санкт-Петербургский государственный университет",
+      "candidates": [
+        {
+          "url": "https://spbu.ru/news-events",
+          "title": "Новости и события"
+        },
+        {
+          "url": "https://spbu.ru/news-events/novosti",
+          "title": "Новости"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar",
+          "title": "Календарь событий"
+        },
+        {
+          "url": "https://spbu.ru/news-events/intervyu-rektora",
+          "title": "Интервью ректора"
+        },
+        {
+          "url": "https://spbu.ru/news-events/krupnym-planom",
+          "title": "Крупным планом"
+        },
+        {
+          "url": "https://spbu.ru/news-events/perezagruzka",
+          "title": "Перезагрузка"
+        },
+        {
+          "url": "https://spbu.ru/news-events/universitet-v-smi",
+          "title": "Университет в СМИ"
+        },
+        {
+          "url": "https://spbu.ru/news-events/topics",
+          "title": "Актуальные темы"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/ekskursiya-po-mineralogicheskomu-muzeyu",
+          "title": ""
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/prezentaciya-istoriya-rossii-s-drevneyshikh-vremen-do-nashikh-dney-uchebnoe",
+          "title": ""
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/ekosistema-upravleniya-internetom-molodezhnye-treki-v-globalnoy-cifrovoy",
+          "title": ""
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/cenitel-krasoty-i-ee-tvorec-k-455-letiyu-so-dnya-rozhdeniya-ioganna-keplera",
+          "title": ""
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/ekskursiya-kamennoe-ubranstvo-peterburga",
+          "title": ""
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/karernoe-meropriyatie-s-uchastiem-predstavitelya-chastnogo",
+          "title": ""
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/nauchno-prakticheskiy-seminar-sovremennye-problemy-okhrany-truda-v-rossii",
+          "title": "10 декабря 2026:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/prezentaciya-knigi-pitirim-sorokin-i-nemeckaya-sociologiya-sovremennye",
+          "title": "10 декабря 2026:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/russkie-poslovicy-kak-khranilische-mudrosti-i-zerkalo-nacionalnykh-kulturnykh",
+          "title": "10 декабря 2026:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/aleksandr-vampilov-ot-komedii-k-drame",
+          "title": "14 декабря 2026 :"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/ekskursiya-khram-dukha-v-khrame-nauki",
+          "title": "декабрь 2026:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/perspektivy-avangarda-koncepcii-prostranstva-v-rabotakh-russkikh-khudozhnikov",
+          "title": "15 декабря 2026:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/ekskursiya-po-gerbariyu-spbgu",
+          "title": "декабрь 2026:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/vystavka-more-ordovika",
+          "title": "25 декабря 2026 — 17 февраля 2027:"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/starshiy-syn-vampilova-vechnye-temy-v-sovremennom-prochtenii",
+          "title": "28 декабря 2026 :"
+        },
+        {
+          "url": "https://spbu.ru/news-events/calendar/bogosluzheniya-v-khrame-svyatykh-apostolov-petra-i-pavla",
+          "title": "ноябрь-декабрь 2026:"
+        },
+        {
+          "url": "https://abiturient.spbu.ru/info/general-info/dni-otkrytykh-dverey/#guidance-event",
+          "title": "Профориентация школьников"
+        },
+        {
+          "url": "https://spbu.ru/news-events.xml",
+          "title": "RSS"
+        }
+      ],
+      "candidates_total": 26,
+      "headings": [
+        {
+          "tag": "h4",
+          "text": "Экскурсия по Минералогическому музею"
+        },
+        {
+          "tag": "h4",
+          "text": "Презентация «История России с древнейших времен до наших дней: учебное пособие для студентов неисторических специальностей»"
+        },
+        {
+          "tag": "h4",
+          "text": "Экосистема управления интернетом: молодежные треки в глобальной цифровой политик"
+        },
+        {
+          "tag": "h4",
+          "text": "Ценитель красоты и ее творец. К 455‑летию со дня рождения Иоганна Кеплера"
+        },
+        {
+          "tag": "h4",
+          "text": "Экскурсия «Каменное убранство Петербурга»"
+        },
+        {
+          "tag": "h4",
+          "text": "Карьерное мероприятие с участием представителя частного общеобразовательного учреждения «Газпром школа Санкт‑Петербург»"
+        },
+        {
+          "tag": "h4",
+          "text": "Научно‑практический семинар «Современные проблемы охраны труда в России: преподавание и практика»"
+        },
+        {
+          "tag": "h4",
+          "text": "Презентация книги «Питирим Сорокин и немецкая социология: современные исследования и историко‑социологические материалы»"
+        },
+        {
+          "tag": "h4",
+          "text": "Русские пословицы как хранилище мудрости и зеркало национальных культурных кодов"
+        },
+        {
+          "tag": "h4",
+          "text": "Александр Вампилов: от комедии к драме"
+        },
+        {
+          "tag": "h4",
+          "text": "Экскурсия «Храм Духа в храме науки»"
+        },
+        {
+          "tag": "h4",
+          "text": "Перспективы авангарда: концепции пространства в работах русских художников начала XX века"
+        },
+        {
+          "tag": "h4",
+          "text": "Экскурсия по Гербарию СПбГУ"
+        },
+        {
+          "tag": "h4",
+          "text": "Выставка «Море Ордовика»"
+        },
+        {
+          "tag": "h4",
+          "text": "«Старший сын» А. Вампилова: вечные темы в современном прочтении"
+        },
+        {
+          "tag": "h4",
+          "text": "Богослужения в храме Святых апостолов Петра и Павла"
+        }
+      ]
+    },
+    {
+      "section": "СПбПУ (Санкт-Петербургский политехнический университет Петра Великого / Санкт-Петербургский Политех)",
+      "name": "СПбПУ (афиша событий, сайт «Школьникам»)",
+      "url": "https://school.spbstu.ru/events/",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://school.spbstu.ru/events/",
+      "bytes": 70400,
+      "snapshot": "data/raw/sites/2026-12-06/school-spbstu-ru.html",
+      "page_title": "События | Школьникам",
+      "candidates": [
+        {
+          "url": "https://school.spbstu.ru/events/priglashaem_na_vtoroy_otkrytyy_lektoriy_za_granicami_shkolnogo_kursa_fiziki/",
+          "title": ""
+        },
+        {
+          "url": "https://school.spbstu.ru/events/lektoriy_novyh_tehnologiy_sovremennye_vyzovy_i_sistemy_kosmicheskoy_otrasli_ot_pervyh_cubesat_do_sobstvennoy_sputnikovoy_gruppirovki_politeha/",
+          "title": ""
+        },
+        {
+          "url": "https://school.spbstu.ru/events/den_otkkryryh_dverei/",
+          "title": ""
+        },
+        {
+          "url": "https://school.spbstu.ru/events/vyzov_fest/",
+          "title": ""
+        },
+        {
+          "url": "https://school.spbstu.ru/events/gotovsya_k_ege_vmeste_s_politehom/",
+          "title": ""
+        }
+      ],
+      "candidates_total": 5,
+      "headings": []
+    },
+    {
+      "section": "СПбПУ (Санкт-Петербургский политехнический университет Петра Великого / Санкт-Петербургский Политех)",
+      "name": "СПбПУ (лекторий новых технологий, сайт)",
+      "url": "https://school.spbstu.ru/lektorii_novyh_tehnologiy/",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://school.spbstu.ru/lektorii_novyh_tehnologiy/",
+      "bytes": 68726,
+      "snapshot": "data/raw/sites/2026-12-06/school-spbstu-ru.html",
+      "page_title": "Лекторий новых технологий | Школьникам",
+      "candidates": [
+        {
+          "url": "https://spbstuni.timepad.ru/event/4263296/",
+          "title": "Зарегистрироваться на лекторий"
+        },
+        {
+          "url": "https://spbstuni.timepad.ru/event/4313651/",
+          "title": "Зарегистрироваться на лекторий"
+        }
+      ],
+      "candidates_total": 2,
+      "headings": []
+    },
+    {
+      "section": "Московский планетарий (разделы)",
+      "name": "Трибуна учёного (курсы)",
+      "url": "https://planetarium-moscow.ru/courses/tribuna-uchenogo",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://planetarium-moscow.ru/courses/tribuna-uchenogo",
+      "bytes": 101158,
+      "snapshot": "data/raw/sites/2026-12-06/planetarium-moscow-ru.html",
+      "page_title": "Трибуна ученого: курсы и лекции для детей в взрослых в Московском Планетарии, цены на сайте",
+      "candidates": [
+        {
+          "url": "https://planetarium-moscow.ru/afisha",
+          "title": "Афиша"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/private-events",
+          "title": "Частные мероприятия"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/bolshoy-zvezdnyiy-zal",
+          "title": "Программы Большого Звёздного зала"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/lunarium",
+          "title": "Интерактивное пространство Лунариум"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/holl-observatorii",
+          "title": "Холл Обсерватории"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/4d-kinoteatr",
+          "title": "Программы 4D-кинотеатра"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/malyiy-zvezdnyiy-zal",
+          "title": "Программы Малого Звёздного зала"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/muzey-uranii",
+          "title": "Музей Урании"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/lektoriy",
+          "title": "Лекторий"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/afisha/park-neba",
+          "title": "Парк неба"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/private-events/romanticheskoe-svidanie",
+          "title": "Романтическое свидание в Планетарии"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/private-events/detskiy-prazdnik",
+          "title": "Детские праздники и дни рождения в Планетарии"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/private-events/korporativnoe-meropriyatie",
+          "title": "Корпоративные мероприятия"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/private-events/vyipusknyie",
+          "title": "Выпускные"
+        },
+        {
+          "url": "https://planetarium-moscow.ru/private-events/kvest-v-planetarii",
+          "title": "Квест в Планетарии"
+        }
+      ],
+      "candidates_total": 15,
+      "headings": []
+    },
+    {
+      "section": "Парк науки ННГУ «Лобачевский Lab»",
+      "name": "Парк науки ННГУ (сайт, мероприятия)",
+      "url": "https://naukann.ru/meropriyatiya/",
+      "kind": "HTML",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error _ssl.c:1064: The handshake operation timed out>"
+    },
+    {
+      "section": "Технопарк Физтех-лицея им. Капицы",
+      "name": "Капица (сайт, лекции)",
+      "url": "https://kapitsa.center/lecture_categories/lectures/",
+      "kind": "HTML",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "section": "Ельцин Центр",
+      "name": "Ельцин Центр (Екатеринбург, лекции)",
+      "url": "https://yeltsin.ru/affairs/?cid=2&t=lecture",
+      "kind": "HTML",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "section": "Ельцин Центр",
+      "name": "Ельцин Центр (Москва, лекции)",
+      "url": "https://yeltsin.ru/affairs/?cid=1&t=lecture",
+      "kind": "HTML",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "section": "Музей криптографии",
+      "name": "Музей криптографии (события)",
+      "url": "https://cryptography-museum.ru/events",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://cryptography-museum.ru/events",
+      "bytes": 93949,
+      "snapshot": "data/raw/sites/2026-12-06/cryptography-museum-ru.html",
+      "page_title": "Выставки и события Музея криптографии в Москве",
+      "candidates": [
+        {
+          "url": "https://cryptography-museum.ru/events",
+          "title": "Выставки и события"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/specialnaja-programma-k-5-letiju-muzeja-kriptografii",
+          "title": "12-13 декабря→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/vystavka-kljuch-doverija-bezopasnost-v-epohu-vysokih-tehnologij",
+          "title": "→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/novogodnjaja-muzykalnaja-laboratorija-6",
+          "title": "20, 26, 27 декабря и 5 января→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/nauchno-populjarnoe-shou-science-slam-12",
+          "title": "18 декабря 18:00→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/kak-nezrjachemu-cheloveku-sozdat-i-zashchitit-svoju-podpis",
+          "title": "6 декабря→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/ekskursija-i-interaktivnyj-kvest-dlja-detej-na-russkom-zhestovom-jazyke-dumaj-do-klika",
+          "title": "14 ноября, 12 декабря→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/klub-nastol-nyh-igr",
+          "title": "Cезон 2026→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/mozhno-avtograf-sezon-2026",
+          "title": "с 14 ноября по 20 декабря 2026 года.→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/skryto-otkryto-bezopasnost-informacii",
+          "title": "с 14 ноября по 5 декабря 2026 года→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/master-klass-sam-sebe-morze-8",
+          "title": "по субботам→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/den-rozhdenija-v-muzee",
+          "title": "Постоянно→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/vypusknoj-v-muzee-kriptografii",
+          "title": "Постоянно→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/laboratorija-nauchnogo-kino-cifrovye-potoki-priem-zajavok-16",
+          "title": "Лето-осень 2026→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/skoro-novyj-god",
+          "title": "Постоянно→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/kvest-ot-bukvy-k-shifru",
+          "title": "Постоянно→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/muzejnyj-magazin-i-kafe-tajna",
+          "title": "Постоянно→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/intensiv-rasshirennyj-poisk-9",
+          "title": "1, 8, 15, 22 и 29 ноября→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/otkrytyj-podkast-anatomija-kiberprestuplenij-samye-neulovimye-kiberprestupniki-16",
+          "title": "28-29 ноября→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/cikl-kinopokazov-s-obsuzhdeniem-cifrovye-potoki-18",
+          "title": "26 сентября - 29 ноября→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/bukvy-cifry-shifry-kratkaja-istorija-kriptografii-prezentacija-knigi-anastasii-ashaevoj-16",
+          "title": "8 ноября, воскресенье, 15:00→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/special-naja-programma-k-otkrytiju-osennego-sezona",
+          "title": "12-13 сентября→"
+        },
+        {
+          "url": "https://cryptography-museum.ru/events/archive",
+          "title": "Прошедшие события›"
+        },
+        {
+          "url": "https://cryptography-museum.ru/partnership/your-event",
+          "title": "Ваше событие в музее"
+        }
+      ],
+      "candidates_total": 24,
+      "headings": [
+        {
+          "tag": "h2",
+          "text": "СПЕЦИАЛЬНАЯ ПРОГРАММА К 5-ЛЕТИЮ МУЗЕЯ КРИПТОГРАФИИ"
+        },
+        {
+          "tag": "h2",
+          "text": "Выставка, которая поможет найти баланс между доверием к цифровому миру и защитой собственных данных"
+        },
+        {
+          "tag": "h2",
+          "text": "НОВОГОДНЯЯ МУЗЫКАЛЬНАЯ ЛАБОРАТОРИЯ, 6+"
+        },
+        {
+          "tag": "h2",
+          "text": "Научно-популярное шоу Science Slam, 12+"
+        },
+        {
+          "tag": "h2",
+          "text": "Как незрячему человеку создать и защитить свою подпись"
+        },
+        {
+          "tag": "h2",
+          "text": "Экскурсия и интерактивный квест для детей на русском жестовом языке «Думай до клика»"
+        },
+        {
+          "tag": "h2",
+          "text": "Клуб настольных игр"
+        },
+        {
+          "tag": "h2",
+          "text": "Можно автограф? Сезон 2026"
+        },
+        {
+          "tag": "h2",
+          "text": "СКРЫТО? ОТКРЫТО! Безопасность информации"
+        },
+        {
+          "tag": "h2",
+          "text": "Мастер-класс «Сам себе Морзе», 8+"
+        },
+        {
+          "tag": "h2",
+          "text": "День рождения в Музее"
+        },
+        {
+          "tag": "h2",
+          "text": "Выпускной в Музее"
+        },
+        {
+          "tag": "h2",
+          "text": "Лаборатория научного кино «Цифровые потоки»: прием заявок, 16+"
+        },
+        {
+          "tag": "h2",
+          "text": "Подарочный сертификат"
+        },
+        {
+          "tag": "h2",
+          "text": "Квест «От буквы к шифру»"
+        },
+        {
+          "tag": "h2",
+          "text": "Музейный магазин и кафе «Тайна»"
+        },
+        {
+          "tag": "h2",
+          "text": "Архив Событий"
+        },
+        {
+          "tag": "h3",
+          "text": "Интенсив для детей «Расширенный поиск»"
+        },
+        {
+          "tag": "h3",
+          "text": "СПЕЦИАЛЬНАЯ ПРОГРАММА К МЕЖДУНАРОДНОМУ ДНЮ ЗАЩИТЫ ИНФОРМАЦИИ"
+        },
+        {
+          "tag": "h3",
+          "text": "Цикл кинопоказов с обсуждением «Цифровые потоки», 18+"
+        },
+        {
+          "tag": "h3",
+          "text": "«Буквы, цифры, шифры: краткая история криптографии»: презентация книги Анастасии Ашаевой, 16+"
+        },
+        {
+          "tag": "h3",
+          "text": "СПЕЦИАЛЬНАЯ ПРОГРАММА К ОТКРЫТИЮ ОСЕННЕГО СЕЗОНА"
+        }
+      ]
+    },
+    {
+      "section": "Сообщество «В смысле»",
+      "name": "В смысле (сайт, ПОЛНАЯ афиша)",
+      "url": "https://vsmysle.spb.ru/afisha/?w=all",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://vsmysle.spb.ru/afisha/?w=all",
+      "bytes": 245408,
+      "snapshot": "data/raw/sites/2026-12-06/vsmysle-spb-ru.html",
+      "page_title": "Афиша — ВСмысле",
+      "candidates": [
+        {
+          "url": "https://vsmysle.spb.ru/afisha/",
+          "title": "Афиша"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?m=2026-12",
+          "title": "Декабрь"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?m=2027-01",
+          "title": "Январь"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?m=2027-02",
+          "title": "Февраль"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-06",
+          "title": "вс•65"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-07",
+          "title": "пн•72"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-08",
+          "title": "вт•83"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-09",
+          "title": "ср•93"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-10",
+          "title": "чт•102"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-11",
+          "title": "пт•113"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-12",
+          "title": "сб•127"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-13",
+          "title": "вс•137"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-14",
+          "title": "пн•142"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-15",
+          "title": "вт•151"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-16",
+          "title": "ср•164"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-17",
+          "title": "чт•172"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-18",
+          "title": "пт•182"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-19",
+          "title": "сб•197"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-20",
+          "title": "вс•203"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-22",
+          "title": "вт•222"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-23",
+          "title": "ср•233"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-24",
+          "title": "чт•242"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-25",
+          "title": "пт•253"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-26",
+          "title": "сб•264"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-27",
+          "title": "вс•273"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2026-12-28",
+          "title": "пн•282"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-04",
+          "title": "пн•44"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-05",
+          "title": "вт•53"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-06",
+          "title": "ср•61"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-07",
+          "title": "чт•71"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-08",
+          "title": "пт•82"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-09",
+          "title": "сб•92"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-10",
+          "title": "вс•102"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-12",
+          "title": "вт•122"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-15",
+          "title": "пт•151"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-16",
+          "title": "сб•162"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-17",
+          "title": "вс•171"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-19",
+          "title": "вт•191"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-20",
+          "title": "ср•201"
+        },
+        {
+          "url": "https://vsmysle.spb.ru/afisha/?d=2027-01-22",
+          "title": "пт•221"
+        }
+      ],
+      "candidates_total": 234,
+      "headings": [
+        {
+          "tag": "h3",
+          "text": "Сообщество"
+        },
+        {
+          "tag": "h3",
+          "text": "Проекты"
+        },
+        {
+          "tag": "h3",
+          "text": "О нас"
+        }
+      ]
+    },
+    {
+      "section": "Парк «Зарядье» (лектории «Естественно» и «Метафраза»)",
+      "name": "Лекторий «Естественно» (парк «Зарядье»)",
+      "url": "https://welcome.zaryadyepark.ru/estestvenno",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://welcome.zaryadyepark.ru/estestvenno",
+      "bytes": 17505,
+      "snapshot": "data/raw/sites/2026-12-06/welcome-zaryadyepark-ru.html",
+      "page_title": "Естественно",
+      "candidates": [
+        {
+          "url": "https://zaryadyepark.timepad.ru/event/4310064/",
+          "title": "Регистрация #rec3473065501 .t-btnflex.t-btnflex_type_bbutton{color:#ffffff;background-color:#1eeebc;--border-width:0px;--border-width-top:0px;--border-width-right:0px;--border-widt"
+        }
+      ],
+      "candidates_total": 1,
+      "headings": []
+    },
+    {
+      "section": "Парк «Зарядье» (лектории «Естественно» и «Метафраза»)",
+      "name": "Лекторий «Метафраза» (парк «Зарядье»)",
+      "url": "https://welcome.zaryadyepark.ru/metaphase",
+      "kind": "HTML",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://welcome.zaryadyepark.ru/metaphase",
+      "bytes": 17824,
+      "snapshot": "data/raw/sites/2026-12-06/welcome-zaryadyepark-ru.html",
+      "page_title": "Лекторий \"Метафаза\"",
+      "candidates": [],
+      "candidates_total": 0,
+      "headings": []
+    },
+    {
+      "section": "Библиотека иностранной литературы",
+      "name": "Библиотека иностранной литературы (афиша)",
+      "url": "https://libfl.ru/ru/events#{%22category%22:%225babc53c8c832a800e0a2889%22}",
+      "kind": "HTML/JS",
+      "status": "ok",
+      "http_code": 200,
+      "final_url": "https://libfl.ru/ru/events#%7B%2522category%2522%3A%25225babc53c8c832a800e0a2889%2522%7D",
+      "bytes": 50807,
+      "snapshot": "data/raw/sites/2026-12-06/libfl-ru.html",
+      "page_title": "Мероприятия Библиотеки иностранной литературы",
+      "candidates": [
+        {
+          "url": "https://catalog.libfl.ru/",
+          "title": "Каталог"
+        },
+        {
+          "url": "https://libfl.ru/ru/events",
+          "title": "Мероприятия"
+        },
+        {
+          "url": "https://catalog.libfl.ru/Search/Results?lookfor=&type=AllFields",
+          "title": "Более 1 528 000 книг"
+        },
+        {
+          "url": "http://catalog.libfl.ru/Search/Advanced",
+          "title": "расширенный поиск"
+        },
+        {
+          "url": "https://catalog.libfl.ru/#online-resourses",
+          "title": "Электронные ресурсы"
+        },
+        {
+          "url": "https://libfl.ru/ru/event/vystavka-mkkk-skazhi-mne-kak-nayti",
+          "title": "11 сентября – 12 октября1Достоевский: жизнь и творчество"
+        }
+      ],
+      "candidates_total": 6,
+      "headings": []
+    }
+  ]
+}

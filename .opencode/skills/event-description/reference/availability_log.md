@@ -860,3 +860,27 @@ Edge/CDP поднимался `tools/cdp_read.py` (порт 9224, профиль
 ## 04.12.2026 ~14:30 — vdnh.ru (проверка готовой карты площадки, TP-4339096)
 
 - https://vdnh.ru/places/pavilon-34-kosmos-byvshiy-mekhanizatsiya-/ — попытка 1: сетевая ошибка `getaddrinfo failed` (DNS/Errno 11001), попытка 2 через паузу ~5 с: HTTP 200 (редирект на https://vdnh.ru/places/pavilon-34-centr-kosmonavtika-i-aviaciya/). Итог: готовая карта подтверждена, ссылка скопирована дословно из опубликованного elementy.ru/events/450982/, маркер (ЗАМЕНИТЬ!) не нужен. Контент события взят из локальных кэшей data/raw/cdp/tp4339096.* и data/raw/cdp/vdnh_ev_4339096.html.
+
+## Обход обычных сайтов 2026-12-06
+
+- https://naukann.ru/meropriyatiya/ — URLError: <urlopen error _ssl.c:1064: The handshake operation timed out> (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+- https://kapitsa.center/lecture_categories/lectures/ — URLError: <urlopen error [Errno 11001] getaddrinfo failed> (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+- https://yeltsin.ru/affairs/?cid=2&t=lecture — URLError: <urlopen error [Errno 11001] getaddrinfo failed> (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+- https://yeltsin.ru/affairs/?cid=1&t=lecture — URLError: <urlopen error [Errno 11001] getaddrinfo failed> (1 попытка, повтор не выполнялся: снимок делается в рамках полного обхода)
+
+Повторные попытки ~через 15 минут (`tools/_tmp_retry_sites.py`, 2 попытки с паузой 10 с, проверка TLS отключена):
+
+- https://naukann.ru/meropriyatiya/ — обе попытки: `[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol`. Итог: HTTP-доступ по-прежнему закрыт, источник читается через Edge/CDP (`tools/cdp_read.py`).
+- https://kapitsa.center/lecture_categories/lectures/ — HTTP 200, 63504 байт (восстановился).
+- https://yeltsin.ru/affairs/?cid=2&t=lecture — HTTP 200, 87868 байт (восстановился).
+- https://yeltsin.ru/affairs/?cid=1&t=lecture — HTTP 200, 195640 байт (восстановился).
+
+## Обход Timepad-лент 2026-12-06 (Edge/CDP, `tools/sweep_timepad_all.py`)
+
+- https://istorichka.timepad.ru/events/ — RuntimeError: страница не загрузилась, последнее состояние ('loading', 5949) после ожидания клиента (до 90 с). 37 лент обойдены, ошибка одна; источник будет перепроверен отдельным запуском.
+
+## «Парк науки ННГУ» (naukann.ru) 2026-12-06, ~весь день
+
+- HTTP-запросы: `[SSL: UNEXPECTED_EOF_WHILE_READING]` (2 попытки), `webfetch` — transport error.
+- Edge/CDP: `https://naukann.ru/meropriyatiya/` отдаёт 20904 байта без единого анонса (только каркас и стили), `https://naukann.ru/` — пустой `<html><head></head><body></body></html>`. REST API `/wp-json/wp/v2/posts` — transport error.
+- Итог: сайт отвечает, но содержимое не отдаёт (сломан/переделывается). Афиши на сайте получить нельзя; фактический источник событий — Timepad-лента `lobachevskylab` (в обходе 06.12.2026 будущих событий 0). Кандидатов нет.
