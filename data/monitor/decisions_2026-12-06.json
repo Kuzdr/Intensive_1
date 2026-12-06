@@ -1,226 +1,287 @@
 {
- "date": "2026-12-06",
- "note": "Решения обхода 2026-12-06, принятые без отдельного вопроса пользователю: «Не нужно» — по действующим критериям, «Дубль» — уже опубликовано/в прототипе, «Уже обработано» — карточка повторяет уже учтённое событие. Дополнение 06.12.2026: 4 записи «не лекция» из хвоста автоотчёта (караоке, коллаж, беседа с психологом) и 4333581 (прежнее решение пользователя 04.12.2026).",
- "not_needed": [
-  {
-   "source": "mediomodo",
-   "external_id": "MM-261213-quiz",
-   "date": "2026-12-13",
-   "time": "19:00",
-   "title": "Medio Modo Квиз.",
-   "links": [
-    "https://mediomodo.ru/quiz-msk"
-   ],
-   "reason": "квиз — не лекция"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-261220-dating",
-   "date": "2026-12-20",
-   "time": "19:00",
-   "title": "Быстрые свидания от Medio Modo.",
-   "links": [
-    "https://mediomodo.ru/bystrye-svidaniya-msk-dop"
-   ],
-   "reason": "свидание — не лекция"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-261227-dating",
-   "date": "2026-12-27",
-   "time": "19:00",
-   "title": "Быстрые свидания от Medio Modo.",
-   "links": [
-    "https://mediomodo.ru/bystrye-svidaniya-msk"
-   ],
-   "reason": "свидание — не лекция"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270110-nastolki",
-   "date": "2027-01-10",
-   "time": "16:00",
-   "title": "Medio Modo. Детективные настолки с Домниным.",
-   "links": [
-    "https://mediomodo.ru/msk-nastolki-s-domninym"
-   ],
-   "reason": "настольная игра — не лекция"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270126-faust-samara",
-   "date": "2027-01-26",
-   "time": "19:00",
-   "title": "Василий Бейнарович. Фауст 21 века. Как не воспитать серийного убийцу.",
-   "links": [
-    "https://mediomodo.ru/faust-samara"
-   ],
-   "reason": "решение пользователя 30.09.2026: Бейнарович не берём"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270127-faust-saratov",
-   "date": "2027-01-27",
-   "time": "19:00",
-   "title": "Василий Бейнарович. Фауст 21 века. Как не воспитать серийного убийцу.",
-   "links": [
-    "https://mediomodo.ru/faust-saratov"
-   ],
-   "reason": "решение пользователя 30.09.2026: Бейнарович не берём"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270205-zhshch-ekb",
-   "date": "2027-02-05",
-   "time": "19:00",
-   "title": "ЖЩ. Невероятный Екатеринбург.",
-   "links": [
-    "https://mediomodo.ru/zhshch-ekb"
-   ],
-   "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270207-zhshch-chlb",
-   "date": "2027-02-07",
-   "time": "20:00",
-   "title": "ЖЩ. Челябинск. В отражении.",
-   "links": [
-    "https://mediomodo.ru/zhshch-chlb"
-   ],
-   "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270209-zhshch-omsk",
-   "date": "2027-02-09",
-   "time": "19:00",
-   "title": "ЖЩ. Омск. Нет пути домой.",
-   "links": [
-    "https://mediomodo.ru/zhshch-omsk"
-   ],
-   "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270211-zhshch-nsk",
-   "date": "2027-02-11",
-   "time": "20:00",
-   "title": "ЖЩ. Новосибирск. Высокое напряжение.",
-   "links": [
-    "https://mediomodo.ru/zhshch-nsk"
-   ],
-   "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
-  },
-  {
-   "source": "mediomodo",
-   "external_id": "MM-270212-zhshch-krsk",
-   "date": "2027-02-12",
-   "time": "19:30",
-   "title": "ЖЩ. Красноярск. Новый день.",
-   "links": [
-    "https://mediomodo.ru/zhshch-krasnoyarsk"
-   ],
-   "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
-  },
-  {
-   "source": "kapitsa",
-   "external_id": "KAP-nauchnoe-shou-nikolya",
-   "date": "2026-12-24",
-   "time": "19:00",
-   "title": "Научное шоу с участием профессора Николя",
-   "links": [
-    "https://kapitsa.center/lectures/nauchnoe-shou-s-uchastiem-professora-nikolya/"
-   ],
-   "reason": "научное шоу — не лекция (прежнее решение пользователя)"
-  },
-  {
-   "source": "frankoteka-libfl",
-   "external_id": "4343185",
-   "date": "2026-12-19",
-   "time": "14:30",
-   "title": "Зимнее караоке. Встречаем новогодние праздники французскими песнями",
-   "links": [
-    "https://frankoteka-libfl.timepad.ru/event/4343185/"
-   ],
-   "reason": "караоке — не лекция"
-  },
-  {
-   "source": "acc",
-   "external_id": "4344636",
-   "date": "2026-12-22",
-   "time": "19:00",
-   "title": "Коллажная мастерская «Новый год, чудо творчества и волшебства»",
-   "links": [
-    "https://acc.timepad.ru/event/4344636/"
-   ],
-   "reason": "мастер-класс — не лекция"
-  },
-  {
-   "source": "fondnauk",
-   "external_id": "4345419",
-   "date": "2026-12-09",
-   "time": "19:00",
-   "title": "Уютная беседа с психологом Иваном Дёминым",
-   "links": [
-    "https://fondnauk.timepad.ru/event/4345419/"
-   ],
-   "reason": "беседа с психологом — не лекция (психологические форматы не берём)"
-  },
-  {
-   "source": "lektorij-vdnh",
-   "external_id": "4333581",
-   "date": "2026-12-12",
-   "time": "18:00",
-   "title": "Лекция: «Случай, рок, судьба»",
-   "links": [
-    "https://lektorij-vdnh.timepad.ru/event/4333581/"
-   ],
-   "reason": "решение пользователя 04.12.2026: может претендовать на философию, но не берём"
-  }
- ],
- "duplicates": [
-  {
-   "source": "herzen",
-   "external_id": "herzen-spb-ru-h4",
-   "date": "2026-12-09",
-   "title": "Лекция «Стекло с памятью: зачем искусственному интеллекту сера и селен»",
-   "links": [
-    "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74007/"
-   ],
-   "duplicate_of": "Элементы 451053"
-  }
- ],
- "already_handled": [
-  {
-   "source": "arhe",
-   "external_id": "4252179",
-   "date": "2026-12-08",
-   "title": "Онлайн-лекция Константина Фомичёва «Лептоспорангиатные папоротники»",
-   "links": [
-    "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4252179/"
-   ],
-   "match": "прототип TP-4252104 и «Элементы» 450814"
-  },
-  {
-   "source": "arhe",
-   "external_id": "4343604",
-   "date": "2027-01-21",
-   "title": "Лекция «Медицинские итоги 2026 года»",
-   "links": [
-    "https://arhe-events.timepad.ru/event/4343604/"
-   ],
-   "match": "прототип TP-4343604 (обход 05.12.2026)"
-  },
-  {
-   "source": "yeltsin",
-   "external_id": "ELT-56531",
-   "date": "2026-12-24",
-   "title": "Алексей Паевский. Открытия по ошибке. Как случайности меняли науку",
-   "links": [
-    "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/"
-   ],
-   "match": "прототип ELT-56531"
-  }
- ]
+  "date": "2026-12-06",
+  "note": "Решения обхода 2026-12-06, принятые без отдельного вопроса пользователю: «Не нужно» — по действующим критериям, «Дубль» — уже опубликовано/в прототипе, «Уже обработано» — карточка повторяет уже учтённое событие. Дополнение 06.12.2026: 4 записи «не лекция» из хвоста автоотчёта (караоке, коллаж, беседа с психологом) и 4333581 (прежнее решение пользователя 04.12.2026). | Дополнение 06.12.2026 (пользователь): 6 сомнительных + «Научное шоу Капицы» поставлены; критерий — научное шоу не отклонять автоматически, классифицировать как сомнительное. Малыш (fondnauk 4307067) — отложен.",
+  "not_needed": [
+    {
+      "source": "mediomodo",
+      "external_id": "MM-261213-quiz",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "title": "Medio Modo Квиз.",
+      "links": [
+        "https://mediomodo.ru/quiz-msk"
+      ],
+      "reason": "квиз — не лекция"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-261220-dating",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "title": "Быстрые свидания от Medio Modo.",
+      "links": [
+        "https://mediomodo.ru/bystrye-svidaniya-msk-dop"
+      ],
+      "reason": "свидание — не лекция"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-261227-dating",
+      "date": "2026-12-27",
+      "time": "19:00",
+      "title": "Быстрые свидания от Medio Modo.",
+      "links": [
+        "https://mediomodo.ru/bystrye-svidaniya-msk"
+      ],
+      "reason": "свидание — не лекция"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270110-nastolki",
+      "date": "2027-01-10",
+      "time": "16:00",
+      "title": "Medio Modo. Детективные настолки с Домниным.",
+      "links": [
+        "https://mediomodo.ru/msk-nastolki-s-domninym"
+      ],
+      "reason": "настольная игра — не лекция"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270126-faust-samara",
+      "date": "2027-01-26",
+      "time": "19:00",
+      "title": "Василий Бейнарович. Фауст 21 века. Как не воспитать серийного убийцу.",
+      "links": [
+        "https://mediomodo.ru/faust-samara"
+      ],
+      "reason": "решение пользователя 30.09.2026: Бейнарович не берём"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270127-faust-saratov",
+      "date": "2027-01-27",
+      "time": "19:00",
+      "title": "Василий Бейнарович. Фауст 21 века. Как не воспитать серийного убийцу.",
+      "links": [
+        "https://mediomodo.ru/faust-saratov"
+      ],
+      "reason": "решение пользователя 30.09.2026: Бейнарович не берём"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270205-zhshch-ekb",
+      "date": "2027-02-05",
+      "time": "19:00",
+      "title": "ЖЩ. Невероятный Екатеринбург.",
+      "links": [
+        "https://mediomodo.ru/zhshch-ekb"
+      ],
+      "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270207-zhshch-chlb",
+      "date": "2027-02-07",
+      "time": "20:00",
+      "title": "ЖЩ. Челябинск. В отражении.",
+      "links": [
+        "https://mediomodo.ru/zhshch-chlb"
+      ],
+      "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270209-zhshch-omsk",
+      "date": "2027-02-09",
+      "time": "19:00",
+      "title": "ЖЩ. Омск. Нет пути домой.",
+      "links": [
+        "https://mediomodo.ru/zhshch-omsk"
+      ],
+      "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270211-zhshch-nsk",
+      "date": "2027-02-11",
+      "time": "20:00",
+      "title": "ЖЩ. Новосибирск. Высокое напряжение.",
+      "links": [
+        "https://mediomodo.ru/zhshch-nsk"
+      ],
+      "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270212-zhshch-krsk",
+      "date": "2027-02-12",
+      "time": "19:30",
+      "title": "ЖЩ. Красноярск. Новый день.",
+      "links": [
+        "https://mediomodo.ru/zhshch-krasnoyarsk"
+      ],
+      "reason": "серия «ЖЩ» — не лекция (решение 30.09.2026)"
+    },
+    {
+      "source": "frankoteka-libfl",
+      "external_id": "4343185",
+      "date": "2026-12-19",
+      "time": "14:30",
+      "title": "Зимнее караоке. Встречаем новогодние праздники французскими песнями",
+      "links": [
+        "https://frankoteka-libfl.timepad.ru/event/4343185/"
+      ],
+      "reason": "караоке — не лекция"
+    },
+    {
+      "source": "acc",
+      "external_id": "4344636",
+      "date": "2026-12-22",
+      "time": "19:00",
+      "title": "Коллажная мастерская «Новый год, чудо творчества и волшебства»",
+      "links": [
+        "https://acc.timepad.ru/event/4344636/"
+      ],
+      "reason": "мастер-класс — не лекция"
+    },
+    {
+      "source": "fondnauk",
+      "external_id": "4345419",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "title": "Уютная беседа с психологом Иваном Дёминым",
+      "links": [
+        "https://fondnauk.timepad.ru/event/4345419/"
+      ],
+      "reason": "беседа с психологом — не лекция (психологические форматы не берём)"
+    },
+    {
+      "source": "lektorij-vdnh",
+      "external_id": "4333581",
+      "date": "2026-12-12",
+      "time": "18:00",
+      "title": "Лекция: «Случай, рок, судьба»",
+      "links": [
+        "https://lektorij-vdnh.timepad.ru/event/4333581/"
+      ],
+      "reason": "решение пользователя 04.12.2026: может претендовать на философию, но не берём"
+    }
+  ],
+  "duplicates": [
+    {
+      "source": "herzen",
+      "external_id": "herzen-spb-ru-h4",
+      "date": "2026-12-09",
+      "title": "Лекция «Стекло с памятью: зачем искусственному интеллекту сера и селен»",
+      "links": [
+        "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74007/"
+      ],
+      "duplicate_of": "Элементы 451053"
+    }
+  ],
+  "already_handled": [
+    {
+      "source": "arhe",
+      "external_id": "4252179",
+      "date": "2026-12-08",
+      "title": "Онлайн-лекция Константина Фомичёва «Лептоспорангиатные папоротники»",
+      "links": [
+        "https://tsentr-arhe-v-sankt-peter.timepad.ru/event/4252179/"
+      ],
+      "match": "прототип TP-4252104 и «Элементы» 450814"
+    },
+    {
+      "source": "arhe",
+      "external_id": "4343604",
+      "date": "2027-01-21",
+      "title": "Лекция «Медицинские итоги 2026 года»",
+      "links": [
+        "https://arhe-events.timepad.ru/event/4343604/"
+      ],
+      "match": "прототип TP-4343604 (обход 05.12.2026)"
+    },
+    {
+      "source": "yeltsin",
+      "external_id": "ELT-56531",
+      "date": "2026-12-24",
+      "title": "Алексей Паевский. Открытия по ошибке. Как случайности меняли науку",
+      "links": [
+        "https://yeltsin.ru/affair/aleksej-paevskij-otkrytiya-po-oshibke-kak-sluchajnosti-menyali-nauku/"
+      ],
+      "match": "прототип ELT-56531"
+    }
+  ],
+  "added": [
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270110-veber-msk",
+      "prototype_id": "MM-270110-veber-msk",
+      "date": "2027-01-10",
+      "time": "19:00",
+      "title": "Дмитрий Вебер. Средневековый замок. Как строили и как жили",
+      "url": "https://mediomodo.ru/veber-msk",
+      "note": "Сомнительное→взять по решению пользователя 06.12.2026."
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270116-spektor-msk",
+      "prototype_id": "MM-270116-spektor-msk",
+      "date": "2027-01-16",
+      "time": "19:00",
+      "title": "Илья Спектор. Сикхизм: самая молодая из индийских религий",
+      "url": "https://mediomodo.ru/spektor-msk",
+      "note": "Сомнительное→взять по решению пользователя 06.12.2026."
+    },
+    {
+      "source": "mediomodo",
+      "external_id": "MM-270117-antonov-msk",
+      "prototype_id": "MM-270117-antonov-msk",
+      "date": "2027-01-17",
+      "time": "16:00",
+      "title": "Дмитрий Антонов. Пространство и время на русских иконах",
+      "url": "https://mediomodo.ru/antonov-msk",
+      "note": "Сомнительное→взять по решению пользователя 06.12.2026. В источнике опечатка «иноках»."
+    },
+    {
+      "source": "kapitsa",
+      "external_id": "KAP-nauchnoe-shou-nikolya",
+      "prototype_id": "KAP-nauchnoe-shou-nikolya-2026",
+      "date": "2026-12-24",
+      "time": "19:00",
+      "title": "Научное шоу с участием профессора Николя",
+      "url": "https://kapitsa.center/lectures/nauchnoe-shou-s-uchastiem-professora-nikolya/",
+      "note": "Научное шоу — НЕ отклонять автоматически только из-за формата «шоу»; классифицировать как сомнительное. По решению пользователя 06.12.2026 поставить."
+    },
+    {
+      "source": "herzen",
+      "external_id": "HER-74096-oldenburgskie",
+      "prototype_id": "HER-74096-oldenburgskie",
+      "date": "2026-12-11",
+      "time": "17:00",
+      "title": "Лекция «Герцоги Ольденбургские в истории культуры России»",
+      "url": "https://www.herzen.spb.ru/about/proyekty/otkrytyy-kampus/anonsy/74096/",
+      "note": "Сомнительное→взять по решению пользователя 06.12.2026. Автор не указан."
+    },
+    {
+      "source": "istorichka",
+      "external_id": "4344304",
+      "prototype_id": "TP-4344304",
+      "date": "2026-12-19",
+      "time": "14:00",
+      "title": "Международные связи и диковины Русского Севера",
+      "url": "https://istorichka.timepad.ru/event/4344304/",
+      "note": "Сомнительное→взять по решению пользователя 06.12.2026."
+    },
+    {
+      "source": "istorichka",
+      "external_id": "4344348",
+      "prototype_id": "TP-4344348",
+      "date": "2026-12-19",
+      "time": "15:30",
+      "title": "Культура Русского Севера в экспедиционных материалах и публикациях сотрудников кафедры этнологии МГУ им. М.В. Ломоносова",
+      "url": "https://istorichka.timepad.ru/event/4344348/",
+      "note": "Сомнительное→взять по решению пользователя 06.12.2026."
+    }
+  ]
 }
