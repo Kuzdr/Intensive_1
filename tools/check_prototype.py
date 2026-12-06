@@ -1016,8 +1016,8 @@ def p_roman_spacing(t: str):
     for m in pat.finditer(t):
         before = t[m.start() - 1] if m.start() else ""
         after = t[m.end()] if m.end() < len(t) else ""
-        if before in "-_/\\.:0123456789" or after in "-_/\\.:0123456789":
-            continue                      # часть URL, имени файла, времени
+        if before in "-_/\\.:0123456789\u2013\u2212" or after in "-_/\\.:0123456789\u2013\u2212":
+            continue                      # часть URL, имени файла, времени, диапазона (тире/дефис)
         if before == " " and re.search(
                 r"[A-Za-z][A-Za-z-]*$", t[:m.start()].rstrip(SENT + " ")):
             continue                      # «GTA VI» — часть названия латиницей
