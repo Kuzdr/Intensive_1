@@ -3416,6 +3416,62 @@
           "first_seen": "2026-12-06",
           "last_seen": "2026-12-06",
           "updated": ""
+        },
+        {
+          "key": "MM-270117-vertogradov-spb",
+          "date": "2027-01-17",
+          "time": "19:00",
+          "title": "Виталий Вертоградов. Можно ли уничтожить информацию? Чёрные дыры и эксперименты с горизонтом",
+          "author": "Виталий Вертоградов",
+          "url": "https://mediomodo.ru/vertogradov-spb",
+          "status": "added",
+          "note": "прототип MM-270117-vertogradov-spb; решение пользователя 06.12.2026 (обход 06.12.2026)",
+          "subtitle": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270123-vertogradov-msk",
+          "date": "2027-01-23",
+          "time": "16:00",
+          "title": "Виталий Вертоградов. Как увидеть невидимое: экспериментальное подтверждение существования чёрных дыр",
+          "author": "Виталий Вертоградов",
+          "url": "https://mediomodo.ru/vertogradov-msk",
+          "status": "added",
+          "note": "прототип MM-270123-vertogradov-msk; решение пользователя 06.12.2026 (обход 06.12.2026)",
+          "subtitle": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270123-drobyshevskij-bunker",
+          "date": "2027-01-23",
+          "time": "19:00",
+          "title": "Станислав Дробышевский. Как выжить в ледниковый период",
+          "author": "Станислав Дробышевский",
+          "url": "https://mediomodo.ru/drobyshevskij-msk-dop2",
+          "status": "added",
+          "note": "прототип MM-270123-drobyshevskij-msk-bunker; решение пользователя 06.12.2026 (обход 06.12.2026)",
+          "subtitle": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
+        },
+        {
+          "key": "MM-270313-drobyshevskij-tanzania",
+          "date": "2027-03-13",
+          "time": "19:00",
+          "title": "Станислав Дробышевский. Танзания — родина людей",
+          "author": "Станислав Дробышевский",
+          "url": "https://mediomodo.ru/drobyshevskij-msk-dop3",
+          "status": "added",
+          "note": "прототип MM-270313-drobyshevskij-msk-tanzania; решение пользователя 06.12.2026 (обход 06.12.2026)",
+          "subtitle": "",
+          "first_seen": "2026-12-06",
+          "last_seen": "2026-12-06",
+          "updated": ""
         }
       ]
     },
@@ -4932,6 +4988,15 @@
       "title": "История Рождества от Сатурналий до Нового года",
       "url": "https://vsmysle.spb.ru/afisha/lektsiya-istoriya-rozhdestva-ot-saturnaliy-do-novogo-goda/",
       "source": "prototype"
+    },
+    "4333088": {
+      "date": "2026-12-10",
+      "key": "TP-4333088",
+      "lectory": "politvostok",
+      "status": "added",
+      "title": "Профессор Н.Ф. Катанов и его наследие: путешественник и тюрколог (к 165-летию со дня рождения)",
+      "url": "https://politvostok.timepad.ru/event/4333088/",
+      "source": "registry"
     }
   },
   "vsmysle": {
