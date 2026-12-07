@@ -167,6 +167,12 @@ def kw_prefix(a, b):
     n = min(len(a), len(b))
     return (a[:4] == b[:4]) if n >= 4 else (a == b)
 
+# Площадки, для которых подзаголовок-лекторий в посте НЕ дублируем: лекторий
+# выводится из названия самой площадки и в скобках выглядит повтором.
+# Правило пользователя 07.12.2026: события в «Центре Станислава Дробышевского»
+# идут без «(Проекты Станислава Дробышевского)» в конце абзаца.
+TG_NO_SUBTITLE_PLACES = {'Центр Станислава Дробышевского'}
+
 def post_subtitle(e):
     """Подзаголовок (поле lectory) — показываем в скобках, если он нетривиален
     по сравнению с площадкой (не повторяет её)."""
@@ -176,6 +182,8 @@ def post_subtitle(e):
     place = (e.get('place') or '').strip()
     if not place:
         return ' (' + lec + ')'
+    if place in TG_NO_SUBTITLE_PLACES:
+        return ''
     lkeys = post_keywords(lec)
     pkeys = post_keywords(place)
     if not lkeys or not pkeys:
