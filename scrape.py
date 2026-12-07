@@ -586,13 +586,15 @@ def check_price_consistency(events):
     Ловит случай, когда источник говорит «открытая лекция/трансляция»,
     а в данных осталась пустая цена (на сайте — прочерк). Проверка
     детерминированная, без сети; вызывается и из tools/check_prices.py.
+    Пробелы (в т.ч. неразбиваемые) в цене не считаем различием.
     """
     probs = []
     for e in events:
         txt = e.get('detail_text') or ''
         want = (short_price(txt, e.get('city'), e.get('place')) or '').strip()
         got = (e.get('price_short') or '').strip()
-        if got != want:
+        if re.sub(r'\s+', ' ', got.replace('\u00a0', ' ')) != \
+                re.sub(r'\s+', ' ', want.replace('\u00a0', ' ')):
             probs.append('%s «%s»: в данных цена «%s», а из текста «%s»'
                          % (e.get('id'), (e.get('title') or '')[:50],
                             got or '—', want or '—'))
@@ -619,6 +621,32 @@ _OPEN_FREE_RE = re.compile(
     re.I)
 
 
+def free_parts(text):
+    """Что бесплатно — очное посещение или трансляция.
+
+    Правило пользователя 07.12.2026 (события 450999/451000 Анны Лебединец):
+    «Посещение лекции в Москве бесплатное, по регистрации. Стоимость
+    трансляции: 1000 руб.» — очно бесплатно, трансляция платная. Возможна и
+    обратная ситуация: очно платно, трансляция бесплатно.
+
+    Возвращает (off_free, on_free). Решаем по коротким фразам, а не по всему
+    тексту: чтобы «Посещение … 1000 руб., трансляция бесплатная» не сделать
+    одновременно бесплатным и там, и там.
+    """
+    off_free = on_free = False
+    for clause in re.split(r'[.;:!\n]|,\s*', text or ''):
+        low = clause.lower()
+        if 'бесплат' not in low:
+            continue
+        has_on = bool(re.search(r'трансляц|онлайн|вебинар|эфир', low))
+        has_off = bool(re.search(r'посещени|вход|очно|визит|присутств|лекци|мероприят', low))
+        if has_on:
+            on_free = True   # «вход на трансляцию» — это тоже про трансляцию
+        elif has_off:
+            off_free = True
+    return off_free, on_free
+
+
 def short_price(text, city=None, place=None):
     low = text.lower()
     # цена в иностранной валюте (шекель, тенге, евро …) — до разбора «руб.»;
@@ -626,6 +654,7 @@ def short_price(text, city=None, place=None):
     fp = foreign_price(text, event_currency(city, place))
     if fp:
         return fp
+    off_free, on_free = free_parts(text)
     # убедиться, что «бесплатно/вход свободный» — без денежной суммы
     # главная цена — фраза «Стоимость билета/участия/билетов: ...»
     m_off = re.search(r'стоимость\s+(?:билета|участия|билетов)\s*:?\s*(от\s*)?(\d[\d\s\u00a0.,]*?)\s*(?:до\s*(\d[\d\s\u00a0.,]*?)\s*)?руб', text, re.I)
@@ -687,6 +716,17 @@ def short_price(text, city=None, place=None):
     # и повторять её вторым числом нельзя («900 руб., онлайн 900 руб.»)
     if m_on and amount_value(m_on.group(2)) != base_num:
         parts.append('онлайн ' + ('От ' if m_on.group(1) else '') + clean_amt(m_on.group(2)) + ' руб.')
+
+    # Раздельные цены «очно/онлайн» (правило 07.12.2026): очное посещение
+    # бесплатно, а трансляция платная (или наоборот). Подпись делаем явной:
+    # «Очно бесплатно, онлайн 1000 руб.» / «Очно 1000 руб., онлайн бесплатно».
+    if off_free and on_free:
+        return 'Бесплатно'
+    if off_free and m_on:
+        return 'Очно бесплатно, онлайн ' + ('От ' if m_on.group(1) else '') \
+            + clean_amt(m_on.group(2)) + ' руб.'
+    if on_free:
+        return 'Очно ' + base + ' руб., онлайн бесплатно'
 
     return ', '.join(parts)
 
