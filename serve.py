@@ -461,6 +461,17 @@ def run_pipeline():
         # прототипы не «восстановились» (см. guard_hidden).
         hidden_before = hidden_snapshot()
 
+        # Авто-очистка pending.json: убираем прошедшие и уже стоящие на сайте
+        # (правило 11.12.2026) — чтобы очередь не разрасталась мусором.
+        try:
+            cp = subprocess.run([PY, '-X', 'utf8',
+                                 os.path.join(ROOT, 'tools', 'clean_pending.py')],
+                                cwd=ROOT, capture_output=True, text=True, timeout=60)
+            if cp.stdout:
+                print('[clean_pending] ' + cp.stdout.strip().splitlines()[0])
+        except Exception as e:
+            print('[clean_pending] ошибка (пропуск): %s' % e)
+
         # --- ШАГ 1. ПРОТОТИПЫ (с самого начала обновления) ----------------
         proto_report = proto_pass(load_events(), 2, 14)
         state['proto_report'] = proto_report

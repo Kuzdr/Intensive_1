@@ -1,0 +1,490 @@
+{
+  "date": "2026-12-11",
+  "status": "pending_extra_pass",
+  "reason": "CDP/Edge session was not attachable in this run; Timepad blocks plain HTTP, VDNH/Arhe detail pages need browser render. Run when Edge is available.",
+  "count": 28,
+  "items": [
+    {
+      "title": "Лекция «Кто попадет в Вальхаллу? Эра викингов и как она сказалась на судьбе Европы»",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4349429/",
+      "also_urls": [
+        "https://vdnh.ru/events/4363"
+      ],
+      "organizer": "Лекторий ВДНХ",
+      "venue_hint": "Москва, ВДНХ",
+      "source_kind": "lektorij-vdnh",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Игорь Стравинский: композитор всех стилей»",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4351181/",
+      "also_urls": [
+        "https://vdnh.ru/events/4379"
+      ],
+      "organizer": "Лекторий ВДНХ",
+      "venue_hint": "Москва, ВДНХ",
+      "source_kind": "lektorij-vdnh",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Жан-Поль Сартр: тошно — и точка. Философия, после которой хочется к психотерапевту»",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4355293/",
+      "also_urls": [
+        "https://vdnh.ru/events/4398"
+      ],
+      "organizer": "Лекторий ВДНХ",
+      "venue_hint": "Москва, ВДНХ",
+      "source_kind": "lektorij-vdnh",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Вечерняя школа ЗИЛ. Как решить пять проблем мужского здоровья женскими руками?",
+      "url": "https://zilcc.timepad.ru/event/4354285/",
+      "also_urls": [],
+      "organizer": "КЦ ЗИЛ",
+      "venue_hint": "Москва, Культурный центр ЗИЛ",
+      "source_kind": "zilcc",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Новогодний Лекторий Нейрокампуса! Михаил Владимирович Синкин «Как понять, что человек в коме и предсказать возвращение сознания»",
+      "url": "https://neurocampus.timepad.ru/event/4353595/",
+      "also_urls": [],
+      "organizer": "Neurocampus",
+      "venue_hint": "Москва (Timepad)",
+      "source_kind": "neurocampus",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Герой и жертва глубинного психоанализа",
+      "url": "https://istorichka.timepad.ru/event/4353791/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «От лубка до модерна: графический код Ивана Билибина»",
+      "url": "https://istorichka.timepad.ru/event/4349322/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Хроники Европейской Сарматии» Александра Гваньини в русско-церковнославянских переводах второй половины XVII в.: новые источники",
+      "url": "https://istorichka.timepad.ru/event/4354574/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Основы византийской цивилизации. Курс лекций",
+      "url": "https://istorichka.timepad.ru/event/4355575/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Библейская археология. Из истории Иерусалима",
+      "url": "https://istorichka.timepad.ru/event/4351206/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "История южных и западных славян. Средневековая Польша",
+      "url": "https://istorichka.timepad.ru/event/4351217/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Дневник Русской кампании саксонского офицера Карла фон Вольфа 1812 – 1813 гг.",
+      "url": "https://istorichka.timepad.ru/event/4351364/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция Д.П. Шпиленко «Из истории дворянских родов на службе России»",
+      "url": "https://istorichka.timepad.ru/event/4351397/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Из истории Сокольнических казарм с 1914 до 1917 гг.",
+      "url": "https://istorichka.timepad.ru/event/4354497/",
+      "also_urls": [],
+      "organizer": "Историчка",
+      "venue_hint": "Москва (Timepad/площадки по карточке)",
+      "source_kind": "istorichka",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Medtech.Лекторий | Вирусы, бактерии и человек: эволюция на службе у медицины",
+      "url": "https://kurilka-gutenberga-events.timepad.ru/event/4354632/",
+      "also_urls": [],
+      "organizer": "Курилка Гутенберга",
+      "venue_hint": "Москва / онлайн (Timepad)",
+      "source_kind": "kurilka-gutenberga-events",
+      "reason": "прямой критерий: medtech",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Недетские истории в Детском. Большие чувства маленького человека",
+      "url": "https://yeltsin-center.timepad.ru/event/4353420/",
+      "also_urls": [],
+      "organizer": "Ельцин Центр",
+      "venue_hint": "Екатеринбург/Москва (Timepad)",
+      "source_kind": "yeltsin-center",
+      "reason": "неоднозначно, критерии лектория не зафиксированы/нужна проверка",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Онлайн-трансляция лекции «Что ж ты, фраер, сдал назад?» о вечных вопросах русского шансона",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4349354/",
+      "also_urls": [],
+      "organizer": "Сообщество «ВСмысле»",
+      "venue_hint": "Санкт-Петербург / онлайн (Timepad)",
+      "source_kind": "soobshchestvo-vsmysle",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция Артёма Фуганова «Хозяева леса, бани и поля. Славянская демонология»",
+      "url": "https://oxta8.timepad.ru/event/4355184/",
+      "also_urls": [],
+      "organizer": "Oxta8",
+      "venue_hint": "Санкт-Петербург (Timepad)",
+      "source_kind": "oxta8",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция Демченко Анны \"Перепишем ошибку: геномное редактирование муковисцидоза и других наследственных болезней\"",
+      "url": "https://zaryadyepark.timepad.ru/event/4350710/",
+      "also_urls": [],
+      "organizer": "Парк «Зарядье»",
+      "venue_hint": "Москва, парк «Зарядье»",
+      "source_kind": "zaryadyepark",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Граф Николай Румянцев» (продолжение)",
+      "url": "https://frankoteka-libfl.timepad.ru/event/4326750/",
+      "also_urls": [],
+      "organizer": "Франкотека (Библиотека иностранной литературы)",
+      "venue_hint": "Москва, Библиотека иностранной литературы",
+      "source_kind": "frankoteka-libfl",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекции и викторины в Музее Гаража особого назначения",
+      "url": "https://vdnh.ru/events/4367",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Гарри Поттер и секреты экранизации: как устроена любимая новогодняя киновселенная»",
+      "url": "https://vdnh.ru/events/4356",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Театральные проекты эпохи Серебряного века»",
+      "url": "https://vdnh.ru/events/4322",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Театральный портрет»",
+      "url": "https://vdnh.ru/events/4340",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Случай, рок, судьба»",
+      "url": "https://vdnh.ru/events/4331",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «Каменный гость» Александра Даргомыжского: «Дождёмся ночи здесь…»",
+      "url": "https://vdnh.ru/events/4338",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «”Тёмный лес” и парадокс Ферми»",
+      "url": "https://vdnh.ru/events/4351",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    },
+    {
+      "title": "Лекция «На сцене — художник. Как художники совершили революцию в театре»",
+      "url": "https://vdnh.ru/events/4337",
+      "also_urls": [],
+      "organizer": "ВДНХ",
+      "venue_hint": "Москва, ВДНХ (площадку уточнить по карточке)",
+      "source_kind": "vdnh_afisha",
+      "reason": "похоже на научпоп/лекцию, но нужен просмотр по критериям лектория",
+      "status": "needs_card_check",
+      "need_fields": [
+        "date_time",
+        "venue_address",
+        "author_or_none",
+        "price",
+        "format_online_offline"
+      ]
+    }
+  ]
+}

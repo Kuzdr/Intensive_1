@@ -4706,10 +4706,10 @@
       "source": "prototype"
     },
     "4311992": {
-      "status": "added",
+      "status": "duplicate",
       "note": "склеено с VS-cats-2911: очная лекция и онлайн-трансляция — одно событие",
       "lectory": "vsmysle",
-      "source": "registry",
+      "source": "full_sweep_2026-11-28",
       "last_seen": "2026-11-28",
       "also_ids": [
         "VS-cats-2911"
@@ -5162,6 +5162,16 @@
       "source": "manual_2026-12-06",
       "prototype_id": "TP-4341343",
       "note": "Поставлено по решению пользователя 06.12.2026. Квиз с научной составляющей (астрономия/космос) от специализированного источника Astrocamp."
+    },
+    "4328296": {
+      "status": "duplicate",
+      "note": "склеено с ELT-56562: сайт Ельцин-центра и Timepad — одно событие",
+      "lectory": "yeltsin-ekb",
+      "source": "full_sweep_2026-11-28",
+      "last_seen": "2026-11-28",
+      "also_ids": [
+        "ELT-56562"
+      ]
     }
   },
   "vsmysle": {
