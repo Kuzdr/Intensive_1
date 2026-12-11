@@ -884,3 +884,9 @@ Edge/CDP поднимался `tools/cdp_read.py` (порт 9224, профиль
 - HTTP-запросы: `[SSL: UNEXPECTED_EOF_WHILE_READING]` (2 попытки), `webfetch` — transport error.
 - Edge/CDP: `https://naukann.ru/meropriyatiya/` отдаёт 20904 байта без единого анонса (только каркас и стили), `https://naukann.ru/` — пустой `<html><head></head><body></body></html>`. REST API `/wp-json/wp/v2/posts` — transport error.
 - Итог: сайт отвечает, но содержимое не отдаёт (сломан/переделывается). Афиши на сайте получить нельзя; фактический источник событий — Timepad-лента `lobachevskylab` (в обходе 06.12.2026 будущих событий 0). Кандидатов нет.
+
+## 2026-12-11 05:09
+- URL: https://elementy.ru/events
+- Ошибка: scrape.py завис (таймаут 120 с), процесс убит вручную
+- Попытки: 1 (python -X utf8 scrape.py), ожидание 120 с
+- Итог: использованы существующие локальные данные (data/events.json), build.py выполнен успешно. Повторить scrape позже.

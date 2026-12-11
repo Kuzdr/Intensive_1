@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-11",
+  "scope": "all organizers except VDNH, DK ZIL, and organizers with ONLY Timepad source",
+  "candidates_read": [
+    {
+      "status": "need",
+      "title": "Вифлеемская звезда",
+      "date": "2026-12-13",
+      "time": "12:00",
+      "place": "Долгопрудный, Московская обл., Лётная ул., 2, Технопарк Физтех-лицея им. П.Л. Капицы (Планетарий)",
+      "organizer": "Технопарк Физтех-лицея им. П.Л. Капицы",
+      "url": "https://kapitsa.center/lectures/vifleemskaya-zvezda/",
+      "author": "Белла Викторовна Юрьева",
+      "author_note": "",
+      "price": "1000 руб.",
+      "age": "7+",
+      "description_read": true,
+      "comment": "Научпоп-лекция по астрономии (Рождественская звезда, кометы, орбита Земли). Описание прочитано. Дедуп: новый."
+    },
+    {
+      "status": "doubtful",
+      "title": "Научно-популярное шоу Science Slam, 12+",
+      "date": "2026-12-18",
+      "time": "18:00",
+      "place": "Москва, Ботаническая ул., 25, с. 4, Музей криптографии",
+      "organizer": "Музей криптографии / АНО «Центр городского развития» г. Черноголовка",
+      "url": "https://cryptography-museum.ru/events/nauchno-populjarnoe-shou-science-slam-12",
+      "author": "",
+      "author_note": "автор/спикеры не найдены (поимённо не названы; указаны «молодые учёные из Черноголовки»)",
+      "price": "регистрация (цена не указана на странице)",
+      "age": "12+",
+      "description_read": true,
+      "comment": "Формат — научно-популярное шоу (несколько спикеров по 10 минут), не одна лекция. Явная научная составляющая есть, но формат развлекательный → сомнительное."
+    }
+  ],
+  "candidates_seen_not_read": [],
+  "sources_with_problems": [
+    {
+      "source": "lectory2.ru",
+      "organizer": "Лекторий «Живой город»",
+      "problem": "JS-оболочка, список/описания не извлечены обычным HTTP",
+      "tried": [
+        "sweep_ordinary_sites.py",
+        "fetch_url_text.py --text"
+      ],
+      "next": "CDP (cdp_read.py) или API /api/get/list/"
+    },
+    {
+      "source": "neurocampus.su/events",
+      "organizer": "Neurocampus",
+      "problem": "0 ссылок/0 заголовков при обычном fetch",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "CDP или поиск карточек tpost"
+    },
+    {
+      "source": "naukann.ru/meropriyatiya/",
+      "organizer": "Парк науки ННГУ «Лобачевский Lab»",
+      "problem": "JS-оболочка, карточек событий в DOM нет",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "CDP + сохранение снимка"
+    },
+    {
+      "source": "moscowzoo.ru/education/open-lecture",
+      "organizer": "Московский зоопарк",
+      "problem": "0/0 через обычный fetch",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "CDP (известный рабочий путь)"
+    },
+    {
+      "source": "mediomodo.ru/catalog",
+      "organizer": "Medio Modo",
+      "problem": "обычный fetch отдаёт только футер/оболочку",
+      "tried": [
+        "sweep_ordinary_sites.py",
+        "fetch_url_text.py"
+      ],
+      "next": "CDP + tools/mm_parse.py / Tilda Store API"
+    },
+    {
+      "source": "libfl.ru/ru/events (категория Лекция)",
+      "organizer": "Библиотека иностранной литературы",
+      "problem": "JS-список",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "CDP (cdp_read.py)"
+    },
+    {
+      "source": "vsmysle.spb.ru/afisha/?w=all",
+      "organizer": "Сообщество «В смысле»",
+      "problem": "список большой (225 ссылок), описания массово не открывались",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "vsmysle_full_report.py / точечное открытие после фильтра"
+    },
+    {
+      "source": "pryamaya.ru/?formats[]=85",
+      "organizer": "Прямая речь",
+      "problem": "фильтрованный URL вернул только 5 ссылок (слайдер), не полный список",
+      "tried": [
+        "fetch_url_text.py --links"
+      ],
+      "next": "открыть /afisha и пагинацию"
+    },
+    {
+      "source": "sdnt-project.herzen.spb.ru/openlectures/",
+      "organizer": "РГПУ (СДНТ)",
+      "problem": "видимые лекции прошлые (ноябрь 2026)",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "повторить позже"
+    },
+    {
+      "source": "nekrasovka.ru/afisha",
+      "organizer": "Некрасовка",
+      "problem": "JS/динамика, список не извлечён",
+      "tried": [
+        "sweep_ordinary_sites.py"
+      ],
+      "next": "CDP или tools/collect_nekrasovka.py"
+    },
+    {
+      "source": "elementy.ru/events (scrape.py)",
+      "organizer": "Элементы (сверка)",
+      "problem": "scrape.py зависал >120с",
+      "tried": [
+        "python -X utf8 scrape.py (1 попытка, таймаут 120с, убит)"
+      ],
+      "next": "повторить позже; данные не затирались (guard)"
+    }
+  ]
+}

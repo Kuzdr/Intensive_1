@@ -1179,7 +1179,7 @@
       "status": "ok",
       "http_code": 200,
       "final_url": "https://spbu.ru/news-events/calendar",
-      "bytes": 92078,
+      "bytes": 92076,
       "snapshot": "data/raw/sites/2026-12-11/spbu-ru.html",
       "page_title": "Календарь событий | Санкт-Петербургский государственный университет",
       "candidates": [
@@ -2123,7 +2123,7 @@
       "status": "ok",
       "http_code": 200,
       "final_url": "https://libfl.ru/ru/events#%7B%2522category%2522%3A%25225babc53c8c832a800e0a2889%2522%7D",
-      "bytes": 50627,
+      "bytes": 50626,
       "snapshot": "data/raw/sites/2026-12-11/libfl-ru.html",
       "page_title": "Мероприятия Библиотеки иностранной литературы",
       "candidates": [
