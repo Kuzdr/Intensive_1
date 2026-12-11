@@ -131,12 +131,17 @@
 
 - Источники: сайт организатора `https://lectory2.ru/` (Vue-SPA, данные видны
   только через API). Афиша — `POST https://lectory2.ru/api/get/list/`
-  (`{"module":"lecture","page":1,"side":"..."}`), одна лекция —
-  `POST https://lectory2.ru/api/get/get/` (`{"module":"lecture","id":<id>}`
-  или `{"alias":"<alias>"}`); календарь `https://lectory2.ru/calendar.ics`
-  (оттуда точное время начала и окончания — `DTSTART`/`DTEND`; помни, что
-  `date1` без `duration` даёт только начало). Ссылка на лекцию в афише —
-  `https://lectory2.ru/#lecture_<id>`.
+  с JSON `{"module":"lectures","page":1,"limit":50}` (модуль **`lectures`**, мн. число;
+  проверено 11.12.2026: `lecture` даёт «Неизвестный модуль»). Ответ: `body.rows[]`
+  (id, name, alias, date1, duration, price, places[], speakers[], tags[], types[],
+  desc HTML, status) и `body.total`. Будущие события обычно на первой странице, но
+  порядок не строго хронологический — пройти несколько страниц и отфильтровать
+  `date1 >= сегодня`. Детальная выборка отдельно не нужна: в `rows[]` уже есть
+  полный `desc` и `speakers[]` (попытки `get/get` с `module=lecture/lectures`
+  возвращали `msg`; если понадобится — проверять актуальный endpoint по DevTools).
+  Календарь/окончание: `calendar.ics`/`/api/get/ics/` с пробованными параметрами
+  возвращали «Модуль не найден» (11.12.2026) — если DTEND не получен, время
+  окончания не ставить. Ссылка на лекцию — `https://lectory2.ru/#lecture_<id>`.
 - Подзаголовок: `Лекторий «Живой город»` (так в селекте `prjid`
   «Элементов», id 285).
 - ID прототипа: `ZG-<id лекции на сайте>` (напр. `ZG-1003`).
