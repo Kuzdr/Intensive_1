@@ -318,39 +318,71 @@ def titles_match(a, b):
     return len(short) >= 15 and short in long_
 
 
+def compare_with_event(p, e):
+    """Сравнивает прототип с событием «Элементов»: совпавшие и расходящиеся признаки.
+
+    Возвращает (hits, mismatches), где mismatches — список строк-описаний
+    расхождений по признакам название/автор/ссылка на источник.
+    """
+    hits, mismatches = [], []
+    pt = (p.get('title') or '').strip()
+    et = (e.get('title') or '').strip()
+    if titles_match(pt, et):
+        hits.append('название')
+    else:
+        mismatches.append('название: прототип «%s» ≠ «Элементы» «%s»' % (pt, et))
+
+    ppeople = person_keys(p.get('lecturer'))
+    epeople = person_keys(e.get('lecturer'))
+    if ppeople and epeople and (ppeople & epeople):
+        hits.append('автор')
+    else:
+        pl = (p.get('lecturer') or '').strip()
+        el = (e.get('lecturer') or '').strip()
+        if pl or el:
+            mismatches.append('автор: прототип «%s» ≠ «Элементы» «%s»' % (pl, el))
+        else:
+            mismatches.append('автор: не указан в прототипе и/или на «Элементах»')
+
+    psrc = [u for u in (norm_url(x) for x in
+                        (p.get('sources') or ([p.get('url')] if p.get('url') else []))) if u]
+    raw = ('%s %s' % ((e.get('detail_html') or ''), (e.get('url') or ''))).replace('\\', '/').lower()
+    loose_urls = source_urls(raw)
+    found_src = False
+    for u in psrc:
+        # ищем точную ссылку с границей (не префикс!) и её «мягкую» форму
+        # без знаков (festivalnauki ru program x) — HTML полон ссылок
+        if url_in_text(u, raw) or norm(u) in loose_urls:
+            found_src = True
+            break
+    if found_src:
+        hits.append('ссылка на источник')
+    else:
+        src_show = (p.get('url') or (p.get('sources') or [''])[0] or '').strip()
+        if src_show:
+            mismatches.append('ссылка на источник: в карточке «Элементов» не найдена ссылка прототипа (%s)' % src_show)
+        else:
+            mismatches.append('ссылка на источник: у прототипа нет ссылки источника')
+    return hits, mismatches
+
+
 def find_duplicate(p, evs):
     """Ищет то же самое событие среди событий «Элементов».
 
     Совпадение = та же дата + хотя бы ДВА признака из трёх: название, автор,
-    ссылка на источник. Возвращает (список совпавших признаков, событие)
-    или (None, None).
+    ссылка на источник. Возвращает (список совпавших признаков, событие,
+    список расхождений) или (None, None, []).
     """
     pdate = (p.get('date_iso') or '')[:10]
     if not pdate:
-        return None, None
-    ppeople = person_keys(p.get('lecturer'))
-    psrc = [u for u in (norm_url(x) for x in
-                        (p.get('sources') or ([p.get('url')] if p.get('url') else []))) if u]
+        return None, None, []
     for e in evs:
         if (e.get('date_iso') or '')[:10] != pdate:
             continue
-        hits = []
-        if titles_match(p.get('title'), e.get('title')):
-            hits.append('название')
-        epeople = person_keys(e.get('lecturer'))
-        if ppeople and epeople and (ppeople & epeople):
-            hits.append('автор')
-        raw = ('%s %s' % ((e.get('detail_html') or ''), (e.get('url') or ''))).replace('\\', '/').lower()
-        loose_urls = source_urls(raw)
-        for u in psrc:
-            # ищем точную ссылку с границей (не префикс!) и её «мягкую» форму
-            # без знаков (festivalnauki ru program x) — HTML полон ссылок
-            if url_in_text(u, raw) or norm(u) in loose_urls:
-                hits.append('ссылка на источник')
-                break
+        hits, mismatches = compare_with_event(p, e)
         if len(hits) >= 2:
-            return hits, e
-    return None, None
+            return hits, e, mismatches
+    return None, None, []
 
 
 def norm_url(u):

@@ -313,18 +313,24 @@ def load_prototypes():
             notes.append('%s — событие уже прошло, перенесён в архив' % pid)
             continue
         st = PL.state_of(state, pid)
-        hits, dup = PL.find_duplicate(p, evs)
+        hits, dup, mismatches = PL.find_duplicate(p, evs)
         st['dup'] = bool(hits)
         st['dup_of'] = dup['id'] if dup else ''
         st['dup_hits'] = hits or []
         st['dup_url'] = dup['url'] if dup else ''
+        st['dup_mismatches'] = mismatches or []
         it = proto_item(p, st)
         if hits:
             PROTO_SUMMARY['dup'] += 1
             print('  ПРОТОТИП %s — скрыт: такая же лекция уже стоит на «Элементах» '
                   '(ID %s: %s)' % (pid, dup['id'], ', '.join(hits)))
-            notes.append('%s — дубль на «Элементах» (ID %s: %s), скрыт автоматически'
-                         % (pid, dup['id'], ', '.join(hits)))
+            msg = ('%s — дубль на «Элементах» (ID %s: %s), скрыт автоматически'
+                   % (pid, dup['id'], ', '.join(hits)))
+            if mismatches:
+                msg += ' | **РАСХОЖДЕНИЯ: %s**' % '; '.join(mismatches)
+                print('  **РАСХОЖДЕНИЯ** %s ↔ Элементы %s: %s'
+                      % (pid, dup['id'], '; '.join(mismatches)))
+            notes.append(msg)
         if st['hidden']:
             PROTO_SUMMARY['hidden_user'] += 1
             if not hits:
@@ -2228,6 +2234,12 @@ def build_toolbar_js():
       });
     } else {
       lines.push('Изменено с прошлого обновления: нет — все прототипы те же, что уехали на GitHub');
+    }
+    var mw = p.mismatch_warnings || [];
+    if (mw.length) {
+      lines.push('');
+      lines.push('**РАСХОЖДЕНИЯ ПРОТОТИП ↔ «ЭЛЕМЕНТЫ» (проверить):**');
+      mw.forEach(function (w) { lines.push('  **' + w + '**'); });
     }
     if (p.state_ok === false) {
       lines.push('ВНИМАНИЕ: ' + p.state_msg);

@@ -319,13 +319,15 @@ def proto_pass(evs=None, p0=62, p1=68, live=True):
                 status = 'перенесён в архив (лекция уже прошла)'
                 archived.append(pid)
             else:
-                hits, dup = protolib.find_duplicate(p, evs)
+                hits, dup, mismatches = protolib.find_duplicate(p, evs)
                 own = protolib.state_of(st, pid)['hidden']
                 if own:
                     hid_user.append(pid)
                 if hits:
                     status = ('скрыт: такая же лекция уже стоит на «Элементах»'
                               ' (ID %s: %s)' % (dup['id'], ', '.join(hits)))
+                    if mismatches:
+                        status += ' | **РАСХОЖДЕНИЯ С «ЭЛЕМЕНТАМИ»: %s**' % '; '.join(mismatches)
                     hid_dup.append(pid)
                 elif own:
                     status = 'скрыт вами'
@@ -341,10 +343,19 @@ def proto_pass(evs=None, p0=62, p1=68, live=True):
             _time.sleep(0.12)          # чтобы проход был виден глазами
 
     hidden_total = len(set(hid_user) | set(hid_dup))
+    mismatch_warnings = []
+    for it in items:
+        stxt = it.get('status') or ''
+        if 'РАСХОЖДЕНИЯ' in stxt:
+            mismatch_warnings.append(it['id'] + ': ' + stxt.split(' | ', 1)[-1])
     print('ПРОТОТИПЫ: всего %d, изменено с прошлого обновления: %d; показано %d, '
           'скрыто %d (вами %d, дублей «Элементов» %d), в архиве %d'
           % (len(ids), len(changed), len(shown), hidden_total, len(set(hid_user)),
              len(set(hid_dup)), len(archived)))
+    if mismatch_warnings:
+        print('**РАСХОЖДЕНИЯ прототип/«Элементы» (проверить):**')
+        for w in mismatch_warnings:
+            print('  **' + w + '**')
     if not health_ok:
         print('ВНИМАНИЕ: ' + health_msg)
     chset = set(changed)
@@ -356,6 +367,7 @@ def proto_pass(evs=None, p0=62, p1=68, live=True):
         # в панель идёт только то, что изменилось: полный список прототипов
         # пользователю при обновлении не нужен (консольный проход остаётся)
         'items_changed': [it for it in items if it['id'] in chset],
+        'mismatch_warnings': mismatch_warnings,
         'state_ok': health_ok, 'state_msg': health_msg,
     }
 

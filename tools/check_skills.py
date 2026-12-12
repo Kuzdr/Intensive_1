@@ -1806,7 +1806,8 @@ def check_source_url_boundary() -> list:
          False, "другая дата — не дубль"),
     ]
     for ev, want, label in cases:
-        hits, _ = PL.find_duplicate(proto, [ev])
+        res = PL.find_duplicate(proto, [ev])
+        hits = res[0]
         got = bool(hits)
         if got != want:
             problems.append("дедупликация: %s — дубль=%s, ожидалось %s (%s)"
