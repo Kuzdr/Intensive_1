@@ -3745,6 +3745,19 @@
           "lectory": "nekrasovka",
           "source": "full_sweep_2026-11-28",
           "last_seen": "2026-11-28"
+        },
+        {
+          "key": "NK-9269",
+          "source_status": "candidate",
+          "first_seen": "2026-12-12",
+          "last_seen": "2026-12-12",
+          "status": "rejected",
+          "review": "hide",
+          "note": "Решение пользователя 12.12.2026: не нужна (женский дискуссионный клуб, не научпоп-лекция)",
+          "title": "Встреча женского дискуссионного клуба «Между нами»",
+          "date": "2026-12-14",
+          "url": "https://nekrasovka.ru/afisha/14-12-2026/9269",
+          "lectory": "nekrasovka"
         }
       ]
     },
