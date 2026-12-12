@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12 15:10:01",
+  "date": "2026-12-12 18:42:29",
   "protos": {
     "CM-20261218-science-slam": "prototype.json:8967:d816510ccf49|_state.json:-",
     "DWM-uchitelskij-klub": "prototype.json:13954:6a4c6e512e73|_state.json:-",
@@ -85,9 +85,11 @@
     "TP-4344392": "prototype.json:11263:8ae45d419a6a|_state.json:-",
     "TP-4349429": "prototype.json:12252:0f96efd8f0b7|_state.json:-",
     "TP-4350710": "prototype.json:11647:b21c264b70eb|_state.json:-",
-    "TP-4353595": "prototype.json:9477:223d12462334|_state.json:-",
+    "TP-4353595": "prototype.json:9636:02a054187a49|_state.json:-",
     "TP-4354632": "prototype.json:12413:851f0f56afb5|_state.json:-",
     "TP-4355184": "prototype.json:8569:3791eea8ea50|_state.json:-",
+    "TP-4356255": "prototype.json:12096:72473e73db4e|_state.json:-",
+    "TP-4356281": "prototype.json:11569:2acac6ad2131|_state.json:-",
     "VD-4351": "prototype.json:8838:112a45470b36|_state.json:-",
     "VS-261212-antropologiya": "prototype.json:16133:0f4b561e0799|_state.json:-",
     "VS-261213-vodovozov-lovushki-mozga": "prototype.json:14990:329f5dc93eea|_state.json:-",
