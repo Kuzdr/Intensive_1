@@ -1457,6 +1457,35 @@ _DASH_PARA_RE = re.compile(
     r'<p(?:\s[^>]*)?>\s*(?:&nbsp;|\u00A0)?\s*[—–−-](?:\s|&nbsp;|\u00A0)', re.S)
 
 
+def p_extra_html_shape(proto: dict, sel=None) -> list:
+    """extra_html должен быть списком абзацев, а не строкой.
+
+    Ошибка 12.12.2026: extra_html был сохранён строкой; сборщик/рендер
+    итерировал строку посимвольно и превратил «Доп. информацию» в сотни
+    абзацев. Порог >15 абзацев после описания/зоны «Об авторе» — тревога
+    (правило пользователя 12.12.2026).
+    """
+    if sel is not None and not sel_block(sel, "extra"):
+        return []
+    extra = proto.get("extra_html")
+    out = []
+    if isinstance(extra, str):
+        out.append(("ERROR", "extra_html — строка, а не список абзацев; это ломает рендер (побуквенное разбиение). Храните список строк по абзацам/блокам."))
+        parts = [x for x in re.split(r"\n\s*\n", extra.strip()) if x.strip()]
+        if len(parts) > 15:
+            out.append(("ERROR", "extra_html: %d абзацев после описания — подозрительно много (>15), проверьте структуру" % len(parts)))
+        return out
+    if extra is None:
+        return []
+    if not isinstance(extra, list):
+        out.append(("ERROR", "extra_html должен быть списком строк, получен %s" % type(extra).__name__))
+        return out
+    n = len([x for x in extra if isinstance(x, str) and x.strip()])
+    if n > 15:
+        out.append(("ERROR", "extra_html: %d абзацев/блоков (>15) — подозрительно много, вероятно разбивка побуквенно/построчно. Проверьте структуру." % n))
+    return out
+
+
 def p_dash_list_paragraphs(proto: dict, sel=None) -> list:
     """Пункты перечисления, оставшиеся как `<p>— …</p>` вместо `<ul><li>`.
 
@@ -2337,6 +2366,9 @@ def main() -> None:
                 ))
         # Ссылки-источники об этом событии — одним абзацем (правило 12.11.2026)
         if sel is None or sel_block(sel, "extra"):
+            for kind, msg in p_extra_html_shape(proto, sel):
+                hard.append(("32", msg, "extra_html", "extra_html", display))
+
             for a, b in p_split_info_paras(proto):
                 msg = ("ссылки «Информация о лекции …» даны в двух абзацах "
                        "«Доп. информации» — объедините в один "
