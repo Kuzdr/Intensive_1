@@ -8,7 +8,7 @@
 
 Модуль используют build.py (сборка сайта) и serve.py (правка с сайта).
 """
-import os, io, re, json, shutil, datetime
+import os, io, re, json, shutil, datetime, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PROTO_DIR = os.path.join(ROOT, 'data', 'prototypes')
@@ -93,7 +93,7 @@ def fields(p):
 
 def norm(s):
     """Нормализация строки для сравнения: без регистра, ё=е, без знаков."""
-    s = (s or '').lower().replace('ё', 'е')
+    s = html.unescape(s or '').lower().replace('ё', 'е')
     s = re.sub(r'[^0-9a-zа-я]+', ' ', s)
     return re.sub(r'\s+', ' ', s).strip()
 
