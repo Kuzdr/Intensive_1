@@ -157,6 +157,26 @@ description: "Мониторинг источников из data/sources_list.m
   6. Окончание: `calendar.ics`/`/api/get/ics/` с пробованными параметрами вернул «Модуль не найден» (11.12.2026); если DTEND не получен, время окончания не ставить.
   7. Оформление прототипа — строго по карточке `.opencode/skills/event-description/reference/lectories.md` («Живой город»): Тверь без площадки, адрес/абзац лектория дословно из образца 450580, карты нет, ссылка покупки = URL лекции `https://lectory2.ru/#lecture_<id>`.
 
+- **Medio Modo (mediomodo.ru) — рабочий способ (проверено 12.12.2026).** Сайт на Tilda; CDP не нужен.
+  1. Каталог: `python -X utf8 tools/mm_parse.py --catalog --limit 0 --report` (или через Tilda Store API `https://store.tildaapi.com/api/getproductslist/?storepartuid=426312392462&recid=665365158&...`) — получает список карточек/slug.
+  2. Детали новых событий: `python -X utf8 tools/mm_parse.py --slugs-file <file>` или `--slugs <slug...>`; кэш HTML в `data/raw/mediomodo/<slug>.html`, результат `data/raw/mediomodo/events.json`.
+  3. В событиях есть title/date/city/place/price/age/desc/lectors/ticket/map. Сравнивать slug с существующими прототипами `MM-*` в `data/prototypes/` и с `check_known_lecture.py`.
+  4. Для прототипов использовать `tools/mm_prototype.py` + `data/raw/mm_proto_data.py` (см. сам скрипт).
+  5. Нюанс: из каталога может прийти slug с BOM (`\ufeff...`) — при ошибке скачивания проверить символы в slug.
+
+- **«Прямая речь» (pryamaya.ru) — рабочий способ (проверено 12.12.2026).**
+  1. Листинг афиши JS-рендерится, поэтому список событий брать через CDP: `python -X utf8 tools/cdp_read.py pryamaya_p1 "https://www.pryamaya.ru/?page=1&dateFrom=&dateTo=&formats%5B%5D=85" --wait 8` (сохранит HTML в `data/raw/cdp/`). Извлечь slug-ссылки вида `/..._DD_MM_YYYY`.
+  2. Детали события можно брать обычным HTTP (без CDP): `requests.get('https://www.pryamaya.ru/<slug>')` — в HTML есть `og:title/og:description`, JSON-LD `BroadcastEvent` (`startDate/endDate/name/url`) и внутренний `lectureDetails` (`title,subtitle,beginDate,beginTime,ticketPrice,ticketPriceHigh,translationPrice,ageBadge,address,eventPlace,blurb,...`). Это быстрее CDP.
+  3. Листать страницы `?page=2...` через CDP; останавливать, когда нет новых событий/всё прошло.
+  4. Дедуп: `check_known_lecture.py` + сверка с `data/sweep/known_events.json` (у «Прямой речи» есть записи `PR-<lectureId>`).
+
+- **ВСмысле (vsmysle.spb.ru) — рабочий способ (проверено 12.12.2026).**
+  1. Афиша (полная): `https://vsmysle.spb.ru/afisha/?w=all` — обычный HTML, скачивается `requests/webfetch` без CDP. На странице ~113 карточек-ссылок `/afisha/<slug>/`.
+  2. Извлечь все `href="/afisha/<slug>/"` (без `?w=/?m=/?d=/?f=`). Быстрый дедуп по URL против `data/events.json`, `data/prototypes/*/prototype.json`, `data/sweep/known_events.json`.
+  3. Детали события: открывать страницу события и брать JSON-LD (`Event`/`Product`) — это использует `tools/collect_vsmysle.py` (вытаскивает title/description/startDate/endDate/location/offers). Для старых `/community/afisha/<slug>` есть `tools/scrape_vsmysle.py`.
+  4. Timepad-лента «ВСмысле» (`soobshchestvo-vsmysle.timepad.ru`) — отдельно и **только через Edge+CDP**; онлайн-трансляции приклеивать к очным событиям, не делать отдельным кандидатом (правила `vsmysle_full_report.py`/AGENTS).
+  5. Формат-фильтр по правилам проекта: практикумы/тренинги/мастер-классы/экскурсии/квартирники/игры/книжные клубы и т.п. — не лекции (кроме явно научно-популярных допустимых форматов).
+
 **Полный обход всех источников (28.11.2026)** — готовые сценарии для повторного запуска, все сохранены в `tools/`:
 
 1. `python -X utf8 tools\sweep_timepad_all.py` — CDP-обход **всех** Timepad-лент из `data/sources_list.md`, кроме двух лент «Архэ», плюс лента Института океанологии из `data/sweep/lectories.json`. Снимки — `data/raw/cdp/sweep_2026-11-28_cards.json` (имя содержит дату обхода).
