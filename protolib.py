@@ -334,15 +334,15 @@ def compare_with_event(p, e):
 
     ppeople = person_keys(p.get('lecturer'))
     epeople = person_keys(e.get('lecturer'))
+    pl = (p.get('lecturer') or '').strip()
+    el = (e.get('lecturer') or '').strip()
     if ppeople and epeople and (ppeople & epeople):
         hits.append('автор')
+    elif not pl and not el:
+        # Автора нет ни в прототипе, ни на «Элементах» — это не расхождение.
+        pass
     else:
-        pl = (p.get('lecturer') or '').strip()
-        el = (e.get('lecturer') or '').strip()
-        if pl or el:
-            mismatches.append('автор: прототип «%s» ≠ «Элементы» «%s»' % (pl, el))
-        else:
-            mismatches.append('автор: не указан в прототипе и/или на «Элементах»')
+        mismatches.append('автор: прототип «%s» ≠ «Элементы» «%s»' % (pl, el))
 
     psrc = [u for u in (norm_url(x) for x in
                         (p.get('sources') or ([p.get('url')] if p.get('url') else []))) if u]

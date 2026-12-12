@@ -2198,6 +2198,12 @@ def build_toolbar_js():
       lines.push('');
       lines = lines.concat(more);
     }
+    var mw = r.mismatch_warnings || [];
+    if (mw.length) {
+      lines.push('');
+      lines.push('**РАСХОЖДЕНИЯ прототип ↔ новые события «Элементов» (проверить):**');
+      mw.forEach(function (w) { lines.push('  **' + w + '**'); });
+    }
     var moved = r.order_changed || [];
     if (moved.length) {
       lines.push('');

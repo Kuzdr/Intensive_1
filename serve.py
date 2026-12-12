@@ -473,17 +473,10 @@ def run_pipeline():
         # прототипы не «восстановились» (см. guard_hidden).
         hidden_before = hidden_snapshot()
 
-        # --- ШАГ 1. ПРОТОТИПЫ (с самого начала обновления) ----------------
-        proto_report = proto_pass(load_events(), 2, 14)
-        state['proto_report'] = proto_report
-        set_counts(pr=proto_report)
-        save_report_stats(load_report(), proto_report)
-        state['percent'] = 15
-        state['message'] = line + ' — прототипы проверены, переходим к событиям'
-
-        # --- ШАГ 2. СОБЫТИЯ «ЭЛЕМЕНТЫ» ------------------------------------
+        # --- ШАГ 1. СОБЫТИЯ «ЭЛЕМЕНТЫ» (сначала загружаем, потом сравниваем) -
         state['stage'] = 'scrape'
-        if run_step('scrape', [PY, os.path.join('scrape.py')], 16, 70,
+        state['message'] = line + ' — загружаем события с «Элементов»'
+        if run_step('scrape', [PY, os.path.join('scrape.py')], 2, 56,
                     limit=SCRAPE_LIMIT) != 0:
             state['stage'] = 'error'
             state['message'] = 'Ошибка при сборе данных'
@@ -497,8 +490,48 @@ def run_pipeline():
                           ev={'added': len((report or {}).get('added', [])),
                               'changed': len((report or {}).get('changed', [])),
                               'removed': len((report or {}).get('removed', []))})
+        state['percent'] = 57
+        state['message'] = line + ' — события собраны, проверяем прототипы'
+
+        # Предупреждения по НОВЫМ событиям «Элементов»: сравниваем с прототипами
+        # уже после загрузки (иначе новых пополнений не видно).
+        added_warnings = []
+        try:
+            fresh_evs = load_events()
+            protos = []
+            for pid in protolib.list_ids():
+                try:
+                    protos.append(protolib.load(pid))
+                except Exception:
+                    pass
+            added_by_id = {str(a.get('id')): a for a in (report or {}).get('added', [])}
+            for e in fresh_evs:
+                if str(e.get('id')) not in added_by_id:
+                    continue
+                for p in protos:
+                    if (p.get('date_iso') or '')[:10] != (e.get('date_iso') or '')[:10]:
+                        continue
+                    hits, mismatches = protolib.compare_with_event(p, e)
+                    if len(hits) >= 2 and mismatches:
+                        w = ('**РАСХОЖДЕНИЕ прототип %s ↔ новое «Элементы» %s (%s): %s**'
+                             % (p.get('id'), e.get('id'), e.get('title') or '', '; '.join(mismatches)))
+                        added_warnings.append(w)
+                        print(w)
+        except Exception as ex:
+            print('Предупреждения по новым событиям не собраны: %s' % ex)
+        if added_warnings:
+            report = dict(report or {})
+            report['mismatch_warnings'] = added_warnings
+            state['report'] = report
+            save_report_stats(report, state.get('proto_report'))
+
+        # --- ШАГ 2. ПРОТОТИПЫ (после загрузки событий) ---------------------
+        proto_report = proto_pass(load_events(), 58, 70)
+        state['proto_report'] = proto_report
+        set_counts(pr=proto_report)
+        save_report_stats(report, proto_report)
         state['percent'] = 71
-        state['message'] = line + ' — события собраны, собираем сайт'
+        state['message'] = line + ' — прототипы проверены, собираем сайт'
 
         # Изменилось ли что-то вообще: события ИЛИ прототипы (или есть
         # незакоммиченные правки других файлов).
