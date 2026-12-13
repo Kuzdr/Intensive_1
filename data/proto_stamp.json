@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12 18:42:29",
+  "date": "2026-12-13 16:51:11",
   "protos": {
     "CM-20261218-science-slam": "prototype.json:8967:d816510ccf49|_state.json:-",
     "DWM-uchitelskij-klub": "prototype.json:13954:6a4c6e512e73|_state.json:-",
@@ -8,8 +8,6 @@
     "KAP-himiya-novogo-goda": "prototype.json:11865:655e6fc06e7d|_state.json:-",
     "KAP-nauchnoe-shou-nikolya-2026": "prototype.json:10158:866241d90fea|_state.json:-",
     "KAP-vifleemskaya-zvezda-2026": "prototype.json:14539:e8ee9f67e592|_state.json:-",
-    "MM-261212-dubynin-msk": "prototype.json:13001:80954ff3ac3a|_state.json:-",
-    "MM-261212-osadchiy-medvedeva-msk": "prototype.json:17842:4c695f2186eb|_state.json:-",
     "MM-261213-sazhina-msk": "prototype.json:10543:3d898a85cb21|_state.json:-",
     "MM-261213-ss-spb": "prototype.json:18394:177b5e8754fb|_state.json:-",
     "MM-261213-tretyakov-spb": "prototype.json:11615:6683e98ca23d|_state.json:-",
@@ -67,12 +65,10 @@
     "TP-4324715": "prototype.json:22257:2fe77362abd3|_state.json:-",
     "TP-4326856": "prototype.json:10053:39b46235ac0f|_state.json:-",
     "TP-4328961": "prototype.json:9704:ebacc49556f4|_state.json:-",
-    "TP-4330559": "prototype.json:16137:de7f0f379494|_state.json:-",
     "TP-4330590": "prototype.json:16562:8a6823c1230c|_state.json:-",
     "TP-4331664": "prototype.json:9069:1671d382900d|_state.json:-",
     "TP-4335544": "prototype.json:9746:2c4e848265d9|_state.json:-",
     "TP-4339030": "prototype.json:10891:89f49de7d653|_state.json:-",
-    "TP-4339096": "prototype.json:13475:f637a35fa65f|_state.json:-",
     "TP-4339451": "prototype.json:8626:8f2c534ec6fd|_state.json:-",
     "TP-4340469": "prototype.json:10358:7ea1845d2740|_state.json:-",
     "TP-4340476": "prototype.json:9564:bccc5bf8a661|_state.json:-",
@@ -86,12 +82,13 @@
     "TP-4349429": "prototype.json:12252:0f96efd8f0b7|_state.json:-",
     "TP-4350710": "prototype.json:11647:b21c264b70eb|_state.json:-",
     "TP-4353595": "prototype.json:9636:02a054187a49|_state.json:-",
+    "TP-4353791": "prototype.json:10623:832c9a3ef02e|_state.json:-",
+    "TP-4354574": "prototype.json:11186:9f37284c5ffe|_state.json:-",
     "TP-4354632": "prototype.json:12413:851f0f56afb5|_state.json:-",
     "TP-4355184": "prototype.json:8569:3791eea8ea50|_state.json:-",
     "TP-4356255": "prototype.json:12096:72473e73db4e|_state.json:-",
     "TP-4356281": "prototype.json:11569:2acac6ad2131|_state.json:-",
     "VD-4351": "prototype.json:8838:112a45470b36|_state.json:-",
-    "VS-261212-antropologiya": "prototype.json:16133:0f4b561e0799|_state.json:-",
     "VS-261213-vodovozov-lovushki-mozga": "prototype.json:14990:329f5dc93eea|_state.json:-",
     "VS-261217-orudiya": "prototype.json:13044:18cb224a9c65|_state.json:-",
     "VS-261225-vedernikov-rozhdestvo": "prototype.json:12649:af76480e3703|_state.json:-",
@@ -100,7 +97,6 @@
     "VS-270128-istoriya-imyon": "prototype.json:11443:ea7a4e4a6acb|_state.json:-",
     "ZG-1018": "prototype.json:13359:a7df64a28b0a|_state.json:-",
     "ZG-1022": "prototype.json:15670:0a3c1c556707|_state.json:-",
-    "ZG-1025": "prototype.json:13899:d236c713b76a|_state.json:-",
-    "ZIL-4289705-mariya-kuri": "prototype.json:14657:a66538b9589b|_state.json:-"
+    "ZG-1025": "prototype.json:13899:d236c713b76a|_state.json:-"
   }
 }
