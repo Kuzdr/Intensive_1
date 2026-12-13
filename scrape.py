@@ -869,14 +869,14 @@ def reload_ids(ids):
         if f is None or not f.get('detail_html'):
             continue
         keys = describe_change(o, f)
-        if not keys:
-            progress(85, 'Без изменений: %s' % (o.get('title') or '')[:40])
-            continue
+        # Принудительная перезагрузка: всегда берём свежие данные с «Элементов»,
+        # даже если сравнение не нашло отличий.
         f['updated'] = True
         f['updated_at'] = today
         by_id[eid] = f
-        changed.append({'id': eid, 'title': f.get('title'), 'fields': keys})
-        progress(85, 'Обновлено: %s' % (f.get('title') or '')[:40])
+        changed.append({'id': eid, 'title': f.get('title') or o.get('title'),
+                        'fields': keys or ['перезагружено']})
+        progress(85, 'Перезагружено: %s' % ((f.get('title') or o.get('title') or '')[:40]))
 
     new_events = [by_id[e['id']] for e in old if e['id'] in by_id]
     # список афиши здесь не перечитываем, поэтому ord остаётся прежним —
