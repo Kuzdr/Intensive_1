@@ -325,12 +325,13 @@ def compare_with_event(p, e):
     расхождений по признакам название/автор/ссылка на источник.
     """
     hits, mismatches = [], []
+    eid = str(e.get('id') or '?')
     pt = (p.get('title') or '').strip()
     et = (e.get('title') or '').strip()
     if titles_match(pt, et):
         hits.append('название')
     else:
-        mismatches.append('название: прототип «%s» ≠ «Элементы» «%s»' % (pt, et))
+        mismatches.append('название: прототип «%s» ≠ «Элементы» %s «%s»' % (pt, eid, et))
 
     ppeople = person_keys(p.get('lecturer'))
     epeople = person_keys(e.get('lecturer'))
@@ -342,7 +343,7 @@ def compare_with_event(p, e):
         # Автора нет ни в прототипе, ни на «Элементах» — это не расхождение.
         pass
     else:
-        mismatches.append('автор: прототип «%s» ≠ «Элементы» «%s»' % (pl, el))
+        mismatches.append('автор: прототип «%s» ≠ «Элементы» %s «%s»' % (pl, eid, el))
 
     psrc = [u for u in (norm_url(x) for x in
                         (p.get('sources') or ([p.get('url')] if p.get('url') else []))) if u]
@@ -360,9 +361,9 @@ def compare_with_event(p, e):
     else:
         src_show = (p.get('url') or (p.get('sources') or [''])[0] or '').strip()
         if src_show:
-            mismatches.append('ссылка на источник: в карточке «Элементов» не найдена ссылка прототипа (%s)' % src_show)
+            mismatches.append('ссылка на источник: в карточке «Элементов» %s не найдена ссылка прототипа (%s)' % (eid, src_show))
         else:
-            mismatches.append('ссылка на источник: у прототипа нет ссылки источника')
+            mismatches.append('ссылка на источник: у прототипа нет ссылки источника (сравнение с «Элементы» %s)' % eid)
     return hits, mismatches
 
 

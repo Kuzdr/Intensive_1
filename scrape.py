@@ -750,6 +750,10 @@ def describe_change(old, fresh):
     # для этого сравниваем price_short, а не price_raw.
     if norm_key(old.get('price_short')) != norm_key(fresh.get('price_short')):
         keys.append('price')
+    # описание/ссылки на странице «Элементов» могли поменяться (источник,
+    # регистрация и т.п.) — тогда нужно обновить detail_html, а не держать старый.
+    if norm_key(old.get('detail_html')) != norm_key(fresh.get('detail_html')):
+        keys.append('detail')
     return keys
 
 def progress(pct, msg):
