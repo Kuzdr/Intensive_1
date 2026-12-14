@@ -410,6 +410,7 @@ ORGANIZER_NAMES = {
     'trovant.ru': 'Троицкий вариант живьем',
     'prologevent.timepad.ru': 'Троицкий вариант живьем',
     'otkrytaya-gostinaya.timepad.ru': 'Открытая гостиная Центральной библиотеки им. М. Ю. Лермонтова',
+    'a-nu-ka.timepad.ru': 'А ну-ка!',
 }
 # Эти сайты организатором не считаются: «Элементы» — витрина, а не организатор.
 NOT_ORGANIZER = ('elementy.ru', 'elementy.com')
