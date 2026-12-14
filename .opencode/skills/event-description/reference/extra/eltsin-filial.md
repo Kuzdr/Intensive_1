@@ -24,7 +24,7 @@
 - абзац 3 (ссылки) — с классом `small`, два источника:
   `<p class="small">Информация о&nbsp;лекции <a href="https://yeltsin.ru/affair/<slug>/" target="_blank">на сайте Ельцин Центра</a>.<br>
 
-  Информация о&nbsp;лекции <a href="https://filial-eltsin-tsentra-v-m.timepad.ru/event/<id>/" target="_blank">на TimePad</a>.</p>`
+  Информация о&nbsp;лекции <a href="https://filial-eltsin-tsentra-v-m.timepad.ru/event/<id>/" target="_blank">на Timepad</a>.</p>`
   Основной источник — разрешённый `yeltsin.ru` (домен в `ORGANIZER_NAMES`),
   даже если вторичный источник — Timepad (см. карточку лектория в
   `reference/lectories.md`).

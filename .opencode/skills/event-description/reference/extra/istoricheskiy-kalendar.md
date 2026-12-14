@@ -15,7 +15,7 @@
 
 <p class="small">Информация о&nbsp;лекции <a href="https://www.shpl.ru/about_library/meropriyatiya_2026/index.html" target="_blank">на сайте ГПИБ России</a>.<br>
 
-Информация о&nbsp;лекции <a href="https://istorichka.timepad.ru/event/<ID>/" target="_blank">на TimePad</a>.</p>
+Информация о&nbsp;лекции <a href="https://istorichka.timepad.ru/event/<ID>/" target="_blank">на Timepad</a>.</p>
 ```
 
 Правила:

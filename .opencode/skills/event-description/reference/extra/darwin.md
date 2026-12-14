@@ -30,6 +30,6 @@ URL заканчивается `#register`, как в поле 10):
 
 `<p class="small">Информация о&nbsp;лекции <a href="https://www.darwinmuseum.ru/projects/event/<слаг>/" target="_blank">на сайте музея</a>.<br>`
 
-`Информация о&nbsp;лекции <a href="https://darwinmuseum.timepad.ru/event/<id>/" target="_blank">на TimePad</a>.</p>`
+`Информация о&nbsp;лекции <a href="https://darwinmuseum.timepad.ru/event/<id>/" target="_blank">на Timepad</a>.</p>`
 
 Возраст 12+ — только в поле 12, в «Дополнительную информацию» не выносим.

@@ -44,7 +44,7 @@
 
 `<p class="small">Информация о&nbsp;мероприятии <a href="<страница eusp.org>" target="_blank">на сайте университета</a>.<br>
 
-Информация о&nbsp;мероприятии <a href="https://eusp.timepad.ru/event/<id>/" target="_blank">на TimePad</a>.</p>`
+Информация о&nbsp;мероприятии <a href="https://eusp.timepad.ru/event/<id>/" target="_blank">на Timepad</a>.</p>`
 
 Разделительный комментарий `<!-- @@@ -->` — перед этим блоком (общее правило,
 SKILL.md разд. 5а).

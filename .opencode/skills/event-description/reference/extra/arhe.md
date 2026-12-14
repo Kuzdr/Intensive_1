@@ -27,7 +27,7 @@
   «Элементах» он стоит перед блоком ссылок);
 - абзац 5 — `<p class="small">Информация о&nbsp;лекции <a href="https://arhe.msk.ru/?p=<id-поста-лекции>" target="_blank">на сайте «Архэ»</a>.<br>
 
-   Информация о&nbsp;лекции <a href="https://<timepad аккаунт>.timepad.ru/event/<id>/" target="_blank">на TimePad</a>.</p>`;
+   Информация о&nbsp;лекции <a href="https://<timepad аккаунт>.timepad.ru/event/<id>/" target="_blank">на Timepad</a>.</p>`;
   **Ссылка на «Архэ» — ТОЛЬКО короткая форма `https://arhe.msk.ru/?p=N`**
   (правило пользователя, повторено 05.12.2026): адрес из календаря
   `?post_type=tribe_events&p=N` на сайте не публикуется и отдаёт 404 —
@@ -83,7 +83,7 @@
 - абзац 4 (ссылки) — с классом `small`:
   `<p class="small">Информация о&nbsp;лекции <a href="https://arhe.msk.ru/?p=<id-поста-лекции>" target="_blank">на сайте «Архэ»</a>.<br>
 
-  Информация о&nbsp;лекции <a href="https://<аккаунт>.timepad.ru/event/<id>/" target="_blank">на TimePad</a>.</p>`;
+  Информация о&nbsp;лекции <a href="https://<аккаунт>.timepad.ru/event/<id>/" target="_blank">на Timepad</a>.</p>`;
 - абзац 5 — `<p class="small"><a href="http://arhe.msk.ru/?page_id=369" target="_blank">О&nbsp;Лектории Центра «Архэ»</a>.</p>`.
 
 **ЧИСТО ОНЛАЙН бесплатная лекция «Архэ» — БЕЗ слова «вход»** (правило

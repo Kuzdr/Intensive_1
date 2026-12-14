@@ -20,7 +20,7 @@
 3. СТРОКА «ИНСТРУКЦИЯ КАК ПРОЙТИ…» НЕ НУЖНА: «Инструкция как пройти:
    в Telegram-канале фондов.» удаляем (слово «фондов» там неуместно). Из
    «Доп. информации» о событии остаётся один абзац `<p class="small">`
-   «Информация о … <a …>на TimePad</a>.» (тег 13).
+   «Информация о … <a …>на Timepad</a>.» (тег 13).
 4. КОМПАКТНЫЕ ССЫЛКИ НА СОЦСЕТИ ПРОЕКТОВ — отдельным абзацем
    `<p class="small">`, не склеивать со ссылками-источниками о лекции;
    копируем ДОСЛОВНО с 451032 и регистрируем в `verbatim_fragments`;
@@ -45,7 +45,7 @@
 
 <!-- @@@ -->
 
-<p class="small">Информация о&nbsp;событии <a href="https://fondnauk.timepad.ru/event/<ID>/" target="_blank">на TimePad</a>.</p>
+<p class="small">Информация о&nbsp;событии <a href="https://fondnauk.timepad.ru/event/<ID>/" target="_blank">на Timepad</a>.</p>
 
 <p class="small">«Проекты Станислава Дробышевского» <a href="https://t.me/fondnauk" target=_blank>в&nbsp;Телеграме</a>, <a href="https://vk.com/fondnauk" target=_blank>ВКонтакте</a>, <a href="https://www.youtube.com/@fondnauk" target=_blank>на YouTube</a>.</p>
 ```
