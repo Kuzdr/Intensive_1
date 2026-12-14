@@ -160,6 +160,8 @@ def build(cfg):
                 f("7.4", "Описание автора", author_bio),
                 f("7.5", "Фото из источников", cfg["photo"]),
                 f("7.6", "Файл фотографии", cfg["photo_file"]),
+                f("7.7", "Ссылка на фотографию",
+                  "image://eltevents/" + cfg["photo_file"]),
             ],
             "block_html": author_bio,
             "photo": cfg["photo"],

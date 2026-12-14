@@ -608,6 +608,54 @@ def check_author_photo() -> list:
     return problems
 
 
+def check_author_photo_link() -> list:
+    """Поле 7.7 «Ссылка на фотографию» у нового автора (правило 14.12.2026):
+    `image://eltevents/` + имя файла из 7.6, иначе ошибка тега 33."""
+    cp, problems = _load_cp("_cp_aphotolink")
+    if cp is None:
+        return problems
+
+    def aut(name, f76, f77=None, on_elementy=False):
+        fs = [{"n": "7.6", "name": "Файл фотографии", "value": f76}]
+        if f77 is not None:
+            fs.append({"n": "7.7", "name": "Ссылка на фотографию",
+                       "value": f77})
+        return {"name": name, "on_elementy": on_elementy, "fields": fs}
+
+    cases = [
+        ({"authors": [aut("Дарья Соколова", "sokolova-darya_120.jpg",
+                          "image://eltevents/sokolova-darya_120.jpg")]},
+         False, "правильная ссылка"),
+        ({"authors": [aut("Дарья Соколова", "sokolova-darya_120.jpg")]},
+         True, "у нового автора нет 7.7"),
+        ({"authors": [aut("Дарья Соколова", "sokolova-darya_120.jpg",
+                          "image://eltevents/other_120.jpg")]},
+         True, "ссылка не совпадает с 7.6"),
+        ({"authors": [aut("Дарья Соколова", "", "image://eltevents/x_120.jpg")]},
+         True, "7.7 без файла 7.6"),
+        ({"authors": [{"name": "X", "on_elementy": True, "fields": [
+            {"n": "7.6", "value": ""}]}]},
+         False, "автор с «Элементов» — 7.7 не требуется"),
+        ({"authors": []}, False, "авторов нет"),
+    ]
+    for proto, want_hit, comment in cases:
+        hit = bool(cp.author_photo_link_problems(proto))
+        if hit != want_hit:
+            problems.append("проверка 7.7 для %r дала срабатывание=%s, "
+                            "ожидалось %s (%s)"
+                            % (proto, hit, want_hit, comment))
+    # --fix: недостающее 7.7 добавляется из 7.6
+    proto = {"authors": [aut("Дарья Соколова", "sokolova-darya_120.jpg")]}
+    fixed, n = cp.fix_proto_values(proto)
+    vals = {str(f.get("n")): f.get("value")
+            for f in (fixed.get("authors") or [{}])[0].get("fields") or []}
+    want = "image://eltevents/sokolova-darya_120.jpg"
+    if vals.get("7.7") != want or not n:
+        problems.append("--fix не добавил 7.7: получилось %r (ожидалось %r)"
+                        % (vals.get("7.7"), want))
+    return problems
+
+
 def check_nested_quotes() -> list:
     """Вторые «ёлочки» ВНУТРИ «ёлочек» — ошибка: вложенная цитата — „лапки“.
 
@@ -1930,6 +1978,13 @@ def main() -> None:
 
     mech = check_author_photo()
     print("%s механика: фото автора при on_elementy"
+          % ("OK  " if not mech else "FAIL"))
+    for p in mech:
+        print("     - %s" % p)
+    ok = ok and not mech
+
+    mech = check_author_photo_link()
+    print("%s механика: 7.7 «Ссылка на фотографию» у нового автора"
           % ("OK  " if not mech else "FAIL"))
     for p in mech:
         print("     - %s" % p)

@@ -559,6 +559,8 @@ def authors_for(ev, cfg, authors_db):
                     {"n": "7.5", "name": "Фото из источников", "value": photo or "—"},
                     {"n": "7.6", "name": "Файл фотографии",
                      "value": photo_file_name(name)},
+                    {"n": "7.7", "name": "Ссылка на фотографию",
+                     "value": "image://eltevents/" + photo_file_name(name)},
                 ],
             })
             continue

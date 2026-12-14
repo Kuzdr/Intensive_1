@@ -97,16 +97,17 @@ def build(pid, date_iso, url, gen_name, field5, topics, age,
         PL.field("14", "Аудитория", "Для всех, Для школьников"),
     ]
 
+    fname = (PL.photo_file_name(author)
+             .replace("gushinec", "gushinets")
+             .replace("singkh", "singh"))
     author_fields = [
         PL.field("7.1", "Инвертированное имя",
                  "%s %s" % (author.split()[-1], author.split()[0])),
         PL.field("7.2", "Стандартное имя", author),
         PL.field("7.4", "Описание автора", "<p>%s.</p>" % author_desc),
         PL.field("7.5", "Фото из источников", ""),
-        PL.field("7.6", "Файл фотографии",
-                 PL.photo_file_name(author)
-                 .replace("gushinec", "gushinets")
-                 .replace("singkh", "singh")),
+        PL.field("7.6", "Файл фотографии", fname),
+        PL.field("7.7", "Ссылка на фотографию", "image://eltevents/" + fname),
     ]
 
     # типографика: nbsp/«ё»-инварианты — та же механика, что в --fix.

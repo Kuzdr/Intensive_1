@@ -395,12 +395,14 @@ def lead_field(fields, date_iso, time_start, time_end, city, place, online,
 def author_new_fields(name, block_html, photo):
     """Поля 7.x для НОВОГО автора (нет на «Элементах»)."""
     inv = "%s %s" % (name.split()[-1], name.split()[0])
+    fname = photo_file_name(name)
     return [
         field("7.1", "Инвертированное имя", inv),
         field("7.2", "Стандартное имя", name),
         field("7.4", "Описание автора", block_html),
         field("7.5", "Фото из источников", photo or "—"),
-        field("7.6", "Файл фотографии", photo_file_name(name)),
+        field("7.6", "Файл фотографии", fname),
+        field("7.7", "Ссылка на фотографию", "image://eltevents/" + fname),
     ]
 
 

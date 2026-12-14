@@ -803,6 +803,44 @@ def author_photo_problems(proto) -> list:
     return out
 
 
+def author_photo_link_problems(proto) -> list:
+    """Поле 7.7 «Ссылка на фотографию» у НОВОГО автора (правило 14.12.2026).
+
+    Значение = `image://eltevents/` + имя файла из 7.6 (без изменений).
+    Возвращает [(сообщение, это_ошибка)]: неверная ссылка при заполненном
+    7.7 — ошибка; отсутствие 7.7 у старого прототипа — наводка (старые
+    прототипы не бэкфиллим, но новый прототип генератор создаёт сразу с 7.7).
+    """
+    out = []
+    if not isinstance(proto, dict):
+        return out
+    for a in proto.get("authors") or []:
+        if a.get("on_elementy"):
+            continue
+        fields = {str(f.get("n")): f for f in a.get("fields") or []}
+        fname = str((fields.get("7.6") or {}).get("value") or "").strip()
+        link = str((fields.get("7.7") or {}).get("value") or "").strip()
+        name = a.get("name") or "?"
+        if not fname:
+            if link:
+                out.append((
+                    "у нового автора «%s» заполнено 7.7, но пусто 7.6 "
+                    "«Файл фотографии» — ссылка строится из имени файла"
+                    % name, True))
+            continue
+        want = "image://eltevents/" + fname
+        if not link:
+            out.append((
+                "у нового автора «%s» нет поля 7.7 «Ссылка на фотографию» — "
+                "добавьте `%s` (или запустите с --fix)" % (name, want), False))
+        elif link != want:
+            out.append((
+                "поле 7.7 у автора «%s»: «%s», а должно быть «%s» "
+                "(image://eltevents/ + имя файла из 7.6)"
+                % (name, link, want), True))
+    return out
+
+
 def combined_author_cards(proto) -> list:
     """Одна карточка на нескольких авторов — ошибка (урок TP-4317348, 29.11.2026).
 
@@ -1904,6 +1942,26 @@ def fix_proto_values(proto: dict, sel=None) -> tuple:
                 f["value"] = val
         if "block_html" in a and (want or sel_field(sel, "7.4")):
             a["block_html"] = fix_str(a["block_html"])
+        # Поле 7.7 у нового автора = image://eltevents/ + имя файла из 7.6
+        if (not a.get("on_elementy")
+                and (want or sel_field(sel, "7.7") or sel_field(sel, "7.6"))):
+            fields = a.get("fields") or []
+            by_n = {str(f.get("n")): f for f in fields}
+            f76, f77 = by_n.get("7.6"), by_n.get("7.7")
+            fname = str((f76 or {}).get("value") or "").strip()
+            if fname:
+                wantv = "image://eltevents/" + fname
+                if f77 is None:
+                    newf = {"n": "7.7", "name": "Ссылка на фотографию",
+                            "value": wantv}
+                    if f76 is not None:
+                        fields.insert(fields.index(f76) + 1, newf)
+                    else:
+                        fields.append(newf)
+                    changed += 1
+                elif str(f77.get("value") or "").strip() != wantv:
+                    f77["value"] = wantv
+                    changed += 1
     return p2, changed
 
 
@@ -2391,6 +2449,14 @@ def main() -> None:
                    "каждому автору своя карточка в `authors` со своими "
                    "полями 7.1–7.6 и `block_html`" % (label, names))
             hard.append(("30", msg, names, names, display))
+        # Поле 7.7 «Ссылка на фотографию» у нового автора (14.12.2026)
+        if (sel is None or sel_block(sel, "authors")
+                or sel_field(sel, "7.7") or sel_field(sel, "7.6")):
+            for msg, is_err in author_photo_link_problems(proto):
+                if is_err:
+                    hard.append(("33", msg, "", msg, display))
+                else:
+                    warns.append(("33", msg, "", msg, display))
         # Поле 7.4 «Описание автора» — с заглавной буквы (правило 18.11.2026)
         for msg in author_desc_lowercase(proto, sel):
             hard.append(("7b", msg, "", msg, display))
