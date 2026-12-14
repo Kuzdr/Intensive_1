@@ -374,6 +374,7 @@ ORGANIZER_NAMES = {
     'yeltsin.ru': 'Филиал Ельцин Центра в Москве',
     'your-sector-of-space.timepad.ru': 'Твой сектор космоса',
     'space-school.org': 'Твой сектор космоса',
+    'brajnikbar.ru': 'Бар «Бражник»',
     'lobachevskylab.timepad.ru': 'Парк науки ННГУ «Лобачевский Lab»',
     'polymus.ru': 'Политехнический музей',
     'vdnh.ru': 'ВДНХ',
