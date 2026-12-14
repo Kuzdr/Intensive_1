@@ -1,0 +1,7 @@
+﻿Карточек после гидрации: 0
+DOM до фильтра: data\raw\cdp\vdnh_events_afisha_before_filter.html карточек: 0
+Фильтр: {"status":"form-not-found","log":[{"tag":"hydrated","filters":0,"Lectures":0,"apply":0,"cards":0},"click Все фильтры #1",{"tag":"after-click-1","filters":0,"Lectures":0,"apply":0,"cards":0},"click Все фильтры #2",{"tag":"after-click-2","filters":0,"Lectures":0,"apply":0,"cards":0},"click Все фильтры #3",{"tag":"after-click-3","filters":0,"Lectures":0,"apply":0,"cards":0},"click Все фильтры #4",{"tag":"after-click-4","filters":0,"Lectures":0,"apply":0,"cards":0},"click Все фильтры #5",{"tag":"after-click-5","filters":0,"Lectures":0,"apply":0,"cards":0}]}
+ВНИМАНИЕ: фильтр не подтверждён — проверьте снимок вручную
+После фильтра: data\raw\cdp\vdnh_events_afisha_step0.html карточек: 0
+Шаг 1: кнопка «Показать еще» не найдена — стоп
+Карточки: data\raw\cdp\vdnh_events_afisha_cards.json 0

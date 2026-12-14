@@ -1,0 +1,9 @@
+﻿Карточек после гидрации: 3
+DOM до фильтра: data\raw\cdp\vdnh_events_lektorij_before_filter.html карточек: 3
+Лекторий: фильтр не требуется, собираем все карточки страницы
+После фильтра: data\raw\cdp\vdnh_events_lektorij_step0.html карточек: 3
+Шаг 1: кнопка «Показать еще» не найдена — стоп
+Карточки: data\raw\cdp\vdnh_events_lektorij_cards.json 3
+   |  | ВДНХ Консьерж
+  /events/ekskursionnaya-progulka-na-elektrokare-s-audiogidom |  | Экскурсионная прогулка на электрокаре с аудиогидом
+  /events/4405 |  | Новогодний фестиваль «Ферма Деда Мороза» на Городской ферме
