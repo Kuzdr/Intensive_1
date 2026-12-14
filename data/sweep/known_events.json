@@ -5775,6 +5775,21 @@
       "date": "2027-01-15",
       "time": "19:00",
       "url": "https://yeltsin.ru/affairs/?cid=1&t=lecture"
+    },
+    "4355361": {
+      "key": "TP-4355361",
+      "status": "added",
+      "review": "include",
+      "note": "решение пользователя 14.12.2026: поставить; прототип TP-4355361 (Твой сектор космоса, 16.12.2026)",
+      "lectory": "your-sector-of-space",
+      "source": "manual_2026-12-14",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "title": "Человек за бортом. Внекорабельная деятельность",
+      "date": "2026-12-16",
+      "time": "19:30",
+      "url": "https://your-sector-of-space.timepad.ru/event/4355361/",
+      "prototype_id": "TP-4355361"
     }
   },
   "vsmysle": {
