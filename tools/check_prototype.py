@@ -804,12 +804,12 @@ def author_photo_problems(proto) -> list:
 
 
 def author_photo_link_problems(proto) -> list:
-    """Поле 7.7 «Ссылка на фотографию» у НОВОГО автора (правило 14.12.2026).
+    """Поля фото у НОВОГО автора (нет на «Элементах») — правило 14.12.2026.
 
-    Значение = `image://eltevents/` + имя файла из 7.6 (без изменений).
-    Возвращает [(сообщение, это_ошибка)]: неверная ссылка при заполненном
-    7.7 — ошибка; отсутствие 7.7 у старого прототипа — наводка (старые
-    прототипы не бэкфиллим, но новый прототип генератор создаёт сразу с 7.7).
+    7.6 «Файл фотографии» обязателен всегда (даже если фото в источнике нет):
+    формат `familiya-imya_120.jpg` (латиница, нижний регистр, дефис).
+    7.7 «Ссылка на фотографию» обязателен и равен `image://eltevents/` + 7.6.
+    Возвращает [(сообщение, это_ошибка)].
     """
     out = []
     if not isinstance(proto, dict):
@@ -822,22 +822,25 @@ def author_photo_link_problems(proto) -> list:
         link = str((fields.get("7.7") or {}).get("value") or "").strip()
         name = a.get("name") or "?"
         if not fname:
+            msg = ("у нового автора «%s» нет/пусто поле 7.6 «Файл фотографии» — "
+                   "оно обязательно (формат familiya-imya_120.jpg), даже если фото нет" % name)
             if link:
-                out.append((
-                    "у нового автора «%s» заполнено 7.7, но пусто 7.6 "
-                    "«Файл фотографии» — ссылка строится из имени файла"
-                    % name, True))
+                msg += "; 7.7 заполнено, но ссылка строится из 7.6"
+            out.append((msg, True))
             continue
+        if fname.startswith("http://") or fname.startswith("https://"):
+            out.append(("поле 7.6 у нового автора «%s» содержит URL, а должно быть имя файла "
+                        "формата familiya-imya_120.jpg (не ссылка)" % name, True))
+        elif not re.match(r"^[a-z0-9][a-z0-9._-]*_120\.(jpg|jpeg|png)$", fname):
+            out.append(("поле 7.6 у нового автора «%s»: «%s» — ожидается формат "
+                        "familiya-imya_120.jpg (латиница, нижний регистр, дефис)" % (name, fname), True))
         want = "image://eltevents/" + fname
         if not link:
-            out.append((
-                "у нового автора «%s» нет поля 7.7 «Ссылка на фотографию» — "
-                "добавьте `%s` (или запустите с --fix)" % (name, want), False))
+            out.append(("у нового автора «%s» нет поля 7.7 «Ссылка на фотографию» — "
+                        "добавьте `%s` (или запустите с --fix)" % (name, want), True))
         elif link != want:
-            out.append((
-                "поле 7.7 у автора «%s»: «%s», а должно быть «%s» "
-                "(image://eltevents/ + имя файла из 7.6)"
-                % (name, link, want), True))
+            out.append(("поле 7.7 у автора «%s»: «%s», а должно быть «%s» "
+                        "(image://eltevents/ + имя файла из 7.6)" % (name, link, want), True))
     return out
 
 
