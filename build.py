@@ -408,6 +408,7 @@ ORGANIZER_NAMES = {
     'yeltsin-center.timepad.ru': 'Ельцин Центр (Екатеринбург)',
     'trovant.ru': 'Троицкий вариант живьем',
     'prologevent.timepad.ru': 'Троицкий вариант живьем',
+    'otkrytaya-gostinaya.timepad.ru': 'Открытая гостиная Центральной библиотеки им. М. Ю. Лермонтова',
 }
 # Эти сайты организатором не считаются: «Элементы» — витрина, а не организатор.
 NOT_ORGANIZER = ('elementy.ru', 'elementy.com')
