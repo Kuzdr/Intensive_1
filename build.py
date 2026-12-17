@@ -173,7 +173,10 @@ def kw_prefix(a, b):
 # выводится из названия самой площадки и в скобках выглядит повтором.
 # Правило пользователя 07.12.2026: события в «Центре Станислава Дробышевского»
 # идут без «(Проекты Станислава Дробышевского)» в конце абзаца.
+# 17.12.2026: для бара «Бражник» подзаголовок «Научно-просветительский лекторий
+# в баре «Бражник»» дублирует место — в скобках поста не нужен.
 TG_NO_SUBTITLE_PLACES = {'Центр Станислава Дробышевского'}
+TG_NO_SUBTITLE_PLACE_CONTAINS = ('бражник',)
 
 def post_subtitle(e):
     """Подзаголовок (поле lectory) — показываем в скобках, если он нетривиален
@@ -185,6 +188,10 @@ def post_subtitle(e):
     if not place:
         return ' (' + lec + ')'
     if place in TG_NO_SUBTITLE_PLACES:
+        return ''
+    place_l = place.lower()
+    lec_l = lec.lower()
+    if any(x in place_l and x in lec_l for x in TG_NO_SUBTITLE_PLACE_CONTAINS):
         return ''
     lkeys = post_keywords(lec)
     pkeys = post_keywords(place)
