@@ -1,0 +1,146 @@
+[
+  {
+    "source": "lectory2.ru",
+    "id": "1014",
+    "title": "Новогодняя вечеринка",
+    "date": "2026-12-22",
+    "url": "https://lectory2.ru/#lecture_1014",
+    "reason": "вечеринка/музыкально-лекционный микс, не научно-популярная лекция формата календаря; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1016",
+    "title": "Новогодний Клин",
+    "date": "2026-12-20",
+    "url": "https://lectory2.ru/#lecture_1016",
+    "reason": "выездная экскурсия/мастер-класс по росписи игрушки, не лекция; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1017",
+    "title": "Северный Ренессанс. Арт-завтрак и выставка",
+    "date": "2027-01-03",
+    "url": "https://lectory2.ru/#lecture_1017",
+    "reason": "арт-завтрак+выставка, не лекция (формат не подходит)"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1021",
+    "title": "Рождественский квартирник",
+    "date": "2027-01-07",
+    "url": "https://lectory2.ru/#lecture_1021",
+    "reason": "квартирник/концерт, не лекция; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1023",
+    "title": "Тверь - город трех религий",
+    "date": "2027-01-10",
+    "url": "https://lectory2.ru/#lecture_1023",
+    "reason": "экскурсия, не лекция; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1024",
+    "title": "Завтрак в синагоге",
+    "date": "2027-01-24",
+    "url": "https://lectory2.ru/#lecture_1024",
+    "reason": "экскурсия+мастер-класс/завтрак, не лекция; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1026",
+    "title": "Новогодний бал и прогулка по Старице",
+    "date": "2027-01-02",
+    "url": "https://lectory2.ru/#lecture_1026",
+    "reason": "бал/прогулка, не лекция; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1027",
+    "title": "Русское вино",
+    "date": "2027-01-08",
+    "url": "https://lectory2.ru/#lecture_1027",
+    "reason": "дегустация/винная встреча, не научно-популярная лекция; без автора"
+  },
+  {
+    "source": "lectory2.ru",
+    "id": "1028",
+    "title": "Мещанская слобода",
+    "date": "2027-01-17",
+    "url": "https://lectory2.ru/#lecture_1028",
+    "reason": "экскурсия, не лекция; без автора"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "potanin-msk",
+    "title": "Сергей Потанин. СДВГ — эпидемия века TikTok или выдуманный диагноз?",
+    "date": "2026-11-19",
+    "url": "https://mediomodo.ru/potanin-msk",
+    "reason": "прошедшая дата (2026-11-19)"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "kuznecov-msk",
+    "title": "Иван Кузнецов. Луккано-пизанские сокровища. Загадки Площади Чудес.",
+    "date": "2026-11-29",
+    "url": "https://mediomodo.ru/kuznecov-msk",
+    "reason": "прошедшая дата (2026-11-29)"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "korotchikova-msk",
+    "title": "Полина Коротчикова. Как ислам изменил Индию — и как Индия изменила ислам.",
+    "date": "2026-11-28",
+    "url": "https://mediomodo.ru/korotchikova-msk",
+    "reason": "прошедшая дата (2026-11-28)"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "faust-kaliningrad",
+    "title": "Василий Бейнарович, Фауст 21 века. Как не воспитать серийного убийцу.",
+    "date": "2026-11-28",
+    "url": "https://mediomodo.ru/faust-kaliningrad",
+    "reason": "прошедшая дата (2026-11-28)"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "hobby-talks-msk-dop",
+    "title": "Hobby Talks. Российская империя.",
+    "date": "2027-01-24",
+    "url": "https://mediomodo.ru/hobby-talks-msk-dop",
+    "reason": "развлекательный формат Hobby Talks (не научно-популярная лекция)"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "nastolki-spb",
+    "title": "Medio Modo. Настолки.",
+    "date": "",
+    "url": "https://mediomodo.ru/nastolki-spb",
+    "reason": "настольные игры, не лекция"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "zhenskij-klub-spb",
+    "title": "Женский клуб Medio Modo.",
+    "date": "",
+    "url": "https://mediomodo.ru/zhenskij-klub-spb",
+    "reason": "клубная встреча, не лекция"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "zhenskij-klub-msk",
+    "title": "Женский клуб от Medio Modo.",
+    "date": "",
+    "url": "https://mediomodo.ru/zhenskij-klub-msk",
+    "reason": "клубная встреча, не лекция"
+  },
+  {
+    "source": "mediomodo.ru",
+    "id": "bystrye-svidaniya-msk-dop3",
+    "title": "Быстрые свидания от Medio Modo.",
+    "date": "",
+    "url": "https://mediomodo.ru/bystrye-svidaniya-msk-dop3",
+    "reason": "быстрые свидания, не лекция"
+  }
+]
