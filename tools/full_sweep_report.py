@@ -130,6 +130,25 @@ def day_month(s):
     return None
 
 
+def is_past_date_text(s, today=None):
+    """Жёстко отсекаем прошедшие события (правило пользователя 20.12.2026)."""
+    today = today or date.today()
+    s = html.unescape(s or "").replace("\xa0", " ")
+    low = s.lower()
+    if any(w in low for w in ("назад", "вчера", "позавчера")):
+        return True
+    dm = day_month(s)
+    if not dm:
+        return False
+    d, mo, yr = dm
+    yr = yr or (today.year + 1 if mo < today.month - 6 else today.year)
+    try:
+        dt = date(yr, mo, d)
+    except Exception:
+        return False
+    return dt < today
+
+
 CORE_PREFIXES = (
     "онлайн трансляция лекции ", "онлайн трансляция ", "онлайн практикум ",
     "интерактивная лекция ", "экскурсия лекция ", "лекция экскурсия ",
@@ -546,8 +565,13 @@ def main():
     stats["site_verified"] = verified
     stats["needs_cdp"] = needs_cdp
     # Сначала склеиваем одну лекцию из нескольких источников (сайт + онлайн-трансляция),
-    # затем классифицируем.
-    classified = classify(merge_event_cards(cards + ordinary))
+    # затем классифицируем. Прошедшие события жёстко убираем (не показывать и не держать).
+    merged = merge_event_cards(cards + ordinary)
+    today_d = date.today()  # прошедшее убираем по реальному сегодня
+    before_merge = len(merged)
+    merged = [c for c in merged if not is_past_date_text(c.get("date", ""), today_d)]
+    dropped_past = before_merge - len(merged)
+    classified = classify(merged)
     groups = {}
     for c in classified:
         groups.setdefault(c["group"], []).append(c)
