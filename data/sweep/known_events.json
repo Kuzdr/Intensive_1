@@ -4457,6 +4457,32 @@
           "date": "2027-01-15"
         }
       ]
+    },
+    "spbu-ru": {
+      "name": "spbu-ru",
+      "events": [
+        {
+          "key": "spbu-ru-h16",
+          "title": "Лекция Ю. В. Кривошеева «Путешествие по литературному Крыму: А. П. Чехов, В. В. Набоков, М. А. Булгаков»",
+          "url": "https://spbu.ru/news-events/calendar/",
+          "date": "",
+          "status": "rejected",
+          "note": "полный обход 2026-12-14: лекция, тема требует подтверждения | куратор 2026-12-14: Сомнительные; см. data/monitor/queue_2026-12-14.md | решение пользователя 14.12.2026: не нужно"
+        }
+      ]
+    },
+    "yeltsin-ru": {
+      "name": "yeltsin-ru",
+      "events": [
+        {
+          "key": "yeltsin-ru-h5",
+          "title": "Михаил Кукин. Рождество в искусстве Ренессанса. Шедевры мастеров XV–XVI веков. Часть II",
+          "url": "https://yeltsin.ru/affairs/?cid=1&t=lecture",
+          "date": "",
+          "status": "rejected",
+          "note": "полный обход 2026-12-14: нужны критерии/подтверждение пользователя | куратор 2026-12-14: Сомнительные; см. data/monitor/queue_2026-12-14.md | решение пользователя 14.12.2026: не нужно"
+        }
+      ]
     }
   },
   "timepad": {
@@ -5109,13 +5135,14 @@
       "last_seen": "2026-11-28"
     },
     "4074523": {
+      "date": "2026-07-18",
+      "key": "TP-4074523",
+      "lectory": "astrocamp",
       "status": "rejected",
-      "note": "решение пользователя 29.11.2026: прототип удалён — 05.12.2026 в источнике нет, карточка описывает прошедшее событие 18.07.2026 (reg_open=false), будущих сессий нет",
       "title": "Вечерние наблюдения Луны и Венеры в телескоп",
       "url": "https://astrocamp.timepad.ru/event/4074523/",
-      "lectory": "astrocamp",
-      "source": "full_sweep_2026-11-28",
-      "last_seen": "2026-11-28"
+      "source": "pending-migrated",
+      "note": "решение пользователя 29.11.2026: не брать, дата выдумана, прототип удалён"
     },
     "4317001": {
       "status": "added",
@@ -5804,6 +5831,222 @@
       "time": "19:30",
       "url": "https://your-sector-of-space.timepad.ru/event/4355361/",
       "prototype_id": "TP-4355361"
+    },
+    "4198": {
+      "date": "26.12.2026",
+      "key": "TP-4198",
+      "lectory": "vdnh_site",
+      "status": "rejected",
+      "title": "Лекция «Я – проектировщик!»: Вера Мухина у истоков современного российского дизайна»",
+      "url": "https://vdnh.ru/events/4198",
+      "source": "pending-migrated"
+    },
+    "4328915": {
+      "date": "Москва 5 декабря c 13:00 до 14:30 , через 7 дней",
+      "key": "TP-4328915",
+      "lectory": "slovo-vdnh",
+      "status": "rejected",
+      "title": "Лекция «\"Орда\" — как много в этом звуке. Вторжение хана Батыя: летописный рассказ и геополитические последствия»",
+      "url": "https://slovo-vdnh.timepad.ru/event/4328915/",
+      "source": "pending-migrated"
+    },
+    "4248344": {
+      "date": "4 декабря c 19:30 до 21:30 , через 6 дней",
+      "key": "TP-4248344",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «Лекция «Искусство и культура Ближнего Востока в Первую мировую войну»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4248344/",
+      "source": "pending-migrated"
+    },
+    "4292542": {
+      "date": "12 декабря c 19:00 до 21:00 , через 14 дней",
+      "key": "TP-4292542",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции Федора Балабанова «Кино в 90-е и сегодня: что изменилось за 30 лет?»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4292542/",
+      "source": "pending-migrated"
+    },
+    "4249871": {
+      "date": "22 декабря c 19:30 до 21:30 , через 24 дня",
+      "key": "TP-4249871",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «Искусство и культура США в Первую мировую войну»»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4249871/",
+      "source": "pending-migrated"
+    },
+    "4313367": {
+      "date": "15 января 2027 c 19:30 до 21:30 , через 48 дней",
+      "key": "TP-4313367",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «Магия голливудского платья: от Мэрилин Монро до Одри Хепбёрн»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4313367/",
+      "source": "pending-migrated"
+    },
+    "4306776": {
+      "date": "17 января 2027 c 19:00 до 21:00 , через 50 дней",
+      "key": "TP-4306776",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «Скандалы. Интриги. Расследования : покушения на великие шедевры и кражи картин из музеев»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4306776/",
+      "source": "pending-migrated"
+    },
+    "4313508": {
+      "date": "11 февраля 2027 c 19:30 до 21:30 , через 75 дней",
+      "key": "TP-4313508",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «L’amour: французские истории любви»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4313508/",
+      "source": "pending-migrated"
+    },
+    "4299847": {
+      "date": "14 февраля 2027 c 15:00 до 17:00 , через 78 дней",
+      "key": "TP-4299847",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «Как быть вместе и не потерять себя»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4299847/",
+      "source": "pending-migrated"
+    },
+    "4161768": {
+      "date": "Санкт-Петербург 6 декабря c 10:00 до 16:00 , через 8 дней",
+      "key": "TP-4161768",
+      "lectory": "spbstuni",
+      "status": "rejected",
+      "title": "ДЕНЬ ОТКРЫТЫХ ДВЕРЕЙ ПОЛИТЕХА",
+      "url": "https://spbstuni.timepad.ru/event/4161768/",
+      "source": "pending-migrated"
+    },
+    "4238807": {
+      "date": "8 декабря c 19:00 до 21:00 , через 10 дней",
+      "key": "TP-4238807",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-практикум «Пассивная агрессия: как распознать и обезвредить»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4238807/",
+      "source": "pending-migrated"
+    },
+    "4328399": {
+      "date": "Москва 4 декабря c 11:00 до 13:30 , завтра",
+      "key": "TP-4328399",
+      "lectory": "your-sector-of-space",
+      "status": "rejected",
+      "title": "Экскурсия в новый музей Центра имени Хруничева",
+      "url": "https://your-sector-of-space.timepad.ru/event/4328399/",
+      "source": "pending-migrated"
+    },
+    "4339441": {
+      "date": "20 января 2027 c 19:30 до 21:30 , через 48 дней",
+      "key": "TP-4339441",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции Даниила Ведерникова «Германия: отражение искусства и культуры Первой мировой войны»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4339441/",
+      "source": "pending-migrated"
+    },
+    "4339149": {
+      "date": "24 января 2027 c 15:00 до 17:00 , через 52 дня",
+      "key": "TP-4339149",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции Даниила Ведерникова «Баухаус: Архитектура и дизайн»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4339149/",
+      "source": "pending-migrated"
+    },
+    "4339406": {
+      "date": "27 января 2027 c 19:30 до 21:30 , через 55 дней",
+      "key": "TP-4339406",
+      "lectory": "vsmysle",
+      "status": "rejected",
+      "title": "Онлайн-трансляция лекции «Восточная Азия: отражение искусства и культуры Первой мировой войны»",
+      "url": "https://soobshchestvo-vsmysle.timepad.ru/event/4339406/",
+      "source": "pending-migrated"
+    },
+    "4345419": {
+      "date": "Москва 9 декабря c 19:00 до 21:00 , через 3 дня",
+      "key": "TP-4345419",
+      "lectory": "fondnauk",
+      "status": "rejected",
+      "title": "Уютная беседа с психологом Иваном Дёминым",
+      "url": "https://fondnauk.timepad.ru/event/4345419/",
+      "source": "pending-migrated"
+    },
+    "4343185": {
+      "date": "2026-12-19",
+      "key": "TP-4343185",
+      "lectory": "frankoteka",
+      "status": "rejected",
+      "title": "Зимнее караоке. Встречаем новогодние праздники французскими песнями",
+      "url": "https://frankoteka-libfl.timepad.ru/event/4343185/",
+      "source": "pending-migrated"
+    },
+    "4344822": {
+      "date": "2026-12-21",
+      "key": "TP-4344822",
+      "lectory": "acc",
+      "status": "rejected",
+      "title": "«Рождественская песнь в прозе» Чарльза Диккенса: смыслы и искусство иллюстрации",
+      "url": "https://acc.timepad.ru/event/4344822/",
+      "source": "pending-migrated"
+    },
+    "4344636": {
+      "date": "2026-12-22",
+      "key": "TP-4344636",
+      "lectory": "acc",
+      "status": "rejected",
+      "title": "Коллажная мастерская «Новый год, чудо творчества и волшебства»",
+      "url": "https://acc.timepad.ru/event/4344636/",
+      "source": "pending-migrated"
+    },
+    "4344358": {
+      "date": "2026-12-27",
+      "key": "TP-4344358",
+      "lectory": "acc",
+      "status": "rejected",
+      "title": "Лекция «Рождество в театре средневековой Англии: богословие, музыка и юмор»",
+      "url": "https://acc.timepad.ru/event/4344358/",
+      "source": "pending-migrated"
+    },
+    "4344384": {
+      "date": "2026-12-19",
+      "key": "TP-4344384",
+      "lectory": "istorichka",
+      "status": "rejected",
+      "title": "Соловки в военной истории России",
+      "url": "https://istorichka.timepad.ru/event/4344384/",
+      "source": "pending-migrated"
+    },
+    "4344314": {
+      "date": "2026-12-19",
+      "key": "TP-4344314",
+      "lectory": "lektorij-vdnh",
+      "status": "rejected",
+      "title": "Лекция-концерт Александра Маточкина «Любовь и смерть: баллада как жанр народной и авторской поэзии»",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4344314/",
+      "source": "pending-migrated"
+    },
+    "4338175": {
+      "date": "2026-12-19",
+      "key": "TP-4338175",
+      "lectory": "lektorij-vdnh",
+      "status": "rejected",
+      "title": "Лекция «На сцене — художник. Как художники совершили революцию в театре»",
+      "url": "https://lektorij-vdnh.timepad.ru/event/4338175/",
+      "source": "pending-migrated"
+    },
+    "4307067": {
+      "date": "Москва Серия событий , ближайшее 19 декабря",
+      "key": "TP-4307067",
+      "lectory": "fondnauk",
+      "status": "rejected",
+      "title": "Лекция Александра Малыша «Человек обутый: зачем эволюция дала стопе 26 костей, если мы заперли её в кроссовках?»",
+      "url": "https://fondnauk.timepad.ru/event/4307067/",
+      "source": "pending-migrated"
     }
   },
   "vsmysle": {

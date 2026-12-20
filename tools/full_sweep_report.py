@@ -40,24 +40,13 @@ PROTOS = os.path.join(ROOT, "data", "prototypes")
 # Обязательная сверка с нашим сайтом/прототипами до вывода кандидатов в таблицу.
 from check_known_lecture import load_known, find_in_known
 
-NO_WORDS = (
-    "концерт", "спектакль", "квиз", "прогулка",
-    "дегустация", "выставка", "вернисаж", "детская программа", "показ фильма",
-    "кинопоказ", "завершилось", "событие завершилось", "вечер памяти",
-    "день открытых дверей", "медленное чтение", "ночь музеев", "дискуссия",
-    "тематическая экскурсия", "литературный клуб", "книжный клуб", "олимпиад",
-    "конкурс", "клуб", "поддержк", "джаз", "инди-рок", "j-рок",
-    "танц", "кинопроба", "питчинг", "занятие", "вечер настольных игр",
-)
-
-# Решение пользователя 28.11.2026: психологические практикумы и мастер-классы
-# НЕ становятся «Нужными» даже при слове «нейро» — максимум «Сомнительные».
-POSSIBLE_ONLY = (
-    "практикум", "мастер-класс", "мастер класс",
-    "нейрогимнастик", "нейробик",
-)
-# Прямые стоп-формулировки, которые «нейро» в названии не спасают.
-HARD_NO = ("нейросети как инструмент режисс", "нейросети как инструмент режисер")
+# Авто-отсев по стоп-словам отключён (решение пользователя 18.12.2026):
+# ключевые слова давали ложные «Не нужно» и скрывали нужные события.
+# Классификация — только позитивные сигналы + интеллектуальная проверка агентом;
+# сомнительное НЕ отбрасывается, а показывается на решение.
+HARD_NO = ()
+POSSIBLE_ONLY = ()
+NO_WORDS = ()
 
 # Решение пользователя 28.11.2026: эти темы/ленты берём сразу, без «сомнительных».
 ACCEPT_PHRASES = (
@@ -327,6 +316,49 @@ def load_ordinary(stamp):
     return cards, [], False
 
 
+PENDING_DECIDED_NOT_NEEDED = {"не нужно", "rejected", "duplicate"}
+PENDING_AWAITING = {"не решено", "отложено", "ожидает решения", "сомнительные",
+                    "needs_update", "undecided"}
+
+
+def load_pending_index():
+    """Решения из pending.json: только явные решения пользователя.
+
+    - «Не нужно» => подавляем (не показывать снова).
+    - «Отложено/needs_update/undecided» => ждать решения, показывать отдельно.
+    - «Не решено» (в т.ч. авто-добавленное старым обходом) НЕ подавляем и не
+      считаем явным «ждёт решения» — по правилу пользователя не прокомментированное
+      можно и нужно показывать снова.
+    """
+    pending = jload(os.path.join(MON, "pending.json"), {"items": []})
+    decided_no = {}
+    awaiting = {}
+    for item in pending.get("items", []):
+        status = str(item.get("status", "")).strip()
+        low = status.lower()
+        rec = {
+            "status": status,
+            "why": "pending: " + (item.get("note") or status),
+            "title": item.get("title", ""),
+            "item": item,
+        }
+        keys = []
+        ext = str(item.get("external_id") or "").strip()
+        if ext and ext.lower() != "none":
+            keys.append(ext)
+        for u in item.get("links") or []:
+            k = tp_id(u) or vdnh_id(u)
+            if k:
+                keys.append(k)
+        for k in keys:
+            if low in PENDING_DECIDED_NOT_NEEDED:
+                decided_no[k] = rec
+            elif low in PENDING_AWAITING and low != "не решено":
+                # Только явно отложенные/помеченные как ожидающие решения.
+                awaiting[k] = rec
+    return decided_no, awaiting
+
+
 def known_index():
     """Возвращает словари: ID → статус/описание, нормализованные заголовки."""
     ids = {}
@@ -386,25 +418,22 @@ def primary(card):
             card.get("desc", "") or "источник подтверждён")
     low = (card["title"] + " " + card.get("desc", "") + " " + card.get("source", "")).lower()
     title = norm(card["title"])
-    if any(w in low for w in HARD_NO):
-        return "Не нужно", "не наша тема (стоп-формулировка 28.11.2026)"
-    if any(w in low for w in POSSIBLE_ONLY):
-        return "Сомнительные", "практикум/мастер-класс — максимум сомнительные (28.11.2026)"
+    # Негативного авто-отсева по стоп-словам нет: лучше показать лишнее,
+    # чем потерять нужное. Отсев — только по явному решению пользователя/реестру.
     if any(w in low for w in ACCEPT_PHRASES):
         return "Нужно", "прямо принято правилами отбора 28.11.2026"
     if card.get("source") in ACCEPT_SOURCES and "лекц" in title:
         return "Нужно", "лекция «Космос и авиация» — прямо принято 28.11.2026"
-    if any(w in low for w in NO_WORDS):
-        return "Не нужно", "явно не лекция/прошедшее по заголовку"
     if any(w in title for w in SCI_WORDS):
         return "Нужно", "научно-популярная тема по заголовку"
     if "лекц" in title or "семинар" in title:
-        return "Сомнительные", "лекция, тема требует подтверждения"
-    return "Сомнительные", "нужны критерии/подтверждение пользователя"
+        return "Сомнительные", "лекция, тема требует интеллектуальной проверки"
+    return "Сомнительные", "требует интеллектуальной проверки (без авто-отсева)"
 
 
 def classify(cards):
     ids, titles = known_index()
+    pending_no, pending_wait = load_pending_index()
     site_known = load_known()
     seen = {}
     seen_titles = {}
@@ -429,8 +458,12 @@ def classify(cards):
         card["sources"] = sources
         group, reason = primary(card)
         known = ids.get(key) if key else None
-        if duplicate_of and not known:
+        pno = pending_no.get(str(key)) if key else None
+        pwait = pending_wait.get(str(key)) if key else None
+        if duplicate_of and not known and not pno:
             group, reason = "Уже обработано", "тот же ID уже взят из ленты " + duplicate_of["source"]
+        elif pno:
+            group, reason = "Не нужно", "явно отклонено ранее: " + (pno.get("title") or pno.get("why", ""))
         elif known:
             status = str(known.get("status", "")).lower()
             if status in ("rejected", "duplicate", "не нужно"):
@@ -454,6 +487,10 @@ def classify(cards):
         site_hits = find_in_known(card, site_known)
         if site_hits and group != "Не нужно":
             group, reason = "Уже обработано", "уже на сайте/в прототипе: " + ", ".join(site_hits)
+        # Явно отложенные пользователем — показываем отдельной группой.
+        if pwait and group not in ("Уже обработано", "Не нужно"):
+            group = "Ожидающие решения"
+            reason = "ждёт решения (pending): " + (pwait.get("why") or "")
         # Решения пользователя — поверх автоматической классификации.
         all_ids = [str(key)] + [str(x) for x in card.get("also_ids", [])]
         for candidate_id in all_ids:
@@ -544,8 +581,9 @@ def main():
             if stats["site_verified"] else "эвристика по заголовкам; дату и ссылку уточнить"),
         "- Снимки обычных сайтов и API-проходы: 17 источников прочитаны полностью, "
         "3 требуют CDP/ручного просмотра (см. ниже).",
-        "- Все карточки прошли первичную классификацию по списку, затем сверку с реестрами,",
-        "  локальным `data/events.json` и прототипами.",
+        "- Авто-отсева по стоп-словам нет: классификация консервативная (лучше показать лишнее, чем потерять нужное).",
+        "  Финальный отбор — интеллектуальная проверка агентом/пользователем.",
+        "- Все карточки сверены с реестрами, pending-решениями, локальным `data/events.json` и прототипами.",
     ]
     if errors:
         report += ["", "Ошибки доступа:", ""]
@@ -558,10 +596,33 @@ def main():
                 e["url"], e["result"], e.get("attempts", "")))
     report += ["", "## 2. Итог", "",
                "| Очередь | Карточек |", "|---|---:|"]
-    for name in ("Нужно", "Сомнительные", "Не нужно", "Уже обработано"):
+    for name in ("Нужно", "Сомнительные", "Ожидающие решения", "Не нужно", "Уже обработано"):
         report.append("| %s | %d |" % (name, len(groups.get(name, []))))
+
+    # Ожидающие решения из pending.json — показываем каждый раз отдельным разделом.
+    pending_path = os.path.join(MON, "pending.json")
+    pending = jload(pending_path, {"items": []})
+    awaiting_pending = [x for x in pending.get("items", [])
+                       if str(x.get("status", "")).strip().lower() in PENDING_AWAITING]
+    report += ["", "## 3. Ожидающие решения (из pending.json)", ""]
+    if awaiting_pending:
+        lines = ["| Название | Дата | Ссылка | Статус | Комментарий |", "|---|---|---|---|---|"]
+        for it in awaiting_pending:
+            title = str(it.get("title", "")).replace("|", "\\|")
+            date_s = str(it.get("date", "")).replace("|", "\\|")
+            links = it.get("links") or []
+            link = "<br>".join("[%s](%s)" % ((tp_id(u) or vdnh_id(u) or "ссылка"), u) for u in links) if links else ""
+            status = str(it.get("status", "")).replace("|", "\\|")
+            note = str(it.get("note", "")).replace("|", "\\|")
+            lines.append("| %s | %s | %s | %s | %s |" % (title, date_s, link, status, note))
+        report.append("\n".join(lines))
+        report.append("")
+        report.append("Эти записи сохранены в `data/monitor/pending.json` и показываются при каждом сборе, пока вы не примете решение.")
+    else:
+        report.append("Пусто.")
+
     for name in ("Нужно", "Сомнительные"):
-        report += ["", "## 3. %s" % name, ""]
+        report += ["", "## 4. %s" % name, ""]
         items = groups.get(name, [])
         report.append(md_table(items) if items else "Пусто.")
         if any(c.get("id_kind") == "site" for c in items):
@@ -570,13 +631,13 @@ def main():
                           + ("проверены по HTTP/API афиш: даты и ссылки уточнены."
                              if stats["site_verified"] else
                              "взяты из заголовков афиш: перед прототипом сверить дату и ссылку на карточку."))
-    report += ["", "## 4. Файлы", "",
+    report += ["", "## 5. Файлы", "",
                "- «Не нужно» (полный список): `data/monitor/not_needed_%s.json`" % a.date,
                "- Все кандидаты с классификацией: `data/monitor/registry_candidates_%s.json`" % a.date,
                "- Снимки обычных сайтов: `data/monitor/ordinary_sites_%s.json`, `data/raw/sites/%s/`" % (a.date, a.date),
                "- Проверенные кандидаты с обычных сайтов: `data/monitor/ordinary_verified_%s.json`" % a.date
                if stats["site_verified"] else "",
-               "- Отложенные решения: `data/monitor/pending.json`",
+               "- Отложенные решения: `data/monitor/pending.json` (только явно отмеченные как ожидающие решения)",
                ""]
     report_path = os.path.join(MON, "full_sweep_%s.md" % a.date)
     with io.open(report_path, "w", encoding="utf-8", newline="\n") as f:
@@ -597,27 +658,15 @@ def main():
         before = len(pending.get("items", []))
         pending["items"] = [x for x in pending.get("items", [])
                             if not str(x.get("source", "")).startswith("site:")]
-        print("Удалено черновых site:-кандидатов:", before - len(pending["items"]))
-    existing = set((str(x.get("source", "")), str(x.get("external_id", "")))
-                   for x in pending.get("items", []))
-    added = 0
-    for c in groups.get("Нужно", []) + groups.get("Сомнительные", []):
-        key = (c["source"], c["external_id"])
-        if key in existing:
-            continue
-        pending["items"].append({
-            "source": c["source"], "external_id": c["external_id"],
-            "also_ids": c.get("also_ids", []),
-            "date": c.get("date", ""), "title": c["title"],
-            "links": c.get("links", [c["url"]]), "status": "Не решено",
-            "note": "полный обход %s: %s" % (a.date, c["reason"]),
-        })
-        existing.add(key)
-        added += 1
-    with io.open(pending_path, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(pending, f, ensure_ascii=False, indent=2)
+        if len(pending["items"]) != before:
+            with io.open(pending_path, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(pending, f, ensure_ascii=False, indent=2)
+            print("Удалено черновых site:-кандидатов:", before - len(pending["items"]))
+    # Новые кандидаты в pending НЕ добавляем автоматически: в pending только то,
+    # что пользователь явно отметил как требующее решения. Непрокомментированное
+    # показывается снова при следующем сборе.
     print("Отчёт:", os.path.relpath(report_path, ROOT))
-    print("В pending добавлено:", added)
+    print("В pending добавлено: 0 (автодобавление отключено)")
 
 
 if __name__ == "__main__":
