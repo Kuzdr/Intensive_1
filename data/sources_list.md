@@ -415,3 +415,10 @@
 | Павловские Колтуши (о проекте/афиша) | https://pavlov-koltushi.ru/about | HTML (Tilda) | webfetch / HTTP | Кэши/CDP/ручной просмотр; при недоступности — vailability_log.md, повторы 1→5 мин | Сайт проекта; события могут быть на отдельных страницах (напр. /mozg). AGENTS.md, update-data. |
 | Популярный ArtSci (ИФ РАН), Timepad | https://populyarnyy-artsci.timepad.ru/events/ | Timepad (список) | **Edge + CDP** (	ools/cdp_read.py, 	ools/timepad_parse.py) | Кэши data/raw/cdp/, ручной просмотр в Edge | **Timepad — только Edge/CDP.** Сейчас может быть без актуальных событий. AGENTS.md, update-data, vailability_log.md. |
 
+
+## «Математика добра» (harmful.online)
+
+| Организатор/лента | URL страницы-списка | Тип | Основной способ | Запасные способы | Инструкции/примечания |
+|---|---|---|---|---|---|
+| Математика добра (расписание) | https://harmful.online/dobro/ | HTML (страница с JSON-данными лекций) | webfetch / HTTP | Кэши/CDP/ручной просмотр; при недоступности — `availability_log.md`, повторы 1→5 мин | Новый проект. Конкретная лекция: `?lecture=<id>`. Данные лекций (в т.ч. summary) встроены в `data-program` на странице. |
+

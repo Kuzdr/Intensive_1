@@ -420,6 +420,7 @@ ORGANIZER_NAMES = {
     'a-nu-ka.timepad.ru': 'А ну-ка!',
     'pavlov-koltushi.ru': 'Институт физиологии им. И. П. Павлова РАН',
     'populyarnyy-artsci.timepad.ru': 'Институт физиологии им. И. П. Павлова РАН',
+    'harmful.online': 'Математика добра',
 }
 # Эти сайты организатором не считаются: «Элементы» — витрина, а не организатор.
 NOT_ORGANIZER = ('elementy.ru', 'elementy.com')
